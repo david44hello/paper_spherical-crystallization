@@ -2,11 +2,12 @@
 
 **Author:** Dave Goel ([ORCID 0009-0008-7568-1943](https://orcid.org/0009-0008-7568-1943))  
 **Release:** `v1.17` (December 16, 2026)  
-**Preprint (Zenodo, all versions):** [doi:10.5281/zenodo.25290764](https://doi.org/10.5281/zenodo.25290764)
+**Preprint (Hexagon):** [hexagon:2612.02883](https://hexagonmath.org/2612.02883)  
+**Archive (Zenodo, all versions):** [doi:10.5281/zenodo.25290764](https://doi.org/10.5281/zenodo.25290764)
 
 This repository contains the frozen manuscript (`v1.17`), public LaTeX source, figures, and shared Lean 4 / Mathlib formalization (`lean/`) for *Gruber's Hexagonal Conjecture Holds on Spheres and Fails on Disks*.
 
-**Companion paper:** *Repelling Points' Energy Correction Solved Beyond Spheres in Dimensions 2, 8 and 24* (`v1.12`), [`david44hello/paper_riesz-energy-homogeneous-manifolds`](https://github.com/david44hello/paper_riesz-energy-homogeneous-manifolds), Zenodo [doi:10.5281/zenodo.25290783](https://doi.org/10.5281/zenodo.25290783). Both repositories carry the same byte-identical shared `lean/` formalization.
+**Companion paper:** *Repelling Points' Energy Correction Solved Beyond Spheres in Dimensions 2, 8 and 24* (`v1.12`), [`david44hello/paper_riesz-energy-homogeneous-manifolds`](https://github.com/david44hello/paper_riesz-energy-homogeneous-manifolds), Hexagon [2612.02884](https://hexagonmath.org/2612.02884), Zenodo [doi:10.5281/zenodo.25290783](https://doi.org/10.5281/zenodo.25290783). Both repositories carry the same byte-identical shared `lean/` formalization.
 
 ## Summary
 
