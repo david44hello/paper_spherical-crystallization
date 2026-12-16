@@ -1,0 +1,22 @@
+{
+  "challenge_module": "Challenge",
+  "solution_module": "Solution",
+  "theorem_names": [
+    "SphericalCrystallization.t01_charts_row_integral_and_bochner",
+    "SphericalCrystallization.t02_exact_mellin_identities_and_pole_cancellation",
+    "SphericalCrystallization.t03_universal_gaussian_lower_bound_and_shell_saturation",
+    "SphericalCrystallization.t04_critical_and_hypersingular_asymptotics",
+    "SphericalCrystallization.t05_dual_lattice_floor_and_box_discrepancy",
+    "SphericalCrystallization.t06_double_box_ibp_and_subcritical_log_asymptotics",
+    "SphericalCrystallization.t07_macroscopic_equidistribution_and_even_lattice_rigidity",
+    "SphericalCrystallization.t08_universal_local_lattice_crystallization",
+    "SphericalCrystallization.t09_gruber_hexagonal_conjecture_and_stolarsky_discrepancy",
+    "SphericalCrystallization.t10_disk_counterexamples_gruber_refutation"
+  ],
+  "definition_names": [],
+  "permitted_axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ]
+}

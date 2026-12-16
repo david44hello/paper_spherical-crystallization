@@ -1,0 +1,15 @@
+-- Copyright (C) Dave Goel 2026--now. Licensed under the Apache License 2.0; see LICENSE.
+module
+
+public import SphericalCrystallization.Core.Basic
+public import SphericalCrystallization.Theorems.T01_RowIntegralBochner
+public import SphericalCrystallization.Theorems.T02_MellinEpstein
+public import SphericalCrystallization.Theorems.T03_GaussianSaturation
+public import SphericalCrystallization.Theorems.T04_CriticalHypersingular
+public import SphericalCrystallization.Theorems.T05_DualFloorBoxDisc
+public import SphericalCrystallization.Theorems.T06_SubcriticalLog
+public import SphericalCrystallization.Theorems.T07_EquidistRigidity
+public import SphericalCrystallization.Theorems.T08_LocalCrystallization
+public import SphericalCrystallization.Theorems.T09_GruberStolarsky
+public import SphericalCrystallization.Theorems.T10_DiskCounterexamples
+public import SphericalCrystallization.Theorems.NonVacuity
