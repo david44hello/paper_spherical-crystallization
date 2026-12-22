@@ -1,13 +1,15 @@
 # Gruber's Hexagonal Conjecture Holds on Spheres and Fails on Disks
 
 **Author:** Dave Goel ([ORCID 0009-0008-7568-1943](https://orcid.org/0009-0008-7568-1943))  
-**Release:** `v1.17` (December 16, 2026)  
+**Version:** v2  
+**Permanent record:** https://mathpreprints.org/DWBPH.KPUGR  
+**Preprint (Zenodo, v2):** https://doi.org/10.5281/zenodo.25542443  
 **Preprint (Hexagon):** [hexagon:2612.02883](https://hexagonmath.org/2612.02883)  
 **Archive (Zenodo, all versions):** [doi:10.5281/zenodo.25290764](https://doi.org/10.5281/zenodo.25290764)
 
-This repository contains the frozen manuscript (`v1.17`), public LaTeX source, figures, and shared Lean 4 / Mathlib formalization (`lean/`) for *Gruber's Hexagonal Conjecture Holds on Spheres and Fails on Disks*.
+This repository contains the frozen manuscript (`v2`), public LaTeX source, figures, and shared Lean 4 / Mathlib formalization (`lean/`) for *Gruber's Hexagonal Conjecture Holds on Spheres and Fails on Disks*.
 
-**Companion paper:** *Repelling Points' Energy Correction Solved Beyond Spheres in Dimensions 2, 8 and 24* (`v1.12`), [`david44hello/paper_riesz-energy-homogeneous-manifolds`](https://github.com/david44hello/paper_riesz-energy-homogeneous-manifolds), Hexagon [2612.02884](https://hexagonmath.org/2612.02884), Zenodo [doi:10.5281/zenodo.25290783](https://doi.org/10.5281/zenodo.25290783). Both repositories carry the same byte-identical shared `lean/` formalization.
+**Companion paper:** *Repelling Points' Energy Correction Solved Beyond Spheres in Dimensions 2, 8 and 24*, [`david44hello/paper_riesz-energy-homogeneous-manifolds`](https://github.com/david44hello/paper_riesz-energy-homogeneous-manifolds), Hexagon [2612.02884](https://hexagonmath.org/2612.02884), Zenodo [doi:10.5281/zenodo.25290783](https://doi.org/10.5281/zenodo.25290783). Both repositories carry the same byte-identical shared `lean/` formalization.
 
 ## Summary
 
@@ -21,18 +23,18 @@ Thomson's problem asks how $N$ repelling charges arrange themselves on the spher
 
 | Path | Description |
 | --- | --- |
-| `paper/goel_161A_spherical_crystallization_v1.17.pdf` | Frozen `v1.17` manuscript PDF (29 pages) |
-| `paper/goel_161A_spherical_crystallization_v1.17.tex` | Public LaTeX source for `v1.17` (with `paper/fig1_landscape_A.pdf` and `paper/fig2_mechanism_A.pdf`) |
+| `paper/spherical_crystallization_v2.pdf` | Frozen `v2` manuscript PDF (29 pages) |
+| `paper/spherical_crystallization_v2.tex` | Public LaTeX source for `v2` (with `paper/fig1_landscape_A.pdf` and `paper/fig2_mechanism_A.pdf`) |
 | `lean/` | Shared pure-Mathlib Lean 4 (`v4.35.0`, `module` mode) formalization (10 frozen comparator targets `T01`–`T10` + non-vacuity witnesses `NV`, checked with `lake comparator` using `nanoda 0.4.32`) |
 | `SHA256SUMS` | SHA-256 checksums for the manuscript, source, figures, metadata, and frozen Lean statement files |
 
-## Lean 4 Verification Scope & Manuscript Crosswalk (`v1.17`)
+## Lean 4 Verification
 
-- **Verified deductions:** We verify in Lean 4 the deductions of Theorems 1.1 and 1.4, Corollary 1.2, and Proposition 1.5 (together with the companion paper's subcritical and logarithmic bounds in `T05`–`T06`, which `T07`–`T09` import so that the Lean form of Theorem 1.1 covers every `M` carrying the geometric data and every `s > -2`).
-- **Explicit hypotheses (zero custom axioms):** All 11 audited declarations depend strictly on `[propext, Classical.choice, Quot.sound]`. Geometric inputs on `M` (bi-Lipschitz chart atlases, tangent/chord estimates, and Section 5 normal-coordinate radial-averaging, shift-invariance, and recentering estimates) are packaged in the `HomogeneousManifold` structure. The cited Euclidean Gaussian universal optimality (`OpenAI 2026` Thm. 1.1 for `d = 2`; `CKMRV 2022` Thm. 1.4 for `d ∈ {8, 24}`) and periodic uniqueness (`CKMRV 2022` Thm. 1.4 / Cor. 1.5, used only in `d ∈ {8, 24}`; `d = 2` uniqueness is proved unconditionally in `T07`) theorems enter as explicit theorem hypotheses.
-- **Explicit boundaries:** The flat Clifford torus `T^2 ⊂ R^4` is verified as a full `HomogeneousManifold 2 4` instance, and concrete `A_2` and `E_8` witnesses are constructed (`NV`). For `S^2`, only selected facts are checked (compactness, nonemptiness, `unitBallVol 2 = π`, `stolarskyKappa 2 = 1 / 4`, and the 1D height integral in `T04`); no `HomogeneousManifold` instance is constructed for `S^2`, and the Leech lattice `Λ_24`, the identification of the 1D height integral with `I_s(S^2)`, and the explicit Stieltjes-constant value `C_{2,2}(S^2)` are not formalized. In `T02`, pole cancellation is proved as the real limit from below (`s -> d^-`). Proposition 1.5 (`T10`) uses zero external Gaussian hypotheses.
+Lean 4 source: https://github.com/david44hello/paper_spherical-crystallization/tree/v1.17/lean (checked with `lake comparator` using `nanoda` 0.4.32). 2 of 10 checked statements are proved unconditionally (Proposition 1.5 on the disk, and Lemmas 3.1 and 3.2 of the companion paper, which shares this Lean code), and 8 (including Theorem 1.1, Corollary 1.2, Theorem 1.4, and Propositions 3.1 and 3.3) are proved from the geometric estimates for the manifold that this paper proves by hand, for spherical caps from rotation invariance, and in part from the Gaussian universal optimality and periodic uniqueness theorems and the defining properties of the Leech lattice, passed as theorem inputs (not formalized in Lean, and not custom Lean axioms). Theorem 1.1, Corollary 1.2, and Theorem 1.4 with the value (1.12) are not formalized as stated.
 
-| Target | Lean Declaration (`SphericalCrystallization.*`) | Paper A (`v1.17`) Location | Status |
+Statement by statement:
+
+| Target | Lean Declaration (`SphericalCrystallization.*`) | Place in this paper | Status |
 | --- | --- | --- | --- |
 | `T01` | `t01_charts_row_integral_and_bochner` | Lemmas A.1 (core), A.3; eq. (3.2) | `PROVED GIVEN` (`HomogeneousManifold` data; Jacobian & segment bound unconditional) |
 | `T02` | `t02_exact_mellin_identities_and_pole_cancellation` | Lemma B.1 | `PROVED GIVEN` (`HomogeneousManifold` data; lattice Poisson & Epstein formulas unconditional) |

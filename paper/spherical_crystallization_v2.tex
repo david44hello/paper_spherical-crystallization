@@ -1,0 +1,1277 @@
+\documentclass[11pt,reqno]{amsart}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern}
+\usepackage[protrusion=true,expansion=true,babel=false]{microtype}
+\microtypecontext{expansion=basictext}
+\usepackage[margin=1.0in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{graphicx}
+\usepackage{booktabs}
+\usepackage{tabularx}
+\usepackage{enumitem}
+\usepackage{needspace}
+\usepackage{xurl}
+\usepackage[colorlinks=true,linkcolor=black,citecolor=black,urlcolor=blue,hypertexnames=false]{hyperref}
+\hypersetup{
+  pdftitle={Gruber's Hexagonal Conjecture Holds on Spheres and Fails on Disks},
+  pdfauthor={Dave Goel}
+}
+
+\theoremstyle{plain}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+
+\newtheoremstyle{breakopen}
+  {6pt}{6pt}
+  {\normalfont}{}
+  {\bfseries}{.}
+  {\newline}
+  {\thmname{#1}\thmnumber{ #2}\thmnote{ (#3)}}
+\theoremstyle{breakopen}
+\newtheorem{openquestion}{Open Question}[section]
+
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+
+\numberwithin{equation}{section}
+\allowdisplaybreaks
+\raggedbottom
+\renewcommand{\topfraction}{0.92}
+\renewcommand{\bottomfraction}{0.85}
+\renewcommand{\textfraction}{0.08}
+\setlist[enumerate]{leftmargin=2.1em,itemsep=2pt,topsep=3pt}
+\setlist[itemize]{leftmargin=1.8em,itemsep=2pt,topsep=3pt}
+
+\newcommand{\bR}{\mathbb{R}}
+\newcommand{\bC}{\mathbb{C}}
+\newcommand{\bQ}{\mathbb{Q}}
+\newcommand{\bZ}{\mathbb{Z}}
+\newcommand{\bE}{\mathbb{E}}
+\newcommand{\bP}{\mathbb{P}}
+\newcommand{\cC}{\mathcal{C}}
+\newcommand{\cD}{\mathcal{D}}
+\newcommand{\cE}{\mathcal{E}}
+\newcommand{\cH}{\mathcal{H}}
+\newcommand{\cI}{\mathcal{I}}
+\newcommand{\cL}{\mathcal{L}}
+\newcommand{\cM}{\mathcal{M}}
+\newcommand{\cP}{\mathcal{P}}
+\newcommand{\cQ}{\mathcal{Q}}
+\newcommand{\cS}{\mathcal{S}}
+\newcommand{\cU}{\mathcal{U}}
+\newcommand{\bfone}{\mathbf{1}}
+\newcommand{\bm}{\mathbf{m}}
+\DeclareMathOperator{\Isom}{Isom}
+\DeclareMathOperator{\dist}{dist}
+\DeclareMathOperator{\diam}{diam}
+\DeclareMathOperator{\vol}{vol}
+\DeclareMathOperator{\covol}{covol}
+\DeclareMathOperator{\supp}{supp}
+\DeclareMathOperator{\SL}{SL}
+\DeclareMathOperator{\GL}{GL}
+\DeclareMathOperator{\Unif}{Unif}
+\DeclareMathOperator{\Binomial}{Binomial}
+\DeclareMathOperator{\Reop}{Re}
+\newcommand{\II}{\mathrm{II}}
+\newcommand{\op}{\mathrm{op}}
+\newcommand{\loc}{\mathrm{loc}}
+\newcommand{\flatlab}{\mathrm{flat}}
+\newcommand{\lat}{\mathrm{lat}}
+\newcommand{\add}{\mathrm{add}}
+\newcommand{\res}{\mathrm{res}}
+\newcommand{\ret}{\mathrm{ret}}
+\newcommand{\omitlab}{\mathrm{omit}}
+\newcommand{\main}{\mathrm{main}}
+\newcommand{\arxiv}[1]{\href{https://arxiv.org/abs/#1}{\texttt{arXiv:#1}}}
+\newcommand{\doi}[1]{\href{https://doi.org/#1}{\texttt{doi:#1}}}
+
+\title[Gruber's Hexagonal Conjecture on Spheres and Disks]{Gruber's Hexagonal Conjecture Holds \\ on Spheres and Fails on Disks}
+\author[Dave Goel]{Dave Goel\\[6pt]\normalfont\small\NoCaseChange{\href{https://doi.org/10.5281/zenodo.25290765}{December 16, 2026, 12:36 UTC}\textsuperscript{\normalfont 1} \textperiodcentered{} \href{https://mathpreprints.org/DWBPH.KPUGR}{mathpreprints.org/DWBPH.KPUGR}}}
+\subjclass[2020]{Primary 52C17, 31B15; Secondary 78A30, 11H06, 60G55}
+\keywords{Thomson problem, Gruber's hexagonal conjecture, Riesz energy, crystallization, $E_8$ lattice, Leech lattice, Brauchart--Hardin--Saff conjecture, homogeneous manifolds}
+
+\begin{document}
+
+\begin{abstract}
+Thomson's problem asks how $N$ repelling charges arrange themselves on the sphere $S^2$. In 2000 Gruber conjectured that, as $N \to \infty$, the minimizers form an asymptotically regular hexagonal pattern. We prove this conjecture and its analogues in dimensions $8$ and $24$. Let $d \in \{2, 8, 24\}$ and let $M$ be a compact smooth $d$-dimensional submanifold of Euclidean space whose Euclidean symmetries act transitively on it. Nearly optimal $N$-point configurations for the Riesz $s$-energy ($s > -2$) or the logarithmic energy on $S^d$, and for the Riesz $s$-energy with $s \ge d$ on every such $M$, are uniformly distributed and, around all but $o(N)$ points, close to a copy of the triangular, $E_8$ or Leech lattice, respectively. We also find the $N^2$ term of the energy at $s = d$, conjectured on $S^d$ by Brauchart, Hardin and Saff. Finally, Gruber's analogous conjecture for planar domains fails on the disk.\footnotemark[2]
+\end{abstract}
+
+\maketitle
+
+
+
+\footnotetext[1]{\raggedright Public chronology (UTC; \href{https://github.com/david44hello/paper_spherical-crystallization/tree/main/timestamps}{timestamp proofs} on GitHub):
+\begin{itemize}[leftmargin=1.05em,topsep=0.5pt,itemsep=0.2pt,parsep=0pt]\raggedright
+\item \textbf{2026-12-16, 12:36 UTC} --- v1: \href{https://doi.org/10.5281/zenodo.25290765}{doi:10.5281/zenodo.25290765} (latest \href{https://doi.org/10.5281/zenodo.25290764}{25290764}) $\cdot$ \href{https://github.com/david44hello/paper_spherical-crystallization/tree/v1.17}{GitHub v1} $\cdot$ \href{https://hexagonmath.org/2612.02883}{Hexagon 2612.02883}
+\item \textbf{2026-12-22, 20:23 UTC} --- v2: \href{https://doi.org/10.5281/zenodo.25542443}{doi:10.5281/zenodo.25542443} $\cdot$ \href{https://github.com/david44hello/paper_spherical-crystallization/tree/v2}{GitHub v2}
+\end{itemize}}
+\footnotetext[2]{\raggedright Lean~4 source: \url{https://github.com/david44hello/paper_spherical-crystallization/tree/v1.17/lean} (checked with \texttt{lake comparator} using \texttt{nanoda}~0.4.32). 2 of 10 checked statements are proved unconditionally (Proposition~1.5 on the disk, and Lemmas~3.1 and~3.2 of the companion paper~\cite{Goe26}, which shares this Lean code), and 8 (including Theorem~1.1, Corollary~1.2, Theorem~1.4, and Propositions~3.1 and~3.3) are proved from the geometric estimates for the manifold that this paper proves by hand, for spherical caps from rotation invariance, and in part from the Gaussian universal optimality and periodic uniqueness theorems~\cite{CKMRV22,Ope26a} and the defining properties of the Leech lattice, passed as theorem inputs (not formalized in Lean, and not custom Lean axioms). Theorem~1.1, Corollary~1.2, and Theorem~1.4 with the value (1.12) are not formalized as stated.}
+\setcounter{footnote}{2}
+
+\section{Introduction}\label{sec:intro}
+
+We ask how $N$ mutually repelling Coulomb charges arrange themselves on the sphere $S^2$; this is Thomson's problem, named after J.~J.~Thomson's 1904 model of the atom~\cite{Tho04}. Blanc and Lewin discuss Thomson's problem in their survey of the crystallization conjecture~\cite[Section~2.7]{BL15} and link it to Smale's seventh problem~\cite{Sma98}. Across numerical studies of the Coulomb energy, the logarithmic energy, and other Riesz energies, the minimizing points fall into the same local pattern. Outside a sparse set of defects, they form a nearly regular hexagonal lattice of nearest-neighbor spacing
+\begin{equation}\label{eq:sigma-sphere}
+  \sigma_N = \sqrt{\frac{8\pi}{\sqrt{3}\,N}}.
+\end{equation}
+Saff and Kuijlaars highlighted this local order in their survey~\cite[pp.~5--6]{SK97}, and Gruber~\cite[Section~7.1]{Gru00} stated it as a formal conjecture. Following~\cite[Section~4.3]{Gru00}, we call $X_N$ \emph{asymptotically regular hexagonal of edge length $\sigma_N$} if, outside $o(N)$ exceptional points, every $x \in X_N$ has exactly six other points $y_1, \dots, y_6$ of $X_N$ within distance $1.1\,\sigma_N$ obeying
+\begin{equation}\label{eq:gruber-def}
+  \operatorname{dist}(x, y_k) = (1 + o(1))\,\sigma_N,
+  \qquad
+  \operatorname{dist}(y_k, y_{k+1}) = (1 + o(1))\,\sigma_N
+  \qquad (k \in \bZ/6\bZ).
+\end{equation}
+Gruber conjectured that Coulomb minimizers on $S^2$ satisfy this property. In~\cite[Section~7.2]{Gru00}, he stated the same conjecture, with $\sigma_N = (2\,\mathrm{area}/(\sqrt{3}\,N))^{1/2}$, for every Jordan domain on a Riemannian surface and every positive, continuous, strictly decreasing force.
+
+\begin{figure}[t!]
+\centering
+\includegraphics[width=\textwidth]{fig1_landscape_A.pdf}
+\caption{What was known and what we prove in this paper for $d \in \{2, 8, 24\}$. Rows show the energy regimes; columns show the optimal energy on round spheres, the optimal energy on a compact homogeneous manifold $M$, and local crystallization. \textbf{(a)}~Prior work (for $s > d$ see~\cite{HS05,HSSS17,CKMRV22,Ope26a}). \textbf{(b)}~Results of this paper. Dashed cells mark what we prove in the companion paper~\cite{Goe26}: the second-order subcritical and logarithmic energies on general $M$, and crystallization there. \textbf{(c)}~A low-energy Coulomb set of $N = 400$ points on $S^2$, found by gradient descent from a spiral and viewed from one side. Green points have six Delaunay neighbors, orange points five, and blue points seven; by Euler's formula we have $\sum_i (6 - \deg x_i) = 12$. \textbf{(d)}~The closed disk with $N = 48$. Gray circles show the triangular grid of edge $\sigma_N$ predicted by Gruber's conjecture, while red marks the logarithmic minimizer: $48$ equally spaced points on the boundary circle.}
+\label{fig:landscape}
+\end{figure}
+
+A parallel line of work studies the minimal energy itself. For background we refer to the monograph of Borodachov, Hardin and Saff~\cite{BHS19} and to Cohn and Kumar's notion of universal optimality~\cite{CK07}. Brauchart, Hardin and Saff~\cite{BHS12} conjectured the second term in the large-$N$ expansion of the minimal Riesz and logarithmic energies on $S^d$. In dimensions $2$, $8$ and $24$, their constants come from the Epstein zeta function of the triangular lattice $A_2$, the $E_8$ lattice and the Leech lattice. We call a lattice of covolume one in $\bR^d$ \emph{universally optimal} if, among all periodic point sets of density one, it minimizes the energy per point (the average of $\sum_{y \neq x} f(|x - y|^2)$ over points $x$ in a period cell) for every completely monotone $f$. The Gaussians $f(r) = e^{-\pi t r}$ form the basic case. Among dimensions $d \ge 2$, we now have universal optimality in dimensions $2$, $8$ and $24$: Cohn, Kumar, Miller, Radchenko and Viazovska proved it for $E_8$ and the Leech lattice~\cite[Theorem~1.4]{CKMRV22}, and~\cite{Ope26a,Ope26b} proved it for $A_2$.
+
+From these theorems, Kitamura~\cite{Kit26a} proved the conjectured second-order terms on $S^2$, $S^8$ and $S^{24}$ for $-2 < s < d$ and for the logarithmic energy. At the critical exponent $s = d$, Steinerberger~\cite{Ste26} built point sets on $S^2$ matching the conjectured value from above. On general compact homogeneous submanifolds, Beltr\'an, Giannitsi, Hardin and Matzke~\cite[Theorem~1.4]{BGHM26} proved two-sided bounds of the right order.
+
+In Euclidean space, Petrache and Serfaty~\cite[Theorem~2 and Corollaries~3--4]{PS20} showed that universal optimality makes $\Lambda_d$ minimize the periodic, jellium and renormalized Coulomb and Riesz energies. Combined with~\cite{Ope26a} and a theorem of B\'etermin and Sandier~\cite[Theorem~1.5]{BS18}, these results give a second route to the logarithmic constant on $S^2$. For infinite point sets whose pair distances lie in the shells of a lattice, Cohn and Elkies~\cite[Lemma~8.2]{CE03}, Cohen, Cohn and Viazovska~\cite[Lemma~3.3]{CCV26} and Kitamura~\cite{Kit26b} developed rigidity arguments for such point sets.
+
+We map out what was known in Figure~\ref{fig:landscape}. Earlier work treated either global energy or infinite Euclidean point sets. It left open both the local shape of \emph{finite} optimal sets on curved manifolds and the energy lower bound at $s = d$. We settle both in dimensions $2$, $8$ and $24$: we show that Coulomb minimizers on $S^2$ are asymptotically regular hexagonal (Corollary~\ref{cor:gruber}), while on the closed disk they are not (Proposition~\ref{prop:disk}).
+
+\subsection{Setting}\label{subsec:notation}
+
+Throughout, we fix $d \in \{2, 8, 24\}$ and let $M \subset \bR^m$ ($m > d$) be a smooth, compact, embedded $d$-dimensional submanifold without boundary. We assume $M$ is \emph{extrinsically homogeneous}, meaning that for all $x, y \in M$ there is an isometry $T$ of $\bR^m$ with $T(M) = M$ and $T(x) = y$. We do not require $M$ to be connected; any multiple components are mutually isometric. Standard examples are the round spheres $S^d \subset \bR^{d+1}$, flat Clifford tori, compact Lie groups and symmetric spaces with equivariant isometric embeddings, and products of such manifolds whose dimensions sum to $2$, $8$ or $24$.
+
+We write $\cH^d$ for $d$-dimensional Hausdorff measure, and we set $A := \cH^d(M)$ and $\sigma_M := A^{-1}\cH^d|_M$. We denote chordal distance in $\bR^m$ by $|x - y|$ and geodesic distance on $M$ by $\varrho_M(x, y)$ (set to $\infty$ between distinct components). We also write $\omega_d := \pi^{d/2}/\Gamma(d/2 + 1)$ for the unit-ball volume in $\bR^d$.
+
+We take $\Lambda_2 \subset \bR^2$ to be the triangular lattice of covolume $1$, with shortest vector length $\ell_2 := (2/\sqrt{3})^{1/2}$. We put $\Lambda_8 := E_8$ (covolume $1$, $\ell_8 = \sqrt{2}$), and we let $\Lambda_{24}$ be the Leech lattice (covolume $1$, $\ell_{24} = 2$). For fixed $d$ we write $\Lambda := \Lambda_d$, with theta series and Epstein zeta function
+\begin{equation}\label{eq:1.1}
+  \Theta_\Lambda(t) := \sum_{v \in \Lambda} e^{-\pi t |v|^2} \quad (t > 0),
+  \qquad
+  Z_\Lambda(s) := \sum_{v \in \Lambda \setminus \{0\}} |v|^{-s} \quad (\Reop s > d).
+\end{equation}
+We continue $Z_\Lambda$ meromorphically to $\bC$, where it has a single simple pole at $s = d$ of residue $d\omega_d$ and satisfies $Z_\Lambda(0) = -1$. Since $\Lambda_8$ and $\Lambda_{24}$ are self-dual while $\Lambda_2^*$ is a rotated copy of $\Lambda_2$, by Poisson summation we have
+\begin{equation}\label{eq:1.2}
+  \Theta_\Lambda(t) = t^{-d/2}\,\Theta_\Lambda(t^{-1}) \qquad (t > 0).
+\end{equation}
+
+For $N \ge 2$ distinct points $X_N = \{x_1, \dots, x_N\} \subset M$, we study the ordered pair energies
+\begin{equation}\label{eq:1.3}
+  E_s(X_N) := \sum_{i \neq j} |x_i - x_j|^{-s} \quad (s > -2,\ s \neq 0),
+  \qquad
+  E_{\log}(X_N) := -\sum_{i \neq j} \log |x_i - x_j|.
+\end{equation}
+We define the optimal energy $E_s(M; N)$ as the infimum of $E_s(X_N)$ over $N$-point sets when $s > 0$ and the supremum when $-2 < s < 0$, and $E_{\log}(M; N)$ as the infimum of $E_{\log}$. For $-2 < s < d$ ($s \neq 0$) and for the logarithmic kernel, we write the continuous background energies
+\begin{equation}\label{eq:1.5}
+  I_s(M) := \iint |x - y|^{-s}\,d\sigma_M(x)\,d\sigma_M(y),
+  \qquad
+  W_{\log}(M) := -\iint \log |x - y|\,d\sigma_M(x)\,d\sigma_M(y).
+\end{equation}
+We set $R := (N/A)^{1/d}$, the inverse of the typical spacing, and we call a sequence $(X_N)_{N \ge 2}$ \emph{near-optimal} for $s$ (or for the logarithmic energy) if
+\begin{equation}\label{eq:1.6}
+  \bigl|E_s(X_N) - E_s(M; N)\bigr| =
+  \begin{cases}
+    o(N^{1+s/d}), & s \neq d, \\
+    o(N^2), & s = d,
+  \end{cases}
+  \qquad\text{or}\qquad
+  \bigl|E_{\log}(X_N) - E_{\log}(M; N)\bigr| = o(N).
+\end{equation}
+
+To inspect the neighborhood of a point $x \in M$ at spacing scale, we use the exponential map $\exp_x : T_x M \to M$, the injectivity radius $\rho_0 > 0$ of $M$, and an orthonormal map $\iota_x : T_x M \to \bR^d$. For $T > 0$ with $T/R < \rho_0$, we set
+\begin{equation}\label{eq:1.7}
+  \Xi_{N, x, T} := \bigl\{ R\,\iota_x(\exp_x^{-1}(y)) : y \in X_N,\ \varrho_M(x, y) \le T/R \bigr\} \subset \bR^d.
+\end{equation}
+
+\subsection{Main results}\label{subsec:theorems}
+
+\begin{theorem}[Local crystallization]\label{thm:cryst}
+Let $(X_N)$ be near-optimal for some $s > -2$, $s \neq 0$, or for the logarithmic energy, and assume that $s \ge d$ or that $M = S^d$. Then:
+\begin{enumerate}
+  \item The empirical measures $\frac{1}{N}\sum_{x \in X_N} \delta_x$ converge weakly to $\sigma_M$.
+  \item There exist $T_N \to \infty$, $\delta_N \to 0$ and subsets $E_N \subset X_N$ with $\#E_N = o(N)$ such that for every $x \in X_N \setminus E_N$ there are $O_x \in O(d)$ and a bijection $\varphi_x : \Xi_{N, x, T_N} \to O_x \Lambda \cap \overline{B(0, T_N)}$ with
+  \begin{equation}\label{eq:1.8}
+    |\varphi_x(u) - u| \le \delta_N \qquad (u \in \Xi_{N, x, T_N}).
+  \end{equation}
+  \item If $d = 2$, then $X_N$ is asymptotically regular hexagonal of edge length
+  \begin{equation}\label{eq:1.9}
+    \sigma_N = \Bigl(\frac{2A}{\sqrt{3}\,N}\Bigr)^{1/2},
+  \end{equation}
+  in the sense of~\eqref{eq:gruber-def}, both for the geodesic distance $\varrho_M$ and for the chordal distance.
+\end{enumerate}
+\end{theorem}
+
+\begin{corollary}[Gruber's conjecture on the sphere]\label{cor:gruber}
+Minimizers of the Coulomb energy $E_1$ on $S^2$ are asymptotically regular hexagonal of edge length~\eqref{eq:sigma-sphere}. The same holds for minimizers of $E_s$ for every $s > 0$, for logarithmic Fekete points, for maximizers of $E_s$ with $-2 < s < 0$ (in particular for points with maximal sum of distances), and for $N$-point sets on $S^2$ with minimal $L^2$ spherical cap discrepancy (the mean square, over all spherical caps, of the difference between the fraction of points in the cap and its normalized area).
+\end{corollary}
+
+\begin{remark}\label{rem:cryst}
+(a)~We need the hypothesis ``$s \ge d$ or $M = S^d$'' only to know the energy expansion. In Theorem~\ref{thm:criterion} below, we prove that any sequence whose energy matches the lattice second-order term crystallizes on every $M$. We prove that energy term for $s \ge d$ in Theorem~\ref{thm:crit}. Kitamura~\cite{Kit26a} proved it for $-2 < s < d$ and for the logarithmic energy on $S^d$ (see Table~\ref{tab:regimes}). In the companion paper~\cite{Goe26}, we prove it for $-2 < s < d$ and the logarithmic energy on every $M$. Theorem~\ref{thm:cryst} then holds in all of those regimes.
+(b)~We may take $T_N = o(R^{1/2})$. On such windows, geodesic and chordal distances differ by a relative error $O(T_N^2/R^2)$, and we obtain the same matching for the scaled projections $R\,\iota_x(\pi_{T_x M}(y - x))$ in place of normal coordinates (Theorem~\ref{thm:local-cryst}).
+(c)~We do not address the exact count of defects, such as the twelve disclinations seen on $S^2$, nor the global minimum pair distance.
+\end{remark}
+
+\begin{theorem}[Critical and hypersingular energies]\label{thm:crit}
+\begin{enumerate}
+  \item As $N \to \infty$,
+  \begin{equation}\label{eq:1.10}
+    E_d(M; N) = \frac{\omega_d}{A}\, N^2 \log N + C_{d,d}(M)\, N^2 + o(N^2),
+    \qquad
+    C_{d,d}(M) := \lim_{s \to d^-} \Bigl[ I_s(M) + A^{-s/d} Z_{\Lambda}(s) \Bigr].
+  \end{equation}
+  For $M = S^d$ this is the expansion conjectured by Brauchart, Hardin and Saff~\cite[Conjecture~5]{BHS12}, up to the error term. On $S^2$ we have $\omega_2/A = 1/4$ and
+  \begin{equation}\label{eq:C22}
+    C_{2,2}(S^2) = \frac{1}{4}\bigl(\gamma - \log(2\sqrt{3}\,\pi)\bigr) + \frac{\sqrt{3}}{4\pi}\bigl(\gamma_1(2/3) - \gamma_1(1/3)\bigr) = -0.0857684103\dots,
+  \end{equation}
+  where $\gamma$ is Euler's constant and $\gamma_1(a)$ is the first generalized Stieltjes constant.
+  \item For every fixed $s > d$,
+  \begin{equation}\label{eq:1.12}
+    E_s(M; N) = A^{-s/d} Z_{\Lambda}(s)\, N^{1 + s/d} + o(N^{1 + s/d}).
+  \end{equation}
+\end{enumerate}
+\end{theorem}
+
+In part~(1), we obtain the lower bound matching Steinerberger's upper bound~\cite{Ste26} on $S^2$, and both bounds are new on $S^8$, $S^{24}$, and every other $M$. For the periodic energy on flat tori, the next-order results of~\cite{HSSS17} concern $s \neq d$; at $s = d$ they give only the leading term. Part~(2) was already known. Hardin and Saff~\cite{HS05} proved $E_s(M; N) \sim C_{s,d} A^{-s/d} N^{1+s/d}$ with a constant $C_{s,d}$ independent of $M$, and Hardin, Saff, Simanek and Su~\cite{HSSS17} wrote $C_{s,d}$ as a limit of periodic energies. From universal optimality~\cite{CKMRV22,Ope26a} we then have $C_{s,d} = Z_\Lambda(s)$. In Section~\ref{sec:crit-upper} we give a direct proof of~\eqref{eq:1.12} alongside the critical case.
+
+\begin{proposition}[Gruber's conjecture fails on the disk]\label{prop:disk}
+Let $D \subset \bR^2$ be the closed unit disk and $\sigma_N := (2\pi/(\sqrt{3}\,N))^{1/2}$. For the logarithmic potential and for the Coulomb potential $|x - y|^{-1}$, minimizing $N$-point configurations on $D$ are not asymptotically regular hexagonal of edge length $\sigma_N$.
+\end{proposition}
+
+
+\begin{table}[t!]
+\centering
+\footnotesize
+\renewcommand{\arraystretch}{1.25}
+\begin{tabular}{@{}lll@{}}
+\toprule
+\textbf{Regime} & \textbf{Optimal energy} & \textbf{Source} \\
+\midrule
+$s > d$ & $A^{-s/d} Z_\Lambda(s) N^{1+s/d} + o(N^{1+s/d})$ & \cite{HS05,HSSS17}; Theorem~\ref{thm:crit}(2) \\
+$s = d$ & $\frac{\omega_d}{A} N^2 \log N + C_{d,d}(M) N^2 + o(N^2)$ & Theorem~\ref{thm:crit}(1) \\
+$-2 < s < d$, $s \neq 0$ & $I_s(M) N^2 + A^{-s/d} Z_\Lambda(s) N^{1+s/d} + o(N^{1+s/d})$ & \cite{Kit26a} on $S^d$; \cite{Goe26} on $M$ \\
+logarithmic & $W_{\log}(M) N^2 - \frac{1}{d} N \log N + \bigl(\frac{1}{d}\log A + Z'_\Lambda(0)\bigr) N + o(N)$ & \cite{Kit26a} on $S^d$; \cite{Goe26} on $M$ \\
+\bottomrule
+\end{tabular}
+\vspace{4pt}
+\caption{Second-order energy expansions on a compact homogeneous $d$-manifold $M$ of volume $A$, $d \in \{2, 8, 24\}$. Theorem~\ref{thm:criterion} converts each of them into local crystallization.}
+\label{tab:regimes}
+\end{table}
+
+\subsection{Idea of the proof}\label{subsec:strategy}
+
+We rescale $X_N$ by $R$ so that the points $y_i = R x_i$ have unit density, and we work with the Gaussian pair sums
+\begin{equation}\label{eq:HN-intro}
+  H_N(t) := \frac{1}{N} \sum_{i, j = 1}^N e^{-\pi t |y_i - y_j|^2} \qquad (t > 0).
+\end{equation}
+We carry out the proof in four steps.
+
+(i)~\emph{A lower bound for every Gaussian.} We cut $M$ into almost flat charts and slice each chart into mesoscopic cubes. We wrap each cube in an empty collar and tile the padded boxes periodically in $\bR^d$ (Figure~\ref{fig:mechanism}(a)). Applying universal optimality of $\Lambda$ to this periodic point set, we obtain
+\begin{equation}\label{eq:lower-intro}
+  \liminf_{N \to \infty} H_N(t) \ge \Theta_\Lambda(t) \qquad \text{for every } t > 0,
+\end{equation}
+for \emph{every} sequence $(X_N)$, without assuming uniform distribution or separation (Proposition~\ref{prop:gauss-lower}).
+
+(ii)~\emph{All energies as Gaussian averages.} Using Mellin's formula
+\begin{equation}\label{eq:mellin-intro}
+  r^{-s} = \frac{\pi^{s/2}}{\Gamma(s/2)} \int_0^\infty t^{s/2 - 1} e^{-\pi t r^2}\,dt \qquad (r, s > 0),
+\end{equation}
+we write each normalized energy as an integral of $H_N(t)$ against a positive weight after subtracting the continuous background (Lemma~\ref{lem:mellin}). By Fatou's lemma and~\eqref{eq:lower-intro}, we obtain lower bounds for all the optimal energies.
+
+(iii)~\emph{Saturation.} When $(X_N)$ matches the lattice energy to second order, the Fatou bounds in~(ii) are sharp, and positivity forces
+\begin{equation}\label{eq:sat-intro}
+  \lim_{N \to \infty} H_N(t) = \Theta_\Lambda(t) \qquad \text{for every } t > 0.
+\end{equation}
+From~\eqref{eq:sat-intro}, we see that the scaled pair distances tend to the shells $\{|v| : v \in \Lambda\}$ of $\Lambda$ (Proposition~\ref{prop:saturation}). For $s \ge d$, we prove the matching upper bound by placing lattice patches inside the charts (Section~\ref{sec:crit-upper}), proving Theorem~\ref{thm:crit}.
+
+(iv)~\emph{Rigidity.} When we view the rescaled point sets from a random base point of $M$, they converge along subsequences to a stationary point process of intensity one whose pair distances all lie in the shells of $\Lambda$. Once we rescale, every squared pair distance is an even integer, so we see that the pairwise differences span a lattice of covolume at least that of $\Lambda$. Since the intensity is one, we lose no lattice site, and every limit realization is a full translate of a covolume-one lattice. For $d = 2$ we pin down this lattice as $A_2$ by reducing binary quadratic forms, while for $d \in \{8, 24\}$ we identify it as $\Lambda$ via the uniqueness part of~\cite[Theorem~1.4]{CKMRV22}. We then pass from typical base points on $M$ to typical particles of $X_N$ (Section~\ref{sec:cryst}).
+
+In Section~\ref{sec:disk}, we show that Gruber's conjecture fails on the closed unit disk. Logarithmic minimizers sit on the boundary circle, and Coulomb minimizers follow M.~Riesz's equilibrium law~\cite{Rie38} $(2\pi\sqrt{1 - |y|^2})^{-1}$, which puts half of the charges into an outer annulus of area $\pi/4$.
+
+We record three geometric facts about $M$ in Section~\ref{sec:setting}, prove (i)--(iii) in Section~\ref{sec:gaussian}, establish the upper bound for $s \ge d$ in Section~\ref{sec:crit-upper}, prove (iv) in Section~\ref{sec:cryst}, and treat the disk in Section~\ref{sec:disk}. We place the routine proofs in Appendices~\ref{app:charts}--\ref{app:particles}.
+
+\begin{figure}[t!]
+\centering
+\includegraphics[width=\textwidth]{fig2_mechanism_A.pdf}
+\caption{Three steps in our proofs. \textbf{(a)}~Padded periodization of a chart cube of side $\sqrt{R}$ with an empty collar of width $\log R$ (Section~\ref{sec:gaussian}). \textbf{(b)}~In the triangular lattice, the six nearest neighbors of $p$ lie at distance $\sigma_N$ and the next shell lies at $\sqrt{3}\,\sigma_N$, so the closed ball of radius $1.1\,\sigma_N$ (dashed) holds exactly six neighbors (Corollary~\ref{cor:hex}). \textbf{(c)}~The Coulomb equilibrium density on the closed unit disk, $\rho(r) = (2\pi\sqrt{1 - r^2})^{-1}$, divided by the uniform density $1/\pi$ (dashed). The shaded outer annulus $\sqrt{3}/2 \le r \le 1$ has area $\pi/4$ and holds half of the charges, while disjoint disks of radius $\sigma_N/2$ fit at most $\sqrt{3}/(2\pi) \approx 0.276$ of all $N$ charges there at spacing $\sigma_N$ (Proposition~\ref{prop:disk}).}
+\label{fig:mechanism}
+\end{figure}
+
+\section{Geometric preliminaries}\label{sec:setting}\label{sec:geom}
+
+We rely on three geometric facts about $M$, which we state and prove in full in Appendix~\ref{app:charts}.
+
+(1)~\emph{Charts} (Lemma~\ref{lem:charts}). For every $\varepsilon \in (0, 1/2)$, we cut $M$ into finitely many Borel pieces $V_1, \dots, V_K$. Each piece lies in the image of a cube $[-a_k, a_k]^d$ under a smooth map $\psi_k$ that preserves volume, $\cH^d(\psi_k(E)) = \cL^d(E)$, and distorts chordal distances by a factor between $(1+\varepsilon)^{-1}$ and $1+\varepsilon$. The $\delta$-neighborhood of the seams $\bigcup_k \partial V_k$ has volume $O_\varepsilon(\delta)$. We need exact volume preservation in Section~\ref{sec:crit-upper} so that every lattice cell placed in a chart carries unit volume. That controls the long-range energy.
+
+(2)~\emph{Chords and geodesics} (Lemma~\ref{lem:chord-geod}). For short chords we have $|x - y| \le \varrho_M(x, y) \le |x - y|(1 + C|x - y|^2)$, and normal coordinates differ from projected chords by $O(|x - y|^3)$.
+
+(3)~\emph{A Gaussian integral} (Lemma~\ref{lem:row-int}). By extrinsic homogeneity, the integral
+\[
+  b(u) = \int_M e^{-\pi u |x - y|^2}\,d\cH^d(y)
+\]
+does not depend on $x \in M$, and we have $b(u) = u^{-d/2}\bigl(1 + O(u^{-1})\bigr)$ as $u \to \infty$. Homogeneity enters our proofs precisely through this constant background integral.
+
+
+\section{The Gaussian lower bound and saturation}\label{sec:gaussian}
+
+For any $N$-point set $X_N = \{x_1, \dots, x_N\} \subset M$, we set $R := (N/A)^{1/d}$, $M_R := R M \subset \bR^m$, $y_i := R x_i \in M_R$, $\mu_N := \sum_{i=1}^N \delta_{y_i}$ and $\lambda_R := \cH^d|_{M_R}$ (a measure of mass $N$), and we define the rescaled Gaussian sums
+\begin{equation}\label{eq:3.1}
+  H_N(t) := \frac{1}{N} \sum_{i, j = 1}^N e^{-\pi t |y_i - y_j|^2},
+  \qquad
+  B_N(t) := R^d b(R^2 t),
+  \qquad
+  D_N(t) := H_N(t) - B_N(t) \qquad (t > 0).
+\end{equation}
+On $\bR^m$, the Gaussian kernel $e^{-\pi t |y - z|^2}$ has strictly positive Fourier transform $t^{-m/2} e^{-\pi |\xi|^2 / t}$. Since $\int_{M_R} e^{-\pi t |y - z|^2}\,d\lambda_R(z) = B_N(t)$ does not depend on $y \in M_R$ and $\mu_N(M_R) = \lambda_R(M_R) = N$, we apply Bochner's theorem to the finite signed measure $\mu_N - \lambda_R$ and obtain
+\begin{equation}\label{eq:3.2}
+  \begin{aligned}
+    D_N(t) &= \frac{1}{N} \iint_{\bR^m \times \bR^m} e^{-\pi t |y - z|^2}\,d(\mu_N - \lambda_R)(y)\,d(\mu_N - \lambda_R)(z) \\
+    &= \frac{t^{-m/2}}{N} \int_{\bR^m} e^{-\pi |\xi|^2 / t}\,|\widehat{\mu_N - \lambda_R}(\xi)|^2\,d\xi \ge 0
+  \end{aligned}
+\end{equation}
+for every $t > 0$. Throughout what follows, $D_N(t) \ge 0$ lets us subtract the continuous background without losing our lower bound. We also have $H_N(t) \ge 1$, since every off-diagonal term is positive and the diagonal adds $1$.
+
+Next we prove part~(i) of Section~\ref{subsec:strategy} (Figure~\ref{fig:mechanism}(a)). With empty collars we suppress cross-box interactions to exponentially small Gaussian tails even if all $N$ particles pack into one box; the chart seams add at most $O(N/\sqrt{R})$ extra volume, and we absorb chart distortion by replacing $t$ with $t(1+\varepsilon)^2$.
+
+\begin{proposition}[Gaussian lower bound]\label{prop:gauss-lower}
+Let $d \in \{2, 8, 24\}$ and $\Lambda = \Lambda_d$. For every sequence $(X_N)_{N \ge 2}$ of $N$-point configurations on $M$ and every fixed $t > 0$,
+\begin{equation}\label{eq:3.3}
+  \liminf_{N \to \infty} H_N(t) \ge \Theta_\Lambda(t).
+\end{equation}
+\end{proposition}
+
+\begin{proof}
+Given $t > 0$ and $\varepsilon \in (0, 1/2)$, we take our finite volume-preserving $(1+\varepsilon)$-bi-Lipschitz chart cover and disjoint Borel pieces $\{(\psi_k, [-a_k, a_k]^d, V_k)\}_{k=1}^K$ of $M$ from Lemma~\ref{lem:charts}, with seam set $\Sigma$. On $M_R = R M$, we define $\psi_{k, R}(w) := R\,\psi_k(w/R)$ on $[-R a_k, R a_k]^d$; this rescaled chart preserves $\lambda_R$ and obeys~\eqref{eq:2.1} for chordal distances in $M_R$.
+
+With cube side $h := \sqrt{R}$ and collar width $g := \log R$, we choose $R$ large enough that $h > 10$ and $g > 1$. Inside each chart box $[-R a_k, R a_k]^d \subset \bR^d$, we tile $\bR^d$ by cubes $Q \in h\bZ^d + [0, h)^d$ and keep every cube $Q$ meeting $\psi_{k, R}^{-1}(R V_k)$ (partial seam cubes included). For the disjoint union $\cQ_N$ of all kept pairs $(k, Q)$ over $k = 1, \dots, K$, we write $M_{\mathrm{c}} := \#\cQ_N$.
+
+Every point $y_i \in R X_N$ falls in a unique piece $R V_k$ and hence in a unique cube $(k, Q) \in \cQ_N$. Inside $[0, h)^d$, we let $P_{k, Q}$ be the translate of $\psi_{k, R}^{-1}(R X_N \cap R V_k) \cap Q$, so that $\sum_{(k, Q) \in \cQ_N} \# P_{k, Q} = N$. To bound $M_{\mathrm{c}} h^d$, we note that any kept cube $(k, Q)$ either lies wholly inside $\psi_{k, R}^{-1}(R V_k)$, where it adds exact volume $h^d$ to $\lambda_R(R V_k)$, or hits $\psi_{k, R}^{-1}(R \Sigma)$. In the boundary case, $\psi_{k, R}(Q)$ stays within $(1+\varepsilon)\sqrt{d}\,h$ of $R\Sigma$ in $M_R$, so $R^{-1}\psi_{k, R}(Q)$ lies in the $O_\varepsilon(R^{-1/2})$-neighborhood of $\Sigma$ in $M$. On those boundary cubes we use the smooth extension of $\psi_k$ to $(-2a_k, 2a_k)^d$ together with Lemma~\ref{lem:charts}(3) at $\delta = O_\varepsilon(R^{-1/2})$; we thus bound the total volume of all partial cubes by $O_\varepsilon(R^d \cdot R^{-1/2}) = O_\varepsilon(N / \sqrt{R})$. Hence
+\begin{equation}\label{eq:3.4}
+  N \le M_{\mathrm{c}} h^d \le N + O_\varepsilon(N / \sqrt{R}).
+\end{equation}
+
+Around each kept cube $[0, h)^d$, we now place an empty collar of width $g = \log R$ on all faces to build a padded box of side $h + 2g$. Along the first coordinate axis, we line up all $M_{\mathrm{c}}$ padded boxes into one period cell $\cP_N := [0, M_{\mathrm{c}}(h + 2g)) \times [0, h + 2g)^{d-1} \subset \bR^d$, and we repeat it over the lattice $L_N := M_{\mathrm{c}}(h + 2g)\bZ \times (h + 2g)\bZ^{d-1}$ to get an $L_N$-periodic configuration $\cC_N \subset \bR^d$. By~\eqref{eq:3.4}, its density obeys
+\begin{equation}\label{eq:3.5}
+  \eta_N := \frac{N}{\vol(\cP_N)} = \frac{N}{M_{\mathrm{c}}(h + 2g)^d} = \frac{N}{M_{\mathrm{c}} h^d} \left(1 + \frac{2\log R}{\sqrt{R}}\right)^{-d} \longrightarrow 1 \qquad (N \to \infty).
+\end{equation}
+To normalize to unit density, we set $\widetilde{\cC}_N := \eta_N^{1/d}\,\cC_N$ and $t_N := t (1+\varepsilon)^2 \eta_N^{-2/d}$.
+
+Next we compare the periodic Gaussian energy per particle of $\widetilde{\cC}_N$ at $t_N$ with $H_N(t)$. By periodicity, we write the lower Gaussian energy per particle of $\widetilde{\cC}_N$ as its per-cell average:
+\begin{equation}\label{eq:3.6}
+  E_{t_N}(\widetilde{\cC}_N) + 1 = \frac{1}{N} \sum_{x \in \cC_N \cap \cP_N} \sum_{y \in \cC_N} e^{-\pi t (1+\varepsilon)^2 |x - y|^2}.
+\end{equation}
+In the inner sum over $y \in \cC_N$, we separate two parts: in part~(i) we collect all points $y$ in the same padded box $(k, Q)$ as $x$, and in part~(ii) we collect all other padded boxes, including nonzero $L_N$-translates of $(k, Q)$.
+
+For part~(i), if $x$ and $y$ sit in the same box $(k, Q)$ and arise from $y_i, y_j \in R X_N \cap R V_k$, then by~\eqref{eq:2.1} we have $|y_i - y_j| \le (1+\varepsilon)|x - y|$, and therefore
+\begin{equation}\label{eq:3.7}
+  e^{-\pi t (1+\varepsilon)^2 |x - y|^2} \le e^{-\pi t |y_i - y_j|^2}.
+\end{equation}
+When we sum over $(k, Q) \in \cQ_N$ and over all pairs in each box, we obtain at most $H_N(t)$, with the diagonal $i = j$ counted once per particle.
+
+For part~(ii), we index the padded boxes by $v \in \bZ^d$ with $(k, Q)$ at $v = 0$. Since every box carries an empty width-$g$ collar on all $2d$ faces, any $x$ in box $0$ and any $y$ in box $v \neq 0$ sit at distance at least $2g \|v\|_\infty$. Even if all particles land in one box, each box holds at most $N$ points, so we bound the per-particle contribution of part~(ii) by
+\begin{equation}\label{eq:3.8}
+  N \sum_{v \in \bZ^d \setminus \{0\}} e^{-4\pi t (1+\varepsilon)^2 g^2 \|v\|_\infty^2} \le N \sum_{r = 1}^\infty (2r + 1)^d e^{-4\pi t g^2 r^2} = o(1) \qquad (N \to \infty).
+\end{equation}
+Since $g = \log R$ and $N = A R^d$, we see that $e^{-4\pi t (\log R)^2}$ decays faster than every negative power of $R$ at fixed $t > 0$.
+
+Combining~\eqref{eq:3.6}, \eqref{eq:3.7}, and~\eqref{eq:3.8}, we obtain
+\begin{equation}\label{eq:3.9}
+  E_{t_N}(\widetilde{\cC}_N) + 1 \le H_N(t) + o(1).
+\end{equation}
+In the opposite direction, $\widetilde{\cC}_N$ is a periodic locally finite point set in $\bR^d$ of unit density in centered balls. On the completely monotone kernel $u \mapsto e^{-\pi t_N u}$ of squared distance $u = r^2$, we invoke~\cite[Theorem~1.1]{Ope26a} (or~\cite[Theorem~1.1]{Ope26b}) for $d = 2$ and~\cite[Theorem~1.4]{CKMRV22} for $d \in \{8, 24\}$ to get
+\begin{equation}\label{eq:3.10}
+  E_{t_N}(\widetilde{\cC}_N) + 1 \ge \Theta_\Lambda(t_N).
+\end{equation}
+As $N \to \infty$, from~\eqref{eq:3.9}--\eqref{eq:3.10}, $\eta_N \to 1$, and continuity of $\Theta_\Lambda$ at $t(1+\varepsilon)^2 > 0$, we obtain
+\begin{equation}\label{eq:3.11}
+  \liminf_{N \to \infty} H_N(t) \ge \Theta_\Lambda\bigl(t(1 + \varepsilon)^2\bigr).
+\end{equation}
+Letting $\varepsilon \downarrow 0$ and using continuity of $\Theta_\Lambda$ once more, we get~\eqref{eq:3.3}.
+\end{proof}
+
+Next we express each energy as an integral of $H_N$. With $p := d/2$, $q := s/2$, and $K(q) := \pi^q/\Gamma(q)$, we sum Mellin's identity $r^{-2q} = K(q)\int_0^\infty t^{q-1} e^{-\pi t r^2}\,dt$ over all pairs for $s > d$ and obtain
+\begin{equation}\label{eq:mellin-model}
+  E_s(X_N) = A^{-s/d} N^{1+s/d}\, K(q) \int_0^\infty t^{q-1}\bigl(H_N(t) - 1\bigr)\,dt,
+  \qquad
+  Z_\Lambda(s) = K(q) \int_0^\infty t^{q-1}\bigl(\Theta_\Lambda(t) - 1\bigr)\,dt.
+\end{equation}
+When $s < d$, the macroscopic term $I_s(M) N^2$ (or $W_{\log}(M) N^2$ in the logarithmic case) enters from the background $B_N$. Once we subtract it, we recover the same integral with $D_N$ in place of $H_N$. At the critical exponent $s = d$, both $I_s(M)$ and $A^{-s/d} Z_\Lambda(s)$ have simple poles with opposite residues $\mp d\omega_d/A$; if we split the Mellin integral at $t = 1$, those two poles cancel and leave our constant $C_{d,d}(M)$, a sum of one term from $M$ and one from $\Lambda$. All five identities appear in Lemma~\ref{lem:mellin} (Appendix~\ref{app:mellin}).
+
+From Proposition~\ref{prop:gauss-lower} and Lemma~\ref{lem:mellin}, we obtain the universal energy lower bounds (upper bound for $-2 < s < 0$) together with Gaussian and radial-shell saturation.
+
+\begin{definition}\label{def:sharp}
+A sequence $(X_N)_{N \ge 2}$ of $N$-point configurations on $M$ is \emph{lattice-sharp} for the exponent $s$ (or for the logarithmic energy) if its energy has the lattice second-order term:
+\begin{equation}\label{eq:sharp}
+  \begin{aligned}
+    E_s(X_N) &= A^{-s/d} Z_\Lambda(s)\, N^{1+s/d} + o(N^{1+s/d}) && (s > d), \\
+    E_d(X_N) &= \tfrac{\omega_d}{A} N^2 \log N + C_{d,d}(M)\, N^2 + o(N^2) && (s = d), \\
+    E_s(X_N) &= I_s(M)\, N^2 + A^{-s/d} Z_\Lambda(s)\, N^{1+s/d} + o(N^{1+s/d}) && (-2 < s < d,\ s \neq 0), \\
+    E_{\log}(X_N) &= W_{\log}(M)\, N^2 - \tfrac{1}{d} N \log N + \bigl(\tfrac{1}{d}\log A + Z'_\Lambda(0)\bigr) N + o(N) && (\text{logarithmic}).
+  \end{aligned}
+\end{equation}
+\end{definition}
+
+By~\eqref{eq:1.6} and the triangle inequality, a near-optimal sequence is lattice-sharp whenever the optimal energy itself has the expansion~\eqref{eq:sharp}.
+
+\begin{proposition}[Energy lower bounds and saturation]\label{prop:saturation}
+Let $d \in \{2, 8, 24\}$, $\Lambda = \Lambda_d$, and $M \subset \bR^m$ be as above.
+\begin{enumerate}
+  \item As $N \to \infty$,
+  \begin{equation}\label{eq:3.31}
+    \begin{aligned}
+      \liminf_{N \to \infty} \frac{E_s(M; N) - I_s(M) N^2}{A^{-s/d} N^{1+s/d}} &\ge Z_\Lambda(s) \quad (0 < s < d), \\
+      \limsup_{N \to \infty} \frac{E_s(M; N) - I_s(M) N^2}{A^{-s/d} N^{1+s/d}} &\le Z_\Lambda(s) \quad (-2 < s < 0),
+    \end{aligned}
+  \end{equation}
+  \begin{equation}\label{eq:3.32}
+    \liminf_{N \to \infty} \frac{E_{\log}(M; N) - W_{\log}(M) N^2 + \frac{1}{d}N\log N - \frac{\log A}{d} N}{N} \ge Z'_\Lambda(0),
+  \end{equation}
+  \begin{equation}\label{eq:3.33}
+    \begin{aligned}
+      \liminf_{N \to \infty} \frac{E_d(M; N) - \frac{\omega_d}{A} N^2 \log N}{N^2} &\ge C_{d,d}(M), \\
+      \liminf_{N \to \infty} \frac{E_s(M; N)}{A^{-s/d} N^{1+s/d}} &\ge Z_\Lambda(s) \quad (s > d).
+    \end{aligned}
+  \end{equation}
+  \item Let $(X_N)_{N \ge 2}$ be lattice-sharp (Definition~\ref{def:sharp}) for some $s > -2$, $s \neq 0$, or for the logarithmic energy. Then
+  \begin{equation}\label{eq:3.34}
+    \lim_{N \to \infty} H_N(t) = \Theta_\Lambda(t) \qquad \text{for every } t > 0.
+  \end{equation}
+  Define the off-diagonal radial pair-count measures on $[0, \infty)$ by
+  \begin{equation}\label{eq:3.35}
+    \nu_N := \frac{1}{N} \sum_{1 \le i \neq j \le N} \delta_{|y_i - y_j|},
+    \qquad
+    \nu_\Lambda := \sum_{v \in \Lambda \setminus \{0\}} \delta_{|v|}.
+  \end{equation}
+  Then $\nu_N \to \nu_\Lambda$ vaguely on $[0, \infty)$: for every $f \in C_c([0, \infty))$, $\int_{[0,\infty)} f\,d\nu_N \to \int_{[0,\infty)} f\,d\nu_\Lambda$. In particular, $\nu_N$ has no limiting atom at $0$, and $\nu_N(K) \to 0$ for every compact set $K \subset [0, \infty) \setminus \{|v| : v \in \Lambda \setminus \{0\}\}$.
+\end{enumerate}
+\end{proposition}
+
+\begin{proof}[Sketch of proof]
+In each regime, we write the normalized energy excess via Lemma~\ref{lem:mellin} as a positive constant times $\int_0^\infty f_N(t)\,dt$, where we build $f_N$ from $H_N$ or $D_N$ and bound it below by a fixed integrable function. From Proposition~\ref{prop:gauss-lower}, we have $\liminf_N f_N(t) \ge f_\Lambda(t)$ for every $t$, where $f_\Lambda$ is the lattice counterpart, and by Fatou's lemma we obtain part~(1). When $(X_N)$ is lattice-sharp, the integrals converge to $\int_0^\infty f_\Lambda(t)\,dt$. Equality then holds in Fatou's lemma, and we get $\int_0^\infty |f_N - f_\Lambda|\,dt \to 0$. Since each $H_N$ is monotone in $t$, we obtain $H_N(t) \to \Theta_\Lambda(t)$ for every $t > 0$. Substituting $u = e^{-\pi r^2}$, we recognize $H_N(k+1) - 1$ as the moments of the pair-distance measure $\nu_N$, and by the Weierstrass theorem we conclude $\nu_N \to \nu_\Lambda$. We give the complete proof in Appendix~\ref{app:mellin}.
+\end{proof}
+
+\section{Upper bounds for \texorpdfstring{$s \ge d$}{s >= d}}\label{sec:crit-upper}
+
+In this section we prove the matching upper bounds for the critical Riesz energy ($s = d$) and hypersingular Riesz energies ($s > d$) on every compact smooth extrinsically homogeneous $d$-manifold $M \subset \bR^m$ ($d \in \{2, 8, 24\}$). This completes Theorem~\ref{thm:crit}.
+
+We fix $\varepsilon \in (0, 1/4)$ and take the finite volume-preserving $(1+\varepsilon)$-bi-Lipschitz chart cover and disjoint Borel pieces $\{(\psi_k, [-a_k, a_k]^d, V_k)\}_{k=1}^K$ of $M$ from Lemma~\ref{lem:charts}, with seam set $\Sigma$. We pick a bounded measurable fundamental cell $F_\Lambda \subset \bR^d$ of $\Lambda = \Lambda_d$ containing $0$ (for instance, the half-open Voronoi cell of $0$ with measurable boundary tie-breaking), so that $\cL^d(F_\Lambda) = 1$, $\rho_\Lambda := \diam(F_\Lambda) < \infty$, and $\Lambda + F_\Lambda = \bR^d$ tiles $\bR^d$ disjointly.
+
+\begin{lemma}[Lattice patches]\label{lem:patch-recovery}
+There exists a constant $c_0 = c_0(M, \Lambda) > 0$, independent of $\varepsilon \in (0, 1/4)$ and $N$, such that for every fixed $\varepsilon \in (0, 1/4)$ and all sufficiently large $N$, there is an $N$-point configuration $X_N^{(\varepsilon)} \subset M$ with rescaled image $Y_N^{(\varepsilon)} = R X_N^{(\varepsilon)} \subset M_R$ constructed as follows:
+\begin{enumerate}
+  \item Within each chart domain $\psi_{k, R}^{-1}(R V_k) \subset [-R a_k, R a_k]^d$, retain every translated lattice cell $v + F_\Lambda$ ($v \in \Lambda$) whose image $\psi_{k, R}(v + F_\Lambda)$ lies wholly inside $R V_k$ at chordal distance at least $S_0 := 4\rho_\Lambda + 4$ from $R \Sigma$. Let $\cU_N$ be the collection of all retained cells $E_\alpha := \psi_{k, R}(v + F_\Lambda) \subset M_R$ ($\alpha = 1, \dots, N_0$), and place one point $y_\alpha := \psi_{k, R}(v) \in E_\alpha$ at the center of each retained cell. Then $\lambda_R(E_\alpha) = 1$, $\diam(E_\alpha) \le 2\rho_\Lambda$, and the omitted integer mass $m_N := N - N_0$ satisfies $0 \le m_N \le C_\varepsilon N / R$.
+  \item The remaining $m_N$ points $y_{N_0 + 1}, \dots, y_N$ are placed greedily in $M_R$ so that all $N$ points satisfy the uniform separation bound
+  \begin{equation}\label{eq:4.1}
+    |y_i - y_j| \ge c_0 \qquad (1 \le i \neq j \le N).
+  \end{equation}
+  \item For every fixed $t > 0$,
+  \begin{equation}\label{eq:4.2}
+    \limsup_{N \to \infty} H_N^{(\varepsilon)}(t) \le \Theta_\Lambda\bigl(t(1 + \varepsilon)^{-2}\bigr).
+  \end{equation}
+\end{enumerate}
+\end{lemma}
+
+We prove Lemma~\ref{lem:patch-recovery} in Appendix~\ref{app:upper}.
+
+To bound the energy of $X_N^{(\varepsilon)}$ from above, we insert it into the Mellin identities and control $H_N^{(\varepsilon)}(t)$ at three scales. For large $t$ (short distances), from~\eqref{eq:4.1} we have $H_N^{(\varepsilon)}(t) - 1 \le C e^{-\pi c_0^2 t/2}$. For fixed $t$, we compare $H_N^{(\varepsilon)}(t)$ with $\Theta_\Lambda$ via Lemma~\ref{lem:patch-recovery}(3). For small $t$ (long distances), each kept cell carries one point and one unit of volume, and expanding the Gaussian kernel to second order (Lemma~\ref{lem:mixed-hessian} in Appendix~\ref{app:upper}) we obtain
+\[
+  D_N^{(\varepsilon)}(t) \le C t^{1 - d/2} + C_\varepsilon R^{-1} \min(N, t^{-d/2}) \qquad (0 < t \le 1).
+\]
+At $s = d$, every dyadic distance scale between $N^{-1/d}$ and $\diam(M)$ adds roughly $N^2$ to the energy. We thus get the leading term $\frac{\omega_d}{A} N^2 \log N$, and with our three estimates we pin down the $N^2$ term. For smaller $s$, we need the macroscopic term $I_s(M) N^2$ to cancel to second order. In general, that calls for sharper control of $D_N(t)$ as $t \to 0$; Kitamura handles this on spheres in~\cite{Kit26a}, and we handle it on general $M$ in~\cite{Goe26}. Combining these three bounds with Lemma~\ref{lem:mellin} in Appendix~\ref{app:upper}, we prove Theorem~\ref{thm:crit}.
+
+\section{Local crystallization}\label{sec:cryst}
+
+In this section we prove that every lattice-sharp sequence crystallizes on $M$.
+
+\begin{theorem}[Crystallization criterion]\label{thm:criterion}
+Let $(X_N)_{N \ge 2}$ be lattice-sharp (Definition~\ref{def:sharp}) for some $s > -2$, $s \neq 0$, or for the logarithmic energy. Then conclusions~(1)--(3) of Theorem~\ref{thm:cryst} hold for $(X_N)$.
+\end{theorem}
+
+The energy controls the local geometry through the full family of Gaussian sums $H_N(t)$. We first turn these sums into rigidity around a typical \emph{location} on $M$. We then pass to a typical \emph{particle}, since a tiny region of $M$ could a priori hold many particles.
+
+Throughout this section, we take $(X_N)$ lattice-sharp for a fixed $s > -2$ ($s \neq 0$) or for the logarithmic energy, and we write $\Lambda = \Lambda_d$ and $\cS = \{|v| : v \in \Lambda \setminus \{0\}\}$. From Proposition~\ref{prop:saturation}(2), we have
+\begin{equation}\label{eq:6.1}
+  H_N(t) \longrightarrow \Theta_\Lambda(t) \quad (t > 0),
+  \qquad
+  \frac{1}{N}\sum_{i \neq j} h(|y_i - y_j|) \longrightarrow \sum_{v \in \Lambda \setminus \{0\}} h(|v|)
+  \quad \bigl(h \in C_c([0, \infty))\bigr).
+\end{equation}
+Here we allow $h(0) > 0$. This rules out colliding points in the limit.
+
+\subsection{Uniform distribution and local limits}\label{subsec:local-limits}
+
+\begin{lemma}[Uniform distribution]\label{lem:unif-dist}
+The empirical probability measures $N^{-1}\sum_{i=1}^N \delta_{x_i}$ converge weakly to $\sigma_M$.
+\end{lemma}
+
+\begin{proof}
+We fix $t > 0$ and a real function $f \in C(M)$. On $M_R$, we set $f_R(y) = f(y/R)$ and let $K_t$ denote integration against $e^{-\pi t |y - z|^2}\,d\lambda_R(z)$, whose total mass $B_N(t)$ is constant. By uniform continuity, we have
+\begin{equation}\label{eq:6.2}
+  \| K_t f_R - B_N(t) f_R \|_\infty = o(1).
+\end{equation}
+Inside a chordal ball of fixed radius $L$, we bound the oscillation by the modulus of continuity of $f$ at $L/R$. The exterior kernel mass is at most $e^{-\pi t L^2 / 2} B_N(t/2)$. We send $N \to \infty$ first and then $L \to \infty$.
+
+We now write $\Delta_N = \mu_N - \lambda_R$ and apply Cauchy--Schwarz to the positive Gaussian kernel:
+\begin{equation}\label{eq:6.3}
+  \left|\frac{1}{N}\int K_t f_R\,d\Delta_N\right|^2
+  \le D_N(t)\,\frac{1}{N}\int f_R K_t f_R\,d\lambda_R
+  \le D_N(t) B_N(t)\int_M f^2\,d\sigma_M.
+\end{equation}
+In the last step we bounded the product at the two endpoints by the mean of their squares. Since $|\Delta_N|(M_R) \le 2N$ and $B_N(t) \to t^{-d/2}$, we combine~\eqref{eq:6.1}--\eqref{eq:6.3} and obtain
+\begin{equation}\label{eq:6.4}
+  \limsup_{N \to \infty}\left|\frac{1}{N}\sum_{i=1}^N f(x_i) - \int_M f\,d\sigma_M\right|^2
+  \le \bigl(t^{d/2}\Theta_\Lambda(t) - 1\bigr)\int_M f^2\,d\sigma_M.
+\end{equation}
+From Gaussian Poisson summation~\eqref{eq:1.2}, we have $t^{d/2}\Theta_\Lambda(t) - 1 \to 0$ as $t \downarrow 0$. Since this handles all components of $M$ at once, we conclude that empirical weights converge on every set whose boundary has measure zero.
+\end{proof}
+
+We take a finite cover of $M$ by small chart boxes as in Section~\ref{sec:geom} and place each point in the first box containing it. On each piece we fix an orthonormal frame $F_z : \bR^d \to T_z M$ that is smooth on an open neighborhood of the closed box; we do not match frames across pieces. Fixing $r_0 > 0$ below the uniform injectivity radius, for $\varrho_M(z, x) < r_0$ we set
+\begin{equation}\label{eq:6.5}
+  u_{N, z}(x) = R F_z^{-1}\exp_z^{-1}(x),
+  \qquad
+  \xi_{N, z} = \sum_{\varrho_M(z, x_i) < r_0} \delta_{u_{N, z}(x_i)}.
+\end{equation}
+Here $F_z^{-1}$ plays the role of $\iota_z$ in~\eqref{eq:1.7}, with intrinsic distance $\infty$ between distinct components. For a random center $Z \sim \sigma_M$, we set $\xi_N = \xi_{N, Z}$ and use vague convergence against continuous compactly supported tests (allowing multiplicities at first). We write $B_L$ for the closed Euclidean ball of radius $L$ at $0$ in $\bR^d$.
+
+\begin{lemma}[Limits seen from a random point]\label{lem:volume-laws}
+The laws of $\xi_N$ are tight. Every subsequential limit $\xi$ is stationary under translations, has intensity $1$, and is simple. Almost surely every distance between distinct points of $\xi$ lies in $\cS$. More precisely, for nonnegative $f \in C_c(\bR^d)$ and $h \in C_c([0, \infty))$ with $h \ge 0$,
+\begin{equation}\label{eq:6.6}
+  \bE\sum_{u, w \in \xi}^{\neq} f(u) h(|u - w|)
+  \le \left(\int_{\bR^d} f(u)\,du\right) \sum_{v \in \Lambda \setminus \{0\}} h(|v|),
+\end{equation}
+where the sum runs over ordered pairs of distinct occurrences.
+\end{lemma}
+
+We prove Lemma~\ref{lem:volume-laws} in Appendix~\ref{app:particles}.
+
+
+\subsection{Rigidity of the limits}\label{subsec:rigidity}
+
+In the next two lemmas we adapt the integral-lattice method of~\cite[Lemma~8.2]{CE03} and the filling argument of~\cite[Lemma~3.3]{CCV26}. We use only translation invariance, since our tangent frames can single out directions (compare~\cite[Sections~8--9]{Kit26b} for stationary point sets in $\bR^8$ and $\bR^{24}$).
+
+\begin{lemma}[Full occupancy]\label{lem:full-occ}
+Almost surely $\xi$ consists of every point of a translate of a covolume-one lattice. For $d = 2$, that lattice is isometric to $\Lambda_2$.
+\end{lemma}
+
+\begin{proof}
+We put $\alpha = 3^{1/4}$ for $d = 2$ and $\alpha = 1$ for $d \in \{8, 24\}$. Every squared vector length in $\alpha\Lambda$ is then an even integer. For $d = 2$, the squared lengths are $2(a^2 + ab + b^2)$ ($a, b \in \bZ$). For $d \in \{8, 24\}$, this is the evenness of $E_8$ and $\Lambda_{24}$ in covolume-one scale~\cite[Section~3]{CCV26}.
+
+We take a nonempty realization $X$ whose pair distances all lie in $\cS$, we pick $x_0 \in X$, and we let $G \subset \bR^d$ be the additive subgroup generated over $\bZ$ by $\alpha(X - x_0)$. By polarization on the generators,
+\begin{equation}\label{eq:6.11}
+  2\langle u, w \rangle = |u|^2 + |w|^2 - |u - w|^2,
+\end{equation}
+we see that $G$ has integer inner products and even squared lengths, since both properties pass to integer linear sums. Every nonzero vector in $G$ has squared length at least $2$. Hence $G$ is discrete and forms a lattice in its linear span: a maximal independent set in $G$ generates a sublattice whose compact fundamental parallelepiped meets $G$ in finitely many points.
+
+We set $\cL = \alpha^{-1} G$. If $\operatorname{rank}(G) = d$, the Gram matrix $P$ of a basis of $G$ has positive integer determinant. In dimension $2$, the diagonal entries of $P$ are even. We thus have $\det P \equiv 0 \text{ or } 3 \pmod 4$, and hence $\det P \ge 3$. In all three dimensions, we therefore have
+\begin{equation}\label{eq:6.12}
+  \covol(\cL) = \alpha^{-d}\sqrt{\det P} \ge 1.
+\end{equation}
+When we compare fundamental cells with slightly larger and smaller balls, we obtain density $\covol(\cL)^{-1}$ for a full lattice coset. Since $X \subseteq x_0 + \cL$, its upper density in centered balls is at most $1$, and it vanishes if $\operatorname{rank}(G) < d$ or $X = \emptyset$.
+
+For integers $k \ge 1$, we write $Y_k = \xi(B_k) / (\omega_d k^d)$. By packing disjoint balls of radius $\frac{1}{2}\min\cS$ around the points of $\xi$, we bound $Y_k$ uniformly over $k$ and over realizations. Since $\bE Y_k = 1$, we apply reverse Fatou and obtain
+\begin{equation}\label{eq:6.13}
+  1 = \limsup_{k \to \infty} \bE Y_k \le \bE\left[\limsup_{k \to \infty} Y_k\right] \le 1.
+\end{equation}
+We thus see that the upper density equals $1$ almost surely. Hence $X \neq \emptyset$, $\operatorname{rank}(G) = d$, and equality holds in~\eqref{eq:6.12}.
+
+To rule out missing lattice sites, we set $\widehat{X} = x_0 + \cL$. Since the difference group $G$ does not depend on $x_0$, $\widehat{X}$ shifts equivariantly with $X$. We also see that $\widehat{X}$ is measurable: we list points in successive bounded annuli with lexicographic order, form all finite integer sums of differences, and drop duplicates. Thus $\widehat{X}$ is stationary. Its normalized counts in growing balls tend to $1$, and packing balls of radius $\sqrt{2}/(2\alpha)$ keeps them uniformly bounded, so $\widehat{X}$ has intensity $1$. Since $\widehat{X} - X$ is a nonnegative counting measure with mean $0$ on every integer ball, we conclude that $X = \widehat{X}$ almost surely.
+
+When $d = 2$, equality in~\eqref{eq:6.12} gives $\det P = 3$. We pick a shortest nonzero vector of $G$ (which is primitive) and extend it to a basis. Subtracting an integer multiple of the first basis vector from the second, we write the Gram matrix as
+\begin{equation}\label{eq:6.14}
+  P = \begin{pmatrix} a & b \\ b & c \end{pmatrix},
+  \qquad c \ge a,
+  \qquad |b| \le a/2,
+  \qquad 3 = ac - b^2 \ge 3a^2/4.
+\end{equation}
+Since $a$ is a positive even integer, we have $a = 2$, and integrality forces $b = \pm 1$ and $c = 2$. Dividing by $\alpha = 3^{1/4}$, we obtain an isometric copy of the triangular lattice $\Lambda_2$ with shortest length $\ell_2 = (2/\sqrt{3})^{1/2}$.
+\end{proof}
+
+\begin{lemma}[Identification of the lattice]\label{lem:identify-lattice}
+In dimensions $8$ and $24$, the lattice $\cL$ of Lemma~\ref{lem:full-occ} is almost surely isometric to $\Lambda_d$.
+\end{lemma}
+
+\begin{proof}
+We fix a nonnegative $f \in C_c^\infty(\bR^d)$ of integral $1$ and put $f_L(u) = L^{-d} f(u/L)$ for $L \ge 1$. Increasing compactly supported radial distance tests in~\eqref{eq:6.6} up to $e^{-\pi t r^2}$ at fixed $t > 0$ and noting that the inner sum over the second point is independent of the first point on every full lattice coset, we obtain
+\begin{equation}\label{eq:6.15}
+  \bE\left[\xi(f_L)\bigl(\Theta_{\cL}(t) - 1\bigr)\right] \le \Theta_\Lambda(t) - 1.
+\end{equation}
+On each covolume-one lattice coset, the Riemann sums $\xi(f_L)$ tend to $1$ as $L \to \infty$, and by Fatou's lemma we have $\bE\,\Theta_{\cL}(t) \le \Theta_\Lambda(t)$. In the opposite direction, every covolume-one lattice $\cL$ is periodic of density $1$ with energy $\Theta_{\cL}(t) - 1$ for the completely monotone function $u \mapsto e^{-\pi t u}$ of squared distance. By~\cite[Theorem~1.4 and Corollary~1.5]{CKMRV22}, we have $\Theta_{\cL}(t) - 1 \ge \Theta_\Lambda(t) - 1$, with equality among covolume-one lattices (indeed among all periodic density-one sets) only when $\cL$ is isometric to $\Lambda_d$. Equality thus holds almost surely; using the dilated test $f_L$, we avoid any assumption on the orientation law.
+\end{proof}
+
+\subsection{From locations to particles}\label{subsec:particles}
+
+We define a window at a particle $x_i$ using the coordinates~\eqref{eq:6.5} centered at $x_i$. Given $T > 0$ outside $\cS$ and $\delta > 0$, we call this window \emph{matched} if there exist an orthogonal map $Q \in O(d)$ and a bijection between $\xi_{N, x_i} \cap B_T$ and $\Lambda \cap B_T$, sending $0$ to $0$, such that
+\begin{equation}\label{eq:6.16}
+  |u_{N, x_i}(x_j) - Qv| < \delta \qquad \text{for every matched pair } (x_j, v).
+\end{equation}
+This property does not depend on the orthonormal frame chosen at $x_i$.
+
+\begin{lemma}[Typical particles]\label{lem:typical-particles}
+For every fixed $T \notin \cS$ and $\delta > 0$, the number of unmatched particle centers is $o(N)$. The assertion holds simultaneously for the intrinsic window and the window selected by scaled chords $|y_i - y_j| \le T$.
+\end{lemma}
+
+We prove Lemma~\ref{lem:typical-particles} in Appendix~\ref{app:particles}.
+
+
+\begin{theorem}[Crystallization at typical particles]\label{thm:local-cryst}
+Under the energy hypotheses at the start of this section, $X_N$ is uniformly distributed on $M$. There exist radii $T_N \to \infty$ outside $\cS$ with $T_N = o(R^{1/2})$, and tolerances $\delta_N \to 0$, with the following three properties outside $o(N)$ particle centers. First,~\eqref{eq:6.16} holds at radius $T_N$ with tolerance $\delta_N$. Second, the intrinsic and chordal selections agree at those centers. Third, the same matching and tolerance hold after replacing normal coordinates by scaled orthogonal projections of the selected chords onto the tangent space. On $S^d$, with $\cD_2$ and $\cD_2^*$ as in Lemma~\ref{lem:stolarsky}, the same conclusions hold whenever
+\begin{equation}\label{eq:6.22}
+  \cD_2(X_N)^2 - \cD_2^*(N)^2 = o(N^{-1 - 1/d}),
+\end{equation}
+and in particular whenever $\cD_2(X_N)/\cD_2^*(N) \to 1$.
+\end{theorem}
+
+We prove Theorem~\ref{thm:local-cryst} in Appendix~\ref{app:particles} by picking $T_N$ and $\delta_N$ diagonally in Lemma~\ref{lem:typical-particles}.
+
+\begin{corollary}[The hexagonal pattern in dimension two]\label{cor:hex}
+For $d = 2$, set
+\begin{equation}\label{eq:6.23}
+  \sigma_N = \frac{\ell_2}{R} = \sqrt{\frac{2A}{\sqrt{3}\,N}},
+  \qquad
+  \sigma_N = \sqrt{\frac{8\pi}{\sqrt{3}\,N}} \quad \text{on } S^2.
+\end{equation}
+Consider any sequence in Theorem~\ref{thm:local-cryst} in dimension $2$. For all but $o(N)$ points $p \in X_N$, there exist six neighbors $p_1, \dots, p_6$ in cyclic order (with $p_7 = p_1$) such that for both $\rho(x, y) = \varrho_M(x, y)$ and $\rho(x, y) = |x - y|$,
+\begin{equation}\label{eq:6.24}
+  \begin{aligned}
+    \{x \in X_N : \rho(p, x) \le 1.1\,\sigma_N\} &= \{p, p_1, \dots, p_6\}, \\
+    \rho(p, p_i) &= (1 + o(1))\sigma_N, \\
+    \rho(p_i, p_{i+1}) &= (1 + o(1))\sigma_N \qquad (1 \le i \le 6),
+  \end{aligned}
+\end{equation}
+uniformly over the indicated centers.
+\end{corollary}
+
+\begin{proof}
+In the triangular lattice $\Lambda_2$, we have six vectors of length $\ell_2$ forming a regular hexagon of side $\ell_2$ (Figure~\ref{fig:mechanism}(b)). The next shell sits at radius $\sqrt{3}\,\ell_2$, since $a^2 + ab + b^2$ represents $1$ six times, skips $2 \pmod 3$, and represents $3$. We apply Lemma~\ref{lem:typical-particles} at $T = 1.1\,\ell_2$ and let the tolerance tend to $0$ by the diagonal step of Theorem~\ref{thm:local-cryst}. Since $1.1\,\ell_2$ sits strictly inside the gap between shells, we get the exact point count inside the closed ball. Small shifts keep the cyclic angular order up to reversal, and scaled radial and consecutive distances tend uniformly to $\ell_2$ by~\eqref{eq:6.16} and the local coordinate bound. By Lemma~\ref{lem:chord-geod}, chordal and intrinsic distances on this window differ by relative error $O(R^{-2})$ on every such surface. On $S^2$, we also have the exact formula
+\begin{equation}\label{eq:6.25}
+  \varrho_{S^2}(x, y) = 2\arcsin(|x - y|/2) = |x - y|\bigl(1 + O(R^{-2})\bigr)
+\end{equation}
+for consecutive neighbors. That proves~\eqref{eq:6.24}. Pairing this with Lemma~\ref{lem:unif-dist} and Theorem~\ref{thm:local-cryst}, we complete the proof of Theorem~\ref{thm:criterion}.
+\end{proof}
+
+\subsection*{Proof of Theorem~\ref{thm:cryst} and Corollary~\ref{cor:gruber}}
+
+Take any near-optimal sequence $(X_N)$. By the remark after Definition~\ref{def:sharp}, we know $(X_N)$ is lattice-sharp once the optimal energy has the expansion~\eqref{eq:sharp}. We proved~\eqref{eq:sharp} for $s \ge d$ on every $M$ in Theorem~\ref{thm:crit}, and for $-2 < s < d$ ($s \neq 0$) and the logarithmic energy on $S^d$ we invoke~\cite[Theorems~1.1 and~1.3]{Kit26a}. By Theorem~\ref{thm:criterion}, we obtain Theorem~\ref{thm:cryst}.
+
+For Corollary~\ref{cor:gruber}, we take $M = S^2$, where $A = 4\pi$ and~\eqref{eq:1.9} matches~\eqref{eq:sigma-sphere}. Gruber~\cite[Section~7.1]{Gru00} sums over unordered pairs, halving~\eqref{eq:1.3} with the same minimizers. Since exact optimizers are near-optimal, we apply Theorem~\ref{thm:cryst}(3) to every $s > -2$ ($s \neq 0$) and to the logarithmic energy. By Lemma~\ref{lem:stolarsky}, the $N$-point sets minimizing $L^2$ cap discrepancy are the maximizers of $E_{-1}$, so $s = -1$ gives the discrepancy claim.
+
+\section{The disk}\label{sec:disk}
+
+For Jordan domains, Gruber's conjecture~\cite[Section~7.2]{Gru00} forecasts one hexagonal spacing set by area alone. On the closed unit disk $J = D \subset \bR^2$, we have
+\begin{equation}\label{eq:7.1}
+  \sigma_N = \sqrt{\frac{2\pi}{\sqrt{3}\,N}}.
+\end{equation}
+Both the logarithmic force $1/r$ and the Coulomb force $1/r^2$ are positive, continuous, and strictly decreasing on $(0, \infty)$; both therefore fall under the conjecture. Figure~\ref{fig:mechanism}(c) illustrates why the boundary defeats any uniform spacing.
+
+\begin{proof}[Proof of Proposition~\ref{prop:disk}]
+By compactness and blow-up on the diagonal, minimizers exist for both kernels. We call a point \emph{good} when it obeys the closed-ball count and distance bounds of~\cite[Section~4.3]{Gru00} with a common relative error tending to $0$. Any good point stays at distance at least $(1 - o(1))\sigma_N$ from every other point, since points outside the closed ball sit past $1.1\,\sigma_N$.
+
+Viewing $D$ as the closed unit disk in $\bC$, we note that minimizing the logarithmic energy maximizes $\prod_{i < j}|x_i - x_j|$. Once we fix all other points, this product is a positive multiple of the modulus of a nonconstant polynomial in the remaining point. By the maximum modulus principle, every minimizer puts all $N$ points on $\partial D$, where spacing $(1 - o(1))\sigma_N$ around the circle allows at most $O(\sqrt{N})$ good points.
+
+For the Coulomb kernel, our equilibrium measure is explicit (M.~Riesz's measure on the disk~\cite{Rie38}):
+\begin{equation}\label{eq:7.2}
+  d\nu(y) = \frac{dy}{2\pi\sqrt{1 - |y|^2}}, \qquad |y| < 1.
+\end{equation}
+In polar coordinates at $0$, we verify $\nu(D) = 1$, and we check that its Coulomb potential equals $\pi/2$ identically on $J$. At any $x \in J$, we put polar coordinates at $x$ so that $1/|x - y|$ cancels the radial Jacobian, and we pair opposite rays into a chord of half-length $b$ parametrized by $t$ from its midpoint. Every chord contributes
+\[
+\int_{-b}^b (b^2 - t^2)^{-1/2}\,dt = \pi.
+\]
+Rays tangent to $\partial D$ have zero angular measure; once we integrate over unoriented directions (measure $\pi$) and divide by $2\pi$, we get $\pi/2$.
+
+For any finite-energy probability measure $\mu$ on $J$, we set $\cI(\mu) = \iint |x - y|^{-1}\,d\mu(x)\,d\mu(y)$. Constancy of the potential of $\nu$ on $J$ gives us
+\begin{equation}\label{eq:7.3}
+  \cI(\mu) - \cI(\nu) = \cI(\mu - \nu) \ge 0,
+\end{equation}
+with equality only for $\mu = \nu$. By the same potential identity we have $\cI(\mu + \nu) < \infty$, and we evaluate the signed energy through
+\begin{equation}\label{eq:7.4}
+  r^{-1} = \int_0^\infty e^{-\pi t r^2} t^{-1/2}\,dt.
+\end{equation}
+Every Gaussian quadratic form on a finite signed measure is nonnegative, and it is strictly positive on every nonzero measure since the Gaussian Fourier transform is strictly positive and a finite measure is determined by its Fourier transform.
+
+If we draw $N$ independent samples from $\nu$, we get $E_1(J; N)/N^2 \le (1 - 1/N)\pi/2$. For any $K > 0$, we test the bounded continuous kernel $\min(K, 1/|x - y|)$ on $J \times J$ (with diagonal value $K$) against the product empirical measure of a minimizer, and we bound its integral by $E_1(J; N)/N^2 + K/N$. Along a weakly convergent subsequence, as $K \to \infty$ every limit has energy at most $\pi/2$. By~\eqref{eq:7.3}, the empirical measures of all Coulomb minimizers converge weakly to $\nu$.
+
+Given $0 < a < 1$, the outer annulus $\sqrt{1 - a} \le |x| \le 1$ has area $\pi a$ and $\nu$-mass $\sqrt{a}$, and its boundary carries zero $\nu$-mass, so the fraction of points inside this annulus tends to $\sqrt{a}$. Disjoint open disks of radius $(1 - o(1))\sigma_N / 2$ around the good points in the annulus sit inside a slightly enlarged annulus of area $\pi a + o(1)$. From~\eqref{eq:7.1}, we bound the upper limiting fraction of good points in this annulus by $(2\sqrt{3}/\pi)a$. At $a = 1/4$,
+\[
+  \frac{2\sqrt{3}}{\pi}\cdot\frac{1}{4} = \frac{\sqrt{3}}{2\pi} < \frac{1}{2} = \sqrt{a}.
+\]
+A positive fraction of points misses the prescribed spacing, which proves Proposition~\ref{prop:disk}.
+\end{proof}
+
+\section{Discussion}\label{sec:discussion}
+
+Theorem~\ref{thm:cryst} and Proposition~\ref{prop:disk} contrast two geometric regimes. On a compact homogeneous manifold without boundary, near-optimal configurations in the regimes of Theorem~\ref{thm:cryst} spread uniformly and match a copy of $\Lambda_d$ around all but $o(N)$ points; on the closed disk, the equilibrium density piles up along $\partial D$ and no single spacing works. Universal optimality of $\Lambda_d$ in $\bR^d$ powers our lower bound~\eqref{eq:3.3}, and for $d \in \{8, 24\}$ we invoke it again to pin down the limit lattice. Since $2$, $8$ and $24$ are the only dimensions $d \ge 2$ in which universal optimality is known, we restrict to these dimensions. Our geometric inputs on $M$ itself reduce to almost isometric charts and a Gaussian integral~\eqref{eq:2.8} that does not depend on the base point. Three open questions remain.
+
+\begin{openquestion}[Defects on $S^2$]\label{oq:defects}
+Theorem~\ref{thm:cryst} allows $o(N)$ exceptional points. For Coulomb or logarithmic minimizers on $S^2$, is the number of points without a regular hexagonal neighborhood of order $N^{1/2}$?
+\end{openquestion}
+
+\begin{openquestion}[The error term at $s = d$]\label{oq:bhs-rem}
+From Theorem~\ref{thm:crit} we have $E_d(M; N) = \frac{\omega_d}{A} N^2 \log N + C_{d,d}(M) N^2 + o(N^2)$. On $S^2$, $S^8$ and $S^{24}$, can we improve the error $o(N^2)$ to $O(N \log N)$, or to the error conjectured in~\cite[Conjecture~5]{BHS12}?
+\end{openquestion}
+
+\begin{openquestion}[Local order on the disk]\label{oq:disk-local}
+Proposition~\ref{prop:disk} rules out a single spacing on the closed disk $D$. If we rescale Coulomb minimizers on $D$ around a typical interior point $x$ by the local equilibrium density $(2\pi\sqrt{1 - |x|^2})^{-1}$, do the rescaled neighborhoods converge to $A_2$ at all but $o(N)$ points?
+\end{openquestion}
+
+\appendix
+
+\section{Proofs for Section~\ref{sec:setting}}\label{app:charts}
+
+This appendix gives the precise statements and proofs of the three facts of Section~\ref{sec:setting}.
+
+\begin{lemma}[Charts]\label{lem:charts}
+For every $\varepsilon \in (0, 1/2)$, there exist a finite open cover $\{U_1, \dots, U_K\}$ of $M$ and smooth embeddings $\psi_k : [-a_k, a_k]^d \to M$, each extending smoothly to $(-2a_k, 2a_k)^d \to M$, with $U_k := \psi_k((-a_k, a_k)^d)$ such that:
+\begin{enumerate}
+  \item For every $k \in \{1, \dots, K\}$ and every Borel set $E \subset [-2a_k, 2a_k]^d$, $\cH^d(\psi_k(E)) = \cL^d(E)$, where $\cL^d$ is $d$-dimensional Lebesgue measure.
+  \item For every $k \in \{1, \dots, K\}$ and all $w, w' \in [-2a_k, 2a_k]^d$,
+  \begin{equation}\label{eq:2.1}
+    (1 + \varepsilon)^{-1} |w - w'| \le |\psi_k(w) - \psi_k(w')| \le (1 + \varepsilon) |w - w'|.
+  \end{equation}
+  \item Define $V_1 := \psi_1([-a_1, a_1]^d)$ and $V_k := \psi_k([-a_k, a_k]^d) \setminus \bigcup_{j < k} V_j$ for $2 \le k \le K$. Then $V_1, \dots, V_K$ partition $M$ into pairwise disjoint Borel sets, and their seam set
+  \begin{equation}\label{eq:2.2}
+    \Sigma := \bigcup_{k=1}^K \partial V_k \subset \bigcup_{k=1}^K \psi_k\bigl(\partial [-a_k, a_k]^d\bigr)
+  \end{equation}
+  satisfies the tubular volume bound $\cH^d(\{x \in M : \dist(x, \Sigma) \le \delta\}) \le C_\varepsilon \delta$ for all $\delta > 0$, where $\dist(x, \Sigma) := \inf_{z \in \Sigma} |x - z|$ and $C_\varepsilon > 0$ depends only on $M$ and $\varepsilon$.
+\end{enumerate}
+\end{lemma}
+
+\begin{lemma}[Chords and geodesics]\label{lem:chord-geod}
+There exist constants $r_M > 0$ and $C_M' > 0$ depending only on $M$ such that:
+\begin{enumerate}
+  \item Whenever $x, y \in M$ satisfy $|x - y| \le r_M$, the points $x$ and $y$ lie in the same connected component of $M$, and their intrinsic geodesic distance obeys
+  \begin{equation}\label{eq:2.7}
+    |x - y| \le \varrho_M(x, y) \le |x - y|\bigl(1 + C_M' |x - y|^2\bigr).
+  \end{equation}
+  \item For all $x, y \in M$ with $\varrho_M(x, y) \le r_M$, the inverse exponential map satisfies $|\exp_x^{-1}(y) - \pi_{T_x M}(y - x)| \le C_M' |x - y|^3$, where $\pi_{T_x M} : \bR^m \to T_x M$ is orthogonal projection.
+\end{enumerate}
+\end{lemma}
+
+\begin{lemma}[A Gaussian integral]\label{lem:row-int}
+For $N \ge 2$, set $R := (N/A)^{1/d}$, $M_R := R M \subset \bR^m$, and $\lambda_R := \cH^d|_{M_R}$ (of total mass $N$). For $u > 0$, define the integral
+\begin{equation}\label{eq:2.8}
+  b(u) := \int_M e^{-\pi u |x - y|^2}\,d\cH^d(y),
+\end{equation}
+which does not depend on $x \in M$ by extrinsic homogeneity. Then:
+\begin{enumerate}
+  \item $b(u) \le C_0 \min(1, u^{-d/2})$ for all $u > 0$, where $C_0 > 0$ depends only on $M$.
+  \item As $u \to \infty$, $b(u) = u^{-d/2}\bigl(1 + O(u^{-1})\bigr)$.
+  \item Setting $B_N(t) := \int_{M_R} e^{-\pi t |y - z|^2}\,d\lambda_R(z) = R^d b(R^2 t)$, one has $B_N(t) \le C_0 \min(N, t^{-d/2})$ for all $t > 0$ and $N \ge 2$, and $\lim_{N \to \infty} B_N(t) = t^{-d/2}$ uniformly on compact subsets of $(0, \infty)$.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}[Proof of Lemma~\ref{lem:charts}]
+Fix any point $x_0 \in M$. After an ambient Euclidean rigid motion, assume $x_0 = 0$ and $T_0 M = \bR^d \times \{0\} \subset \bR^m$. By the implicit function theorem, near $0 \in \bR^d$ the manifold $M$ is the graph $G(u) = (u, h(u)) \in \bR^d \times \bR^{m-d}$ of a smooth map $h$ with $h(0) = 0$ and $Dh(0) = 0$. Write $J(u) := \sqrt{\det(I_d + Dh(u)^\mathsf{T} Dh(u))}$ for the Riemannian volume density of $G$. Then $J$ is smooth near $0$ with $J(0) = 1$.
+
+Define $\Phi$ on a small neighborhood of $0 \in \bR^d$ by
+\[
+  \Phi(u_1, \dots, u_d) := \biggl(u_1, \dots, u_{d-1}, \int_0^{u_d} J(u_1, \dots, u_{d-1}, v)\,dv\biggr).
+\]
+Its Jacobian matrix is lower-triangular with diagonal entries $1, \dots, 1, J(u)$, so $\det D\Phi(u) = J(u) > 0$ and $D\Phi(0) = I_d$. By the inverse function theorem, $\Phi$ admits a smooth inverse $\Phi^{-1}$ near $0$ with $D\Phi^{-1}(0) = I_d$. Put $\psi := G \circ \Phi^{-1}$. The Riemannian volume density of $\psi$ is identically
+\begin{equation}\label{eq:2.3}
+  J(\Phi^{-1}(w)) \cdot |\det D\Phi^{-1}(w)| = J(\Phi^{-1}(w)) \cdot J(\Phi^{-1}(w))^{-1} = 1,
+\end{equation}
+which proves exact volume preservation~(1). Moreover, $D\psi(0) = DG(0) D\Phi^{-1}(0) = \iota_0$. Here $\iota_0 : \bR^d \hookrightarrow \bR^m$ is the isometric inclusion $w \mapsto (w, 0)$. Set $\eta := \varepsilon / (1 + \varepsilon) \in (0, 1/3)$. By continuity of $D\psi$, choose $a > 0$ with two properties: $\psi$ is defined on $(-3a, 3a)^d$, and $\|D\psi(w) - \iota_0\|_\op \le \eta$ for all $w \in [-2a, 2a]^d$. Now take any $w, w' \in [-2a, 2a]^d$, and integrate along the segment $w(s) = w' + s(w - w')$, $0 \le s \le 1$:
+\begin{equation}\label{eq:2.4}
+  \bigl|(\psi(w) - \psi(w')) - \iota_0(w - w')\bigr| = \left|\int_0^1 \bigl(D\psi(w(s)) - \iota_0\bigr)(w - w')\,ds\right| \le \eta |w - w'|.
+\end{equation}
+Because $|\iota_0(w - w')| = |w - w'|$, the reverse triangle inequality yields
+\begin{equation}\label{eq:2.5}
+  (1 - \eta)|w - w'| \le |\psi(w) - \psi(w')| \le (1 + \eta)|w - w'|.
+\end{equation}
+Since $1 - \eta = (1 + \varepsilon)^{-1}$ and $1 + \eta < 1 + \varepsilon$, the bound~\eqref{eq:2.1} holds on $[-2a, 2a]^d$.
+
+By compactness of $M$, finitely many open sets $U_k = \psi_k((-a_k, a_k)^d)$ ($1 \le k \le K$) cover $M$. The disjointification $V_1 = \psi_1([-a_1, a_1]^d)$ and $V_k = \psi_k([-a_k, a_k]^d) \setminus \bigcup_{j < k} V_j$ partitions $M$ into pairwise disjoint Borel sets. Each $V_k$ is a Boolean combination of the closed cubes $\psi_j([-a_j, a_j]^d)$, so their boundaries satisfy~\eqref{eq:2.2}. Thus $\Sigma$ lies inside the finite union of $2dK$ smooth $(d-1)$-dimensional cube faces $F = \psi_k(f)$ ($f \subset \partial[-a_k, a_k]^d$). For any $\delta \in (0, 1]$, cover each $(d-1)$-dimensional face $f$ by $O_\varepsilon(\delta^{-(d-1)})$ Euclidean balls of radius $\delta$; its image $F$ is then covered by $O_\varepsilon(\delta^{-(d-1)})$ ambient balls of radius $(1+\varepsilon)\delta$. Every point $x \in M$ with $\dist(x, \Sigma) \le \delta$ falls inside the concentric balls of radius $(2+\varepsilon)\delta$. Compactness and smoothness of $M$ give the Ahlfors $d$-regularity bound
+\begin{equation}\label{eq:2.6}
+  \sup_{z \in \bR^m} \cH^d\bigl(M \cap B_{\bR^m}(z, r)\bigr) \le C_M r^d \qquad (r > 0)
+\end{equation}
+for a constant $C_M$ depending only on $M$. Summing over the $O_\varepsilon(\delta^{-(d-1)})$ balls yields $\cH^d(\{x \in M : \dist(x, \Sigma) \le \delta\}) \le C_\varepsilon \delta$ for $\delta \in (0, 1]$. For $\delta > 1$, the bound is immediate from $\cH^d(M) = A$.
+\end{proof}
+
+\begin{proof}[Proof of Lemma~\ref{lem:chord-geod}]
+Because $M$ is smooth, compact, and embedded without boundary, it has positive reach $\tau_M > 0$ and bounded second fundamental form $\|\II\|_\infty \le \kappa_M$. Choose $r_M \in (0, \min(\rho_0(M)/2, \tau_M/2))$ small enough that nearest-point projection onto $M$ is smooth on the $r_M$-tubular neighborhood, and that every separation between distinct connected components exceeds $2r_M$. Then any $x, y \in M$ with $|x - y| \le r_M$ lie in a single local graph neighborhood of $x$ over $T_x M$, in which $y - x = (u, h(u))$ with $h(0) = 0$, $Dh(0) = 0$, and $\|D^2 h\|_\infty \le C$. Hence $|h(u)| \le C|u|^2$ and $|Dh(u)| \le C|u|$. Join $0$ to $u$ by the graph curve $\gamma(s) = (su, h(su))$ on $M$:
+\[
+  \varrho_M(x, y) \le \int_0^1 \sqrt{|u|^2 + |Dh(su)u|^2}\,ds \le |u|(1 + C'|u|^2) \le |x - y|(1 + C'|x - y|^2).
+\]
+The lower bound $|x - y| \le \varrho_M(x, y)$ holds universally for an isometric embedding in $\bR^m$. For~(2), expand $\exp_x(v) = x + v + \frac{1}{2}\II_x(v, v) + O(|v|^3)$. Since $\II_x(v, v) \perp T_x M$, the projection onto $T_x M$ yields $\pi_{T_x M}(\exp_x(v) - x) = v + O(|v|^3)$, which is the stated estimate.
+\end{proof}
+
+\begin{proof}[Proof of Lemma~\ref{lem:row-int}]
+Independence of $x$ is immediate. Take any $x, x' \in M$. By extrinsic homogeneity there is an ambient isometry $T \in \Isom(\bR^m)$ with $T(M) = M$ and $T(x) = x'$. It preserves both $|x - y|$ and $\cH^d|_M$. For~(1), $b(u) \le \cH^d(M) = A$ is clear. Layer-cake integration and~\eqref{eq:2.6} give
+\begin{equation}\label{eq:2.9}
+  b(u) = \int_0^\infty 2\pi u r e^{-\pi u r^2}\,\cH^d(M \cap B_{\bR^m}(x, r))\,dr \le C_M \int_0^\infty 2\pi u r^{d+1} e^{-\pi u r^2}\,dr = C_1 u^{-d/2}.
+\end{equation}
+
+For~(2), fix $x \in M$ and take a tangent graph neighborhood $U := \{x + (v, h(v)) : |v| < \delta_0\} \subset M$ over the disk $|v| < \delta_0$ in $T_x M \cong \bR^d$, where $h(0) = 0$, $Dh(0) = 0$, $|h(v)| \le C|v|^2$, and the volume density satisfies $|J(v) - 1| \le C|v|^2$. The compact complement $M \setminus U$ stays at chordal distance at least $c_1 > 0$ from $x$ and contributes at most $A e^{-\pi u c_1^2}$ to $b(u)$. On $U$, apply $0 \le 1 - e^{-z} \le z$ to $z = \pi u |h(v)|^2 \ge 0$; this yields $|e^{-\pi u |h(v)|^2} J(v) - 1| \le (1 - e^{-\pi u |h(v)|^2}) J(v) + |J(v) - 1| \le C'(u|v|^4 + |v|^2)$. Hence
+\begin{equation}\label{eq:2.10}
+  \left| b(u) - \int_{|v| < \delta_0} e^{-\pi u |v|^2}\,dv \right| \le A e^{-\pi u c_1^2} + C' \int_{\bR^d} e^{-\pi u |v|^2}\bigl(|v|^2 + u|v|^4\bigr)\,dv = O(u^{-d/2 - 1}).
+\end{equation}
+Since $\int_{\bR^d} e^{-\pi u |v|^2}\,dv = u^{-d/2}$ and the tail $|v| \ge \delta_0$ is exponentially small in $u$, part~(2) follows. Part~(3) comes from $B_N(t) = R^d b(R^2 t)$, $R^d = N/A$, and $B_N(t) \le \lambda_R(M_R) = N$, enlarging $C_0$ if needed so $C_0 \ge 1$.
+\end{proof}
+
+\section{Mellin identities and saturation}\label{app:mellin}
+
+We next record the exact Mellin formulas that link all Riesz and logarithmic energies to $H_N(t)$ and $D_N(t)$. From them we deduce the universal energy bounds and radial shell saturation. We put $p := d/2$, $q := s/2$, and $K(q) := \pi^q / \Gamma(q)$ for $q \in (-1, \infty) \setminus \{0\}$.
+
+\begin{lemma}[Mellin identities]\label{lem:mellin}
+Let $d \in \{2, 8, 24\}$, $\Lambda = \Lambda_d$, $p = d/2$, and $R = (N/A)^{1/d}$. For every $N$-point configuration $X_N \subset M$ of $N \ge 2$ distinct points:
+\begin{enumerate}
+  \item \emph{(Hypersingular, $s > d$, i.e., $q > p$)}
+  \begin{equation}\label{eq:3.12}
+    E_s(X_N) = A^{-s/d} N^{1+s/d}\, K(q) \int_0^\infty t^{q-1} \bigl(H_N(t) - 1\bigr)\,dt,
+    \qquad
+    Z_\Lambda(s) = K(q) \int_0^\infty t^{q-1}\bigl(\Theta_\Lambda(t) - 1\bigr)\,dt.
+  \end{equation}
+  \item \emph{(Subcritical positive, $0 < s < d$, i.e., $0 < q < p$)}
+  \begin{equation}\label{eq:3.13}
+    \begin{aligned}
+      E_s(X_N) - I_s(M) N^2 &= A^{-s/d} N^{1+s/d}\, K(q) \int_0^\infty t^{q-1}\bigl(D_N(t) - 1\bigr)\,dt, \\
+      Z_\Lambda(s) &= K(q) \int_0^\infty t^{q-1}\bigl(\Theta_\Lambda(t) - 1 - t^{-p}\bigr)\,dt.
+    \end{aligned}
+  \end{equation}
+  \item \emph{(Subcritical negative, $-2 < s < 0$, i.e., $-1 < q < 0$, where $K(q) < 0$)}
+  \begin{equation}\label{eq:3.14}
+    \begin{aligned}
+      E_s(X_N) - I_s(M) N^2 &= A^{-s/d} N^{1+s/d}\, K(q) \int_0^\infty t^{q-1} D_N(t)\,dt, \\
+      Z_\Lambda(s) &= K(q) \int_0^\infty t^{q-1}\bigl(\Theta_\Lambda(t) - t^{-p}\bigr)\,dt.
+    \end{aligned}
+  \end{equation}
+  \item \emph{(Logarithmic, $s = 0$)}
+  \begin{align}
+    E_{\log}(X_N) - W_{\log}(M) N^2 + \frac{1}{d} N \log N - \frac{\log A}{d} N
+    &= \frac{N}{2} \int_0^\infty \frac{D_N(t) - 1 + e^{-\pi t}}{t}\,dt, \label{eq:3.15} \\
+    Z'_\Lambda(0)
+    &= \frac{1}{2} \int_0^\infty \frac{\Theta_\Lambda(t) - 1 - t^{-p} + e^{-\pi t}}{t}\,dt. \label{eq:3.16}
+  \end{align}
+  \item \emph{(Critical, $s = d$, i.e., $q = p$)}
+  \begin{equation}\label{eq:3.17}
+    \begin{aligned}
+      E_d(X_N) &= \frac{\omega_d}{A} N^2 \log N + \frac{K(p)}{A} N^2 \biggl(c_M - \frac{\log A}{p} + o(1) \\
+      &\qquad + \int_0^1 t^{p-1}\bigl(D_N(t) - 1\bigr)\,dt + \int_1^\infty t^{p-1}\bigl(H_N(t) - 1\bigr)\,dt\biggr),
+    \end{aligned}
+  \end{equation}
+  where the $o(1)$ term depends only on $M$ and $N$, not on $X_N$. Defining
+  \begin{equation}\label{eq:3.18}
+    \begin{aligned}
+      c_M &:= \int_0^1 u^{p-1} b(u)\,du + \int_1^\infty u^{p-1}\bigl(b(u) - u^{-p}\bigr)\,du, \\
+      j_\Lambda &:= \int_0^1 t^{p-1}\bigl(\Theta_\Lambda(t) - 1 - t^{-p}\bigr)\,dt + \int_1^\infty t^{p-1}\bigl(\Theta_\Lambda(t) - 1\bigr)\,dt,
+    \end{aligned}
+  \end{equation}
+  the limit in~\eqref{eq:1.10} exists and equals
+  \begin{equation}\label{eq:3.19}
+    C_{d,d}(M) = \lim_{s \to d^-} \Bigl[I_s(M) + A^{-s/d} Z_\Lambda(s)\Bigr] = \frac{K(p)}{A} \left(c_M + j_\Lambda - \frac{\log A}{p}\right).
+  \end{equation}
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}[Proof of Lemma~\ref{lem:mellin}]
+For $q > 0$ and $r > 0$, $r^{-2q} = K(q) \int_0^\infty t^{q-1} e^{-\pi t r^2}\,dt$. Since $|x_i - x_j|^{-s} = R^s |y_i - y_j|^{-s}$ and $N R^s = A^{-s/d} N^{1+s/d}$, summing over $i \neq j$ yields the first identity in~\eqref{eq:3.12}; summing over $v \in \Lambda \setminus \{0\}$ yields the second.
+
+For $0 < q < p$, extrinsic homogeneity yields
+\begin{equation}\label{eq:3.20}
+  I_s(M) N^2 = \frac{N^2}{A} \int_M |x - y|^{-s}\,d\cH^d(y) = N R^s \int_{M_R} |R x - z|^{-s}\,d\lambda_R(z) = N R^s K(q) \int_0^\infty t^{q-1} B_N(t)\,dt,
+\end{equation}
+which is finite by Lemma~\ref{lem:row-int}(3). Subtracting~\eqref{eq:3.20} from the discrete Mellin formula yields the first identity of~\eqref{eq:3.13}; note $D_N(t) - 1 = O(1)$ as $t \to 0$ and $D_N(t) - 1 = O(t^{-p})$ as $t \to \infty$, so $t^{q-1}(D_N(t) - 1) \in L^1(0, \infty)$. For the lattice formula, split at $t = 1$ and substitute $t \mapsto t^{-1}$ on $(0, 1)$ via~\eqref{eq:1.2}:
+\begin{equation}\label{eq:3.21}
+  \int_0^\infty t^{q-1}\bigl(\Theta_\Lambda(t) - 1 - t^{-p}\bigr)\,dt = -\frac{1}{q} + \frac{1}{q - p} + \int_1^\infty \bigl(\Theta_\Lambda(t) - 1\bigr)\bigl(t^{q-1} + t^{p-q-1}\bigr)\,dt.
+\end{equation}
+The right-hand side provides the standard meromorphic continuation of $K(q)^{-1} Z_\Lambda(2q)$ to all $q \in \bC \setminus \{0, p\}$.
+
+For $-1 < q < 0$ and $r > 0$, integration by parts yields $\int_0^\infty t^{q-1}(1 - e^{-\pi t r^2})\,dt = -\pi^{-q}\Gamma(q) r^{-2q} = -K(q)^{-1} r^{-2q}$, which also vanishes at $r = 0$. Sum over $i, j \in \{1, \dots, N\}$ and subtract the continuous integral:
+\begin{equation}\label{eq:3.22}
+  \begin{aligned}
+    E_s(X_N) - I_s(M) N^2 &= -N R^s K(q) \int_0^\infty t^{q-1}\bigl((N - H_N(t)) - (N - B_N(t))\bigr)\,dt \\
+    &= A^{-s/d} N^{1+s/d} K(q) \int_0^\infty t^{q-1} D_N(t)\,dt.
+  \end{aligned}
+\end{equation}
+That proves the first identity of~\eqref{eq:3.14}. The lattice identity follows by splitting at $t = 1$ and applying~\eqref{eq:1.2} on $(0, 1)$, which recovers the right-hand side of~\eqref{eq:3.21}.
+
+For the logarithmic case~(4), Frullani's identity yields $-\log r = \frac{1}{2}\int_0^\infty (e^{-\pi t r^2} - e^{-\pi t}) t^{-1}\,dt$ for $r > 0$. Writing $-\log|x_i - x_j| = \log R - \log|y_i - y_j|$ produces
+\begin{align}
+  E_{\log}(X_N) &= N(N-1)\log R + \frac{N}{2}\int_0^\infty \frac{H_N(t) - 1 - (N-1)e^{-\pi t}}{t}\,dt, \notag \\
+  W_{\log}(M) N^2 &= N^2 \log R + \frac{N}{2}\int_0^\infty \frac{B_N(t) - N e^{-\pi t}}{t}\,dt. \label{eq:3.23}
+\end{align}
+Subtracting cancels $N^2 \log R$ and $-N e^{-\pi t}$, and $N\log R = \frac{1}{d}N\log N - \frac{\log A}{d}N$ yields~\eqref{eq:3.15}. To verify~\eqref{eq:3.16}, split the integral at $t = 1$ and apply~\eqref{eq:1.2} on $(0, 1)$:
+\begin{equation}\label{eq:3.24}
+  \int_0^\infty \frac{\Theta_\Lambda(t) - 1 - t^{-p} + e^{-\pi t}}{t}\,dt = \int_1^\infty (\Theta_\Lambda(t)-1)(t^{-1} + t^{p-1})\,dt - \frac{1}{p} + \int_0^1 \frac{e^{-\pi t} - 1}{t}\,dt + \int_1^\infty \frac{e^{-\pi t}}{t}\,dt.
+\end{equation}
+Substituting $u = \pi t$ in the last two integrals yields $\int_0^1 \frac{e^{-u}-1}{u}\,du + \int_1^\infty \frac{e^{-u}}{u}\,du - \int_1^\pi \frac{du}{u} = -\gamma - \log\pi$, where $\gamma$ is the Euler--Mascheroni constant. Meanwhile, expanding $K(q) = \pi^q / \Gamma(q) = q + (\gamma + \log\pi)q^2 + O(q^3)$ in~\eqref{eq:3.21} shows that $Z_\Lambda(0) = -1$ and
+\begin{equation}\label{eq:3.25}
+  2 Z'_\Lambda(0) = \left.\frac{d}{dq} Z_\Lambda(2q)\right|_{q=0} = -(\gamma + \log\pi) - \frac{1}{p} + \int_1^\infty (\Theta_\Lambda(t)-1)(t^{-1} + t^{p-1})\,dt.
+\end{equation}
+Comparing~\eqref{eq:3.24} and~\eqref{eq:3.25} proves~\eqref{eq:3.16}.
+
+Finally, for $s = d$ ($q = p$), the finite pair identity of~\eqref{eq:3.12} holds verbatim at $q = p$. Split at $t = 1$ and add and subtract $\int_0^1 t^{p-1} B_N(t)\,dt$:
+\begin{equation}\label{eq:3.26}
+  E_d(X_N) = \frac{K(p)}{A} N^2 \left(\int_0^1 t^{p-1} B_N(t)\,dt + \int_0^1 t^{p-1}\bigl(D_N(t) - 1\bigr)\,dt + \int_1^\infty t^{p-1}\bigl(H_N(t) - 1\bigr)\,dt\right).
+\end{equation}
+Change variables to $u = R^2 t$ in the first integral:
+\begin{equation}\label{eq:3.27}
+  \begin{aligned}
+    \int_0^1 t^{p-1} B_N(t)\,dt &= \int_0^{R^2} u^{p-1} b(u)\,du \\
+    &= \int_0^1 u^{p-1} b(u)\,du + \int_1^{R^2} u^{p-1}\bigl(b(u) - u^{-p}\bigr)\,du + 2\log R = 2\log R + c_M + o(1)
+  \end{aligned}
+\end{equation}
+as $R \to \infty$, since $b(u) - u^{-p} = O(u^{-p-1})$ by Lemma~\ref{lem:row-int}(2). Because $2\log R = \frac{1}{p}\log N - \frac{1}{p}\log A$ and $K(p)/p = \pi^{d/2}/\Gamma(d/2+1) = \omega_d$, equations~\eqref{eq:3.26}--\eqref{eq:3.27} yield~\eqref{eq:3.17}. To prove~\eqref{eq:3.19}, split~\eqref{eq:3.20} at $u = 1$ for $0 < q < p$:
+\begin{equation}\label{eq:3.28}
+  \frac{A I_{2q}(M)}{K(q)} = \int_0^1 u^{q-1} b(u)\,du + \int_1^\infty u^{q-1}\bigl(b(u) - u^{-p}\bigr)\,du + \int_1^\infty u^{q-p-1}\,du = -\frac{1}{q - p} + c_M + O(q - p).
+\end{equation}
+Similarly, splitting~\eqref{eq:3.13} at $t = 1$ yields
+\begin{equation}\label{eq:3.29}
+  \frac{Z_\Lambda(2q)}{K(q)} = \frac{1}{q - p} + j_\Lambda + O(q - p).
+\end{equation}
+Multiply~\eqref{eq:3.29} by $A^{1 - q/p} = 1 - \frac{\log A}{p}(q - p) + O((q - p)^2)$ and add~\eqref{eq:3.28}. The simple pole at $q = p$ cancels, and multiplying by $K(q)/A$ yields
+\begin{equation}\label{eq:3.30}
+  I_{2q}(M) + A^{-q/p} Z_\Lambda(2q) = \frac{K(q)}{A}\left(c_M + j_\Lambda - \frac{\log A}{p} + O(q - p)\right) \longrightarrow \frac{K(p)}{A}\left(c_M + j_\Lambda - \frac{\log A}{p}\right)
+\end{equation}
+as $q \to p$, which proves~\eqref{eq:3.19}.
+\end{proof}
+
+\begin{proof}[Proof of Proposition~\ref{prop:saturation}]
+In every case of Lemma~\ref{lem:mellin}, write the normalized energy excess (multiplying by $-1$ when $-2 < s < 0$ so that $-K(q) > 0$) as a positive constant times $\int_0^\infty f_N(t)\,dt$, with $f_\Lambda(t)$ denoting the lattice counterpart:
+\begin{itemize}
+  \item $s > d$: $f_N(t) = t^{q-1}(H_N(t) - 1) \ge 0$;
+  \item $0 < s < d$: $f_N(t) = t^{q-1}(D_N(t) - 1) \ge -t^{q-1}$ on $(0, 1]$ since $D_N \ge 0$, and $f_N(t) = t^{q-1}(H_N(t) - 1 - B_N(t)) \ge -C_0 t^{q-p-1}$ on $[1, \infty)$ since $H_N \ge 1$ and $B_N(t) \le C_0 t^{-p}$ by Lemma~\ref{lem:row-int}(3);
+  \item $-2 < s < 0$: $f_N(t) = t^{q-1} D_N(t) \ge 0$;
+  \item logarithmic: $f_N(t) = t^{-1}(D_N(t) - 1 + e^{-\pi t}) \ge -t^{-1}(1 - e^{-\pi t})$ on $(0, 1]$ (integrable at $0$) and $f_N(t) \ge -C_0 t^{-p-1}$ on $[1, \infty)$ since $H_N - 1 + e^{-\pi t} \ge 0$;
+  \item $s = d$: $f_N(t) = t^{p-1}(D_N(t) - 1) \bfone_{(0, 1]}(t) + t^{p-1}(H_N(t) - 1)\bfone_{(1, \infty)}(t) \ge -t^{p-1}\bfone_{(0, 1]}(t)$.
+\end{itemize}
+In all five regimes, $f_N(t) \ge -g(t)$ for a fixed nonnegative $g \in L^1(0, \infty)$ independent of $N$. By Proposition~\ref{prop:gauss-lower} and Lemma~\ref{lem:row-int}(3), $\liminf_{N \to \infty} f_N(t) \ge f_\Lambda(t)$ for every $t > 0$. Apply Fatou's lemma to the nonnegative functions $f_N + g$ along any sequence $(X_N)$, including one that attains the optimal energy $E_s(M; N)$ (or $E_{\log}(M; N)$) within $1/N$:
+\begin{equation}\label{eq:3.36}
+  \liminf_{N \to \infty} \int_0^\infty f_N(t)\,dt \ge \int_0^\infty \liminf_{N \to \infty} f_N(t)\,dt \ge \int_0^\infty f_\Lambda(t)\,dt.
+\end{equation}
+This establishes~\eqref{eq:3.31}--\eqref{eq:3.33}.
+
+Now suppose $(X_N)$ is lattice-sharp, so that $\lim_{N \to \infty} \int_0^\infty f_N(t)\,dt = \int_0^\infty f_\Lambda(t)\,dt$. Write $w_N(t) := f_N(t) - f_\Lambda(t) = w_N^+(t) - w_N^-(t)$, with $w_N^- := \max(-w_N, 0) \ge 0$. Since $0 \le w_N^-(t) \le g(t) + |f_\Lambda(t)| \in L^1(0, \infty)$ and $\limsup_{N\to\infty} w_N^-(t) = \max(-\liminf_{N\to\infty} w_N(t), 0) = 0$ for every $t > 0$, dominated convergence yields $\int_0^\infty w_N^-(t)\,dt \to 0$. Since $\int_0^\infty (w_N^+ - w_N^-)\,dt \to 0$, one also gets $\int_0^\infty w_N^+(t)\,dt \to 0$, and hence
+\begin{equation}\label{eq:3.37}
+  \int_0^\infty |f_N(t) - f_\Lambda(t)|\,dt \longrightarrow 0 \qquad (N \to \infty).
+\end{equation}
+On any compact interval $[a, b] \subset (0, \infty)$, the positive weight $t^{q-1}$ (or $t^{-1}$) is bounded away from $0$ and $\infty$, and $B_N(t) \to t^{-p}$ uniformly by Lemma~\ref{lem:row-int}(3). From~\eqref{eq:3.37} we have $\int_a^b |H_N(t) - \Theta_\Lambda(t)|\,dt \to 0$. Each $H_N(t)$ is nonincreasing in $t > 0$ and $\Theta_\Lambda(t)$ is continuous on $(0, \infty)$. For any $t > 0$ and $\delta \in (0, t/2)$,
+\begin{equation}\label{eq:3.38}
+  \begin{aligned}
+    H_N(t) &\le \frac{1}{\delta} \int_{t-\delta}^t H_N(u)\,du \longrightarrow \frac{1}{\delta}\int_{t-\delta}^t \Theta_\Lambda(u)\,du, \\
+    H_N(t) &\ge \frac{1}{\delta}\int_t^{t+\delta} H_N(u)\,du \longrightarrow \frac{1}{\delta}\int_t^{t+\delta} \Theta_\Lambda(u)\,du.
+  \end{aligned}
+\end{equation}
+Letting $\delta \downarrow 0$ establishes~\eqref{eq:3.34}.
+
+To deduce vague convergence $\nu_N \to \nu_\Lambda$ on $[0, \infty)$, define finite Borel measures $\widetilde{\nu}_N$ and $\widetilde{\nu}_\Lambda$ on $[0, 1]$ as the pushforwards of $e^{-\pi r^2}\,d\nu_N(r)$ and $e^{-\pi r^2}\,d\nu_\Lambda(r)$ under the homeomorphism $\phi(r) := e^{-\pi r^2}$ from $[0, \infty)$ onto $(0, 1]$, with $\phi(\infty) = 0$. For every integer $k \ge 0$,
+\begin{equation}\label{eq:3.39}
+  \int_{[0, 1]} u^k\,d\widetilde{\nu}_N(u) = \int_{[0, \infty)} e^{-\pi (k+1) r^2}\,d\nu_N(r) = H_N(k + 1) - 1 \longrightarrow \Theta_\Lambda(k + 1) - 1 = \int_{[0, 1]} u^k\,d\widetilde{\nu}_\Lambda(u)
+\end{equation}
+by~\eqref{eq:3.34}. By the Weierstrass approximation theorem on $[0, 1]$, $\widetilde{\nu}_N \to \widetilde{\nu}_\Lambda$ weakly on $[0, 1]$. For any $f \in C_c([0, \infty))$, the function $g(u) := u^{-1} f(\phi^{-1}(u))$, extended by $0$ at $u = 0$, is continuous on $[0, 1]$, so
+\begin{equation}\label{eq:3.40}
+  \int_{[0, \infty)} f(r)\,d\nu_N(r) = \int_{[0, 1]} g(u)\,d\widetilde{\nu}_N(u) \longrightarrow \int_{[0, 1]} g(u)\,d\widetilde{\nu}_\Lambda(u) = \int_{[0, \infty)} f(r)\,d\nu_\Lambda(r).
+\end{equation}
+Since $\nu_\Lambda(\{0\}) = 0$ and $\supp(\nu_\Lambda) = \{|v| : v \in \Lambda \setminus \{0\}\}$, the remaining statements follow immediately.
+\end{proof}
+
+\section{Proofs for Section~\ref{sec:crit-upper}}\label{app:upper}
+
+We next bound the small-$t$ Gaussian discrepancy $D_N^{(\varepsilon)}(t)$ uniformly for $t \in (0, 1]$. The tool is a mixed-Hessian double-difference estimate on the retained exact-volume cells.
+
+\begin{lemma}[Error at large scales]\label{lem:mixed-hessian}
+For the configurations $Y_N^{(\varepsilon)}$ of Lemma~\ref{lem:patch-recovery}, there exist constants $C_3 = C_3(M, \Lambda) > 0$ (independent of $\varepsilon \in (0, 1/4)$ and $N$) and $C_{4, \varepsilon} > 0$ such that:
+\begin{enumerate}
+  \item For every $t \in (0, 1]$,
+  \begin{equation}\label{eq:4.4}
+    D_N^{(\varepsilon)}(t) \le C_3 t^{1 - p} + C_{4, \varepsilon} \frac{1}{R} \min(N, t^{-p}).
+  \end{equation}
+  \item For every $t \ge 1$,
+  \begin{equation}\label{eq:4.5}
+    H_N^{(\varepsilon)}(t) - 1 \le C_3 e^{-\pi c_0^2 t / 2}.
+  \end{equation}
+\end{enumerate}
+\end{lemma}
+
+
+\begin{proof}[Proof of Lemma~\ref{lem:patch-recovery}]
+By Lemma~\ref{lem:charts}(1)--(2), every retained cell $E_\alpha = \psi_{k, R}(v + F_\Lambda)$ has exact volume $\lambda_R(E_\alpha) = \cL^d(F_\Lambda) = 1$ and chordal diameter at most $(1+\varepsilon)\rho_\Lambda \le 2\rho_\Lambda$. Take any point $y \in M_R \setminus \bigcup_{\alpha=1}^{N_0} E_\alpha$. It lies in some piece $R V_k$, and its chart coordinate $w = \psi_{k, R}^{-1}(y)$ sits in an omitted cell $v + F_\Lambda$ of Euclidean diameter $\rho_\Lambda$. Either $v + F_\Lambda$ meets the complement of $\psi_{k, R}^{-1}(R V_k)$, so the straight segment from $w$ to an exterior point of $v + F_\Lambda$ crosses $\partial(\psi_{k, R}^{-1}(R V_k))$ and yields a point of $R\Sigma$ within chordal distance $2\rho_\Lambda$ of $y$; or $\psi_{k, R}(v + F_\Lambda) \subset R V_k$ contains a point within chordal distance $S_0$ of $R\Sigma$, so $y$ lies within distance $S_0 + 2\rho_\Lambda$ of $R\Sigma$. Either way, $R^{-1} y$ lies within chordal distance $(S_0 + 2\rho_\Lambda)/R$ of $\Sigma$ in $M$. By Lemma~\ref{lem:charts}(3), the omitted volume $m_N = \lambda_R(M_R \setminus \bigcup_{\alpha=1}^{N_0} E_\alpha) = N - N_0$ is a nonnegative integer satisfying $m_N \le C_\varepsilon R^{d-1} = C'_\varepsilon N / R$.
+
+Now check separation of the retained centers $y_1, \dots, y_{N_0}$. Two centers from the same chart $k$ satisfy $|y_\alpha - y_\beta| \ge (1+\varepsilon)^{-1} \ell_d \ge \frac{4}{5}\ell_d$ by~\eqref{eq:2.1}, where $\ell_d > 0$ is the shortest nonzero vector length of $\Lambda_d$. Two centers $y_\alpha \in R V_k$ and $y_\beta \in R V_{k'}$ from distinct charts $k \neq k'$ satisfy $|y_\alpha - y_\beta| \ge 2$ for large $R$: if instead $|y_\alpha - y_\beta| < \min(2, R r_M)$, Lemma~\ref{lem:chord-geod}(1) joins them by a geodesic in $M_R$ of length at most $2|y_\alpha - y_\beta|$ that must cross $R\Sigma$ at some $z \in R\Sigma$, so $|y_\alpha - z| \le \varrho_{M_R}(y_\alpha, z) \le 2|y_\alpha - y_\beta| < 4 \le S_0$, a contradiction.
+
+Pick $c_0 \in (0, \min(\frac{1}{2}\ell_d, 1))$ small enough that $\sup_{y \in M_R} \lambda_R(M_R \cap B_{\bR^m}(y, c_0)) \le C_M c_0^d < 1/2$, which holds uniformly in $R$ and $\varepsilon$ by~\eqref{eq:2.6} rescaled by $R$. Place the remaining $m_N$ points greedily. After $j < N$ points are placed, the union of their $c_0$-balls in $M_R$ has $\lambda_R$-measure at most $j/2 < N/2 < N = \lambda_R(M_R)$, so another point always exists at chordal distance at least $c_0$ from all previous points. This produces $Y_N^{(\varepsilon)}$ obeying~\eqref{eq:4.1}.
+
+To prove~\eqref{eq:4.2}, fix $t > 0$ and set $L_R := R^{1/2}$, so that $L_R \to \infty$ and $L_R / R \to 0$. Call a retained center $y_\alpha$ \emph{interior} if $\dist(y_\alpha, R\Sigma) \ge L_R$, and \emph{boundary} otherwise. Write $I_N \subset \{1, \dots, N_0\}$ for the interior index set. From Lemma~\ref{lem:charts}(3) we have $\#(\{1, \dots, N\} \setminus I_N) = O_\varepsilon(N L_R / R) = o_\varepsilon(N)$. By separation~\eqref{eq:4.1} and the Ahlfors bound~\eqref{eq:2.6} on $M_R$, every $y_i \in Y_N^{(\varepsilon)}$ obeys the uniform row bound
+\begin{equation}\label{eq:4.3}
+  \sum_{j = 1}^N e^{-\pi t |y_i - y_j|^2} \le C_2(M, \Lambda, t),
+\end{equation}
+because the $c_0/2$-balls around $y_j$ are pairwise disjoint and each carries $\lambda_R$-measure at least $c'_M c_0^d > 0$ by local graph charts. Therefore all pairs $(i, j)$ with at least one index outside $I_N$, including every greedy point, contribute at most $\frac{2}{N} \cdot o_\varepsilon(N) \cdot C_2(M, \Lambda, t) = o_\varepsilon(1)$ to $H_N^{(\varepsilon)}(t)$. Next take $\alpha, \beta \in I_N$ in the same chart $k$. Then from~\eqref{eq:2.1} we have $|y_\alpha - y_\beta| \ge (1+\varepsilon)^{-1}|v_\alpha - v_\beta|$, so same-chart pairs sum to at most
+\[
+\sum_{v \in \Lambda} e^{-\pi t (1+\varepsilon)^{-2} |v|^2} = \Theta_\Lambda(t(1+\varepsilon)^{-2}).
+\]
+Now take a pair $\alpha, \beta \in I_N$ in distinct charts $k \neq k'$. For large $R$, it must satisfy $|y_\alpha - y_\beta| \ge L_R/2$ by Lemma~\ref{lem:chord-geod}(1), since otherwise a geodesic between them would hit $R\Sigma$ within distance $L_R$ of $y_\alpha$. Thus, by~\eqref{eq:4.1} and~\eqref{eq:2.6}, cross-chart terms among $I_N$ contribute at most $O_{M,\Lambda,t}(e^{-c t L_R^2}) = o(1)$. Finally, an average over $\alpha \in I_N$ yields~\eqref{eq:4.2}.
+\end{proof}
+
+\begin{proof}[Proof of Lemma~\ref{lem:mixed-hessian}]
+Part~(2) follows directly from separation~\eqref{eq:4.1} and~\eqref{eq:2.6} on $M_R$: splitting $\{j \neq i\}$ into annuli $|y_i - y_j| \in [k c_0, (k+1)c_0)$ ($k \ge 1$) places at most $C (k+1)^d$ points in the $k$-th annulus, so
+\begin{equation}\label{eq:4.6}
+  H_N^{(\varepsilon)}(t) - 1 \le C \sum_{k=1}^\infty (k+1)^d e^{-\pi t c_0^2 k^2} \le C_3 e^{-\pi c_0^2 t / 2} \qquad (t \ge 1).
+\end{equation}
+
+For part~(1), fix $t \in (0, 1]$ and decompose $\nu := \mu_N^{(\varepsilon)} - \lambda_R = \nu_{\ret} + \nu_{\res}$, where
+\begin{equation}\label{eq:4.7}
+  \nu_{\ret} := \sum_{\alpha = 1}^{N_0} \bigl(\delta_{y_\alpha} - \lambda_R|_{E_\alpha}\bigr),
+  \qquad
+  \nu_{\res} := \sum_{i = N_0 + 1}^N \delta_{y_i} - \lambda_R|_{M_R \setminus \bigcup_{\alpha=1}^{N_0} E_\alpha}.
+\end{equation}
+Because $G_t(x, y) := e^{-\pi t |x - y|^2}$ is positive definite on $\bR^m$, $\langle \nu, \nu \rangle_{G_t} \le 2\langle \nu_{\ret}, \nu_{\ret} \rangle_{G_t} + 2\langle \nu_{\res}, \nu_{\res} \rangle_{G_t}$, so each piece may be estimated separately after dividing by $N$.
+
+Start with $\nu_{\res} = \mu_{\add} - \lambda_{\omitlab}$, where both $\mu_{\add}$ and $\lambda_{\omitlab}$ are nonnegative measures of mass $m_N \le C_\varepsilon N / R$. By positive definiteness again, $\langle \nu_{\res}, \nu_{\res} \rangle_{G_t} \le 2\langle \mu_{\add}, \mu_{\add} \rangle_{G_t} + 2\langle \lambda_{\omitlab}, \lambda_{\omitlab} \rangle_{G_t}$. Since $\lambda_{\omitlab} \le \lambda_R$, Lemma~\ref{lem:row-int}(3) yields
+\begin{equation}\label{eq:4.8}
+  \frac{1}{N} \langle \lambda_{\omitlab}, \lambda_{\omitlab} \rangle_{G_t} \le \frac{1}{N} \int_{M_R} B_N(t)\,d\lambda_{\omitlab} = \frac{m_N}{N} B_N(t) \le C_0 \frac{m_N}{N} \min(N, t^{-p}).
+\end{equation}
+For $\mu_{\add}$, uniform separation~\eqref{eq:4.1} and~\eqref{eq:2.6} on $M_R$ imply that for every $y_i$ ($N_0 < i \le N$),
+\begin{equation}\label{eq:4.9}
+  \sum_{j = N_0 + 1}^N e^{-\pi t |y_i - y_j|^2} \le C' \min(N, t^{-p}) \qquad (t \in (0, 1]).
+\end{equation}
+Indeed, at most $N$ terms appear, and comparing disjoint $c_0/2$-balls around $y_j$ against the volume integral on $M_R$ yields $\sum_j e^{-\pi t |y_i - y_j|^2} \le C'' (1 + B_N(t/2)) \le C' t^{-p}$ for $t \in (0, 1]$. Summing~\eqref{eq:4.9} over the $m_N$ indices $i$ and dividing by $N$ yields $\frac{1}{N}\langle \mu_{\add}, \mu_{\add} \rangle_{G_t} \le C' \frac{m_N}{N}\min(N, t^{-p})$, which supplies the second term of~\eqref{eq:4.4}.
+
+Turn now to $\nu_{\ret} = \sum_{\alpha=1}^{N_0} \sigma_\alpha$, where $\sigma_\alpha := \delta_{y_\alpha} - \lambda_R|_{E_\alpha}$ has total mass $0$. For all $\alpha, \beta \in \{1, \dots, N_0\}$,
+\begin{equation}\label{eq:4.10}
+  \langle \sigma_\alpha, \sigma_\beta \rangle_{G_t} = \iint_{E_\alpha \times E_\beta} \Bigl(G_t(y_\alpha, y_\beta) - G_t(y_\alpha, z) - G_t(w, y_\beta) + G_t(w, z)\Bigr)\,d\lambda_R(w)\,d\lambda_R(z).
+\end{equation}
+Apply the fundamental theorem of calculus along the segments $w(u) = y_\alpha + u(w - y_\alpha)$ and $z(v) = y_\beta + v(z - y_\beta)$ ($u, v \in [0, 1]$):
+\begin{equation}\label{eq:4.11}
+  G_t(y_\alpha, y_\beta) - G_t(y_\alpha, z) - G_t(w, y_\beta) + G_t(w, z) = \int_0^1 \int_0^1 \bigl\langle (w - y_\alpha), \, D_x D_y G_t(w(u), z(v)) (z - y_\beta) \bigr\rangle\,du\,dv.
+\end{equation}
+Differentiating $G_t(x, y) = e^{-\pi t |x - y|^2}$ yields the mixed Hessian
+\begin{equation}\label{eq:4.12}
+  D_x D_y G_t(x, y) = \bigl(2\pi t I_m - 4\pi^2 t^2 (x - y)(x - y)^\mathsf{T}\bigr) e^{-\pi t |x - y|^2}.
+\end{equation}
+With $s = \pi t |x - y|^2$, the inequality $s e^{-s} \le e^{-s/2}$ yields $\|D_x D_y G_t(x, y)\|_\op \le C'' t e^{-\pi t |x - y|^2 / 2}$. Because $|w(u) - y_\alpha| \le 2\rho_\Lambda$ and $|z(v) - y_\beta| \le 2\rho_\Lambda$, one has $|w(u) - z(v)|^2 \ge \frac{1}{2}|y_\alpha - y_\beta|^2 - 16\rho_\Lambda^2$; since $t \in (0, 1]$, $e^{8\pi \rho_\Lambda^2 t} \le e^{8\pi \rho_\Lambda^2}$. Consequently,
+\begin{equation}\label{eq:4.13}
+  \bigl|\langle \sigma_\alpha, \sigma_\beta \rangle_{G_t}\bigr| \le C''' t e^{-\pi t |y_\alpha - y_\beta|^2 / 4},
+\end{equation}
+with $C'''$ depending only on $M$ and $\Lambda$, not on $\varepsilon$ or $N$. Sum~\eqref{eq:4.13} over $\alpha, \beta \in \{1, \dots, N_0\}$, apply the separated-row bound~\eqref{eq:4.9} at parameter $t/4$ (absorbing $4^p$), divide by $N$, and absorb the factor $2$ from the quadratic triangle inequality into enlarged constants $C_3, C_{4,\varepsilon}$:
+\begin{equation}\label{eq:4.14}
+  \frac{1}{N} \langle \nu_{\ret}, \nu_{\ret} \rangle_{G_t} \le C''' t \cdot C' (t/4)^{-p} = \frac{C_3}{2} t^{1 - p}.
+\end{equation}
+This completes the proof of~\eqref{eq:4.4}.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:crit}]
+The matching lower bounds are proved in Proposition~\ref{prop:saturation}(1), eq.~\eqref{eq:3.33}. Test with the configurations $X_N^{(\varepsilon)}$ from Lemma~\ref{lem:patch-recovery} to obtain the upper bounds.
+
+First take $s > d$ ($q > p$) and fix $\varepsilon \in (0, 1/4)$. By~\eqref{eq:3.12},
+\begin{equation}\label{eq:4.15}
+  \frac{E_s(M; N)}{A^{-s/d} N^{1+s/d}} \le K(q) \int_0^\infty t^{q-1} \bigl(H_N^{(\varepsilon)}(t) - 1\bigr)\,dt.
+\end{equation}
+On $[1, \infty)$, Lemma~\ref{lem:mixed-hessian}(2) yields the integrable majorant
+\[
+  t^{q-1}\bigl(H_N^{(\varepsilon)}(t) - 1\bigr) \le C_3 t^{q-1} e^{-\pi c_0^2 t / 2},
+\]
+which does not depend on $N$. On $(0, 1]$, from Lemma~\ref{lem:row-int}(3) and Lemma~\ref{lem:mixed-hessian}(1) we have
+\[
+  H_N^{(\varepsilon)}(t) - 1 = B_N(t) + D_N^{(\varepsilon)}(t) - 1 \le C_0 t^{-p} + C_3 t^{1-p} + C_{4,\varepsilon} R^{-1} t^{-p},
+\]
+and $t^{q-p-1}$ is integrable on $(0, 1]$ since $q > p$. Reverse Fatou's lemma and Lemma~\ref{lem:patch-recovery}(3) therefore yield
+\begin{equation}\label{eq:4.16}
+  \limsup_{N \to \infty} \frac{E_s(M; N)}{A^{-s/d} N^{1+s/d}} \le K(q) \int_0^\infty t^{q-1}\bigl(\Theta_\Lambda(t(1+\varepsilon)^{-2}) - 1\bigr)\,dt = (1 + \varepsilon)^{s} Z_\Lambda(s).
+\end{equation}
+Sending $\varepsilon \downarrow 0$ proves~\eqref{eq:1.12}.
+
+Now take $s = d$ ($q = p$), fix $\varepsilon \in (0, 1/4)$, and fix a cutoff $\delta \in (0, 1/2)$. By~\eqref{eq:3.17},
+\begin{equation}\label{eq:4.17}
+  \begin{aligned}
+    \frac{E_d(M; N) - \frac{\omega_d}{A} N^2 \log N}{N^2} &\le \frac{K(p)}{A}\biggl(c_M - \frac{\log A}{p} + o(1) + \int_0^\delta t^{p-1}\bigl(D_N^{(\varepsilon)}(t) - 1\bigr)\,dt \\
+    &\qquad + \int_\delta^1 t^{p-1}\bigl(D_N^{(\varepsilon)}(t) - 1\bigr)\,dt + \int_1^\infty t^{p-1}\bigl(H_N^{(\varepsilon)}(t) - 1\bigr)\,dt\biggr).
+  \end{aligned}
+\end{equation}
+We bound the three integrals in turn. On $(0, \delta]$, for $N$ large enough that $N^{-1/p} < \delta$, from Lemma~\ref{lem:mixed-hessian}(1) we have
+\begin{equation}\label{eq:4.18}
+  \begin{aligned}
+    \int_0^\delta t^{p-1} D_N^{(\varepsilon)}(t)\,dt &\le C_3 \int_0^\delta dt + \frac{C_{4,\varepsilon}}{R} \left(\int_0^{N^{-1/p}} t^{p-1} N\,dt + \int_{N^{-1/p}}^1 t^{-1}\,dt\right) \\
+    &= C_3 \delta + \frac{C_{4,\varepsilon}}{R} \left(\frac{1}{p} + \frac{\log N}{p}\right) = C_3 \delta + O_\varepsilon\Bigl(\frac{1 + \log R}{R}\Bigr).
+  \end{aligned}
+\end{equation}
+On $[\delta, 1]$, we have $0 \le D_N^{(\varepsilon)}(t) \le C_3 \delta^{1-p} + C_{4,\varepsilon} R^{-1} \delta^{-p}$ uniformly in $N$, and by Lemmas~\ref{lem:patch-recovery}(3) and~\ref{lem:row-int}(3) we get $\limsup_{N\to\infty} D_N^{(\varepsilon)}(t) \le \Theta_\Lambda(t(1+\varepsilon)^{-2}) - t^{-p}$ for each $t \in [\delta, 1]$. On $[1, \infty)$, by Lemma~\ref{lem:mixed-hessian}(2) we bound $t^{p-1}(H_N^{(\varepsilon)}(t) - 1)$ uniformly by $C_3 t^{p-1} e^{-\pi c_0^2 t / 2} \in L^1([1, \infty))$. Applying reverse Fatou on $[\delta, 1]$ and $[1, \infty)$ and taking $\limsup_{N \to \infty}$ in~\eqref{eq:4.17}, we obtain
+\begin{equation}\label{eq:4.19}
+  \begin{aligned}
+    \limsup_{N \to \infty} \frac{E_d(M; N) - \frac{\omega_d}{A} N^2 \log N}{N^2}
+    &\le \frac{K(p)}{A}\biggl(c_M - \frac{\log A}{p} + C_3 \delta \\
+    &\quad + \int_\delta^1 t^{p-1}\bigl(\Theta_\Lambda(t(1+\varepsilon)^{-2}) - 1 - t^{-p}\bigr)\,dt \\
+    &\quad + \int_1^\infty t^{p-1}\bigl(\Theta_\Lambda(t(1+\varepsilon)^{-2}) - 1\bigr)\,dt\biggr).
+  \end{aligned}
+\end{equation}
+Since $C_3$ does not depend on $\varepsilon$, we first let $\varepsilon \downarrow 0$ at fixed $\delta > 0$, by dominated convergence, since $\Theta_\Lambda(t(1+\varepsilon)^{-2})$ is bounded on $[\delta, 1]$ and $\Theta_\Lambda(t(1+\varepsilon)^{-2}) - 1$ decays exponentially on $[1, \infty)$. We then let $\delta \downarrow 0$; from~\eqref{eq:1.2}, we have $t^{p-1}(\Theta_\Lambda(t) - 1 - t^{-p}) = t^{-1}(\Theta_\Lambda(t^{-1}) - 1) - t^{p-1} \in L^1(0, 1]$. The order of the limits matters: at fixed $\varepsilon > 0$ the integrand on $[\delta, 1]$ behaves like $((1+\varepsilon)^d - 1)/t$ as $t \to 0$. By~\eqref{eq:3.19}, the right-hand side of~\eqref{eq:4.19} tends to $\frac{K(p)}{A}(c_M + j_\Lambda - \frac{\log A}{p}) = C_{d,d}(M)$, which together with~\eqref{eq:3.33} proves~\eqref{eq:1.10}.
+
+On $M = S^2$ ($d = 2$, $p = 1$, $A = 4\pi$, $\omega_2 = \pi$), we have $\omega_2 / A = 1/4$. Inserting $I_s(S^2) = 2^{1-s}/(2-s)$ and $Z_{\Lambda_2}(s) = 6(2/\sqrt{3})^{-s/2} \zeta(s/2) L_{-3}(s/2)$ into~\cite[Conjecture~5]{BHS12}, we compute
+\begin{align*}
+  C_{2,2}(S^2) &= \lim_{s \to 2^-}\bigl[I_s(S^2) + (4\pi)^{-s/2} Z_{\Lambda_2}(s)\bigr] \\
+  &= \frac{1}{4}\bigl(\gamma - \log(2\sqrt{3}\,\pi)\bigr) + \frac{\sqrt{3}}{4\pi}\bigl(\gamma_1(2/3) - \gamma_1(1/3)\bigr) \\
+  &= -0.0857684103\dots,
+\end{align*}
+where $A^{-s/2} Z_{\Lambda_2}(s)$ matches $(4\pi)^{-s/2} |\Lambda_2|^{s/2} \zeta_{\Lambda_2}(s)$ in~\cite{BHS12} since $\Lambda_2$ has covolume $1$.
+\end{proof}
+
+\section{Proofs for Section~\ref{sec:cryst}}\label{app:particles}
+
+\begin{proof}[Proof of Lemma~\ref{lem:volume-laws}]
+Since we make no separation assumption on $X_N$, we check tightness directly. By the volume bound~\eqref{eq:2.6}, any fixed particle enters $B_L$ with probability at most $C_L / N$, and whenever two particles enter $B_L$ their scaled chordal distance is at most $2L$. For all large $N$, we therefore get
+\begin{equation}\label{eq:6.7}
+  \bE\,\xi_N(B_L)^2
+  \le \frac{C_L}{N}\sum_{i, j} \bfone_{\{|y_i - y_j| \le 2L\}}
+  \le C_L e^{4\pi L^2} H_N(1).
+\end{equation}
+From~\eqref{eq:6.1}, we bound the right-hand side uniformly, which gives us both uniform integrability on every fixed ball and tightness. Given $\eta > 0$, we choose cutoffs so that the tail probability on each integer ball $B_k$ lies below $\eta 2^{-k}$; all counts then stay bounded on every $B_k$ off an event of probability $< \eta$. By a diagonal argument on bounded windows (keeping multiplicities when points merge), we see that such bounded families are vaguely relatively compact. Since the space of locally finite counting measures under the vague topology is Polish, we get subsequential weak limits.
+
+Next we use two uniform geometric estimates. On any bounded coordinate window, we expand our embedding in normal coordinates and find that the scaled chord between points at $u, w$ stays within $O_L(R^{-1})$ of $|u - w|$ uniformly in the center. Also, every sufficiently small chord fits inside a single normal ball with intrinsic distance at most twice the chord, since compactness separates the diagonal in $M \times M$ from pairs outside a fixed normal neighborhood and the embedding differential is isometric everywhere.
+
+For each $f \in C_c(\bR^d)$, we define
+\begin{equation}\label{eq:6.8}
+  a_{N, i}(f) = \int_M f(u_{N, z}(x_i))\,d\sigma_M(z),
+\end{equation}
+with $0$ outside~\eqref{eq:6.5}. We have $N|a_{N, i}(f)| \le C_f$ uniformly in $i$. For radial $f$, we switch to normal coordinates at $x_i$ with $A R^d = N$ and get $N a_{N, i}(f) = \int f + o(1)$ uniformly in $i$. For general $f$, we get the same limit whenever $x_i$ stays farther than $C_f'/R$ from chart seams (with $C_f'$ above the support radius). Indeed, when we write $z = \exp_{x_i}(F_{x_i} w / R)$, smoothness of the frame gives us reverse coordinates $-w + O_f(R^{-1})$ while $N$ times the volume Jacobian tends uniformly to $1$. By Lemma~\ref{lem:unif-dist}, we see that the omitted index fraction vanishes (we bound it by a closed seam neighborhood and shrink that neighborhood). When we sum~\eqref{eq:6.8}, we get $\bE\,\xi_N(f) \to \int f$, and from~\eqref{eq:6.7} uniform integrability passes this limit to $\xi$. Thus $\xi$ has intensity $1$.
+
+For stationarity, given $v \in \bR^d$ we shift centers by $T_N(z) = \exp_z(F_z v / R)$. On each extended box, $T_N$ stays $O_v(R^{-1})$ close to the identity in $C^1$, and for large $N$ it is injective on the convex box with Jacobian $1 + O_v(R^{-1})$. By the same estimate on its local inverse, the symmetric difference of each piece and its image sits in an $O_v(R^{-1})$ seam neighborhood. Once we sum the change of variables over our finitely many pieces, we see that the law of $T_N(Z)$ differs from $\sigma_M$ by $O_v(R^{-1})$ in total variation. Off an event of probability $O_v(R^{-1})$, both centers share one smooth frame field, and changing normal coordinates gives us
+\begin{equation}\label{eq:6.9}
+  u_{N, T_N(z)}(x) = u - v + O_{L, v}(R^{-1}) \qquad (u = u_{N, z}(x) \in B_L),
+\end{equation}
+since along the diagonal the first derivatives of the reverse exponential map in its endpoint and base slots are $I$ and $-I$. By the triangle inequality, any fixed window at $T_N(z)$ uses only a bounded larger window at $z$. From uniform continuity of the test and tightness of that larger count, we see that recentering and shifting by $-v$ perturbs test integrals by $o(1)$ in probability; applied to finite tuples of tests, this proves translation invariance of $\xi$.
+
+To prove~\eqref{eq:6.6}, we handle radial $f$ first. In the prelimit expectation we swap $|u - w|$ for $|y_i - y_j|$ up to error $o(1)$ via our uniform coordinate bound, continuity of $h$, and~\eqref{eq:6.7}. For either distance, every nonzero summand puts both points inside one fixed larger ball by our small-chord bound. When we integrate out the center, the uniform radial weight limit and~\eqref{eq:6.1} give
+\begin{equation}\label{eq:6.10}
+  \sum_{i \neq j} a_{N, i}(f) h(|y_i - y_j|) \longrightarrow \left(\int_{\bR^d} f(u)\,du\right) \sum_{v \in \Lambda \setminus \{0\}} h(|v|).
+\end{equation}
+Since this pair sum equals the compactly supported product integral minus $h(0)\xi(f)$ (omitting diagonal pairs), it is nonnegative and vaguely continuous on counting measures. When we truncate above and send the cutoff to infinity, we obtain~\eqref{eq:6.6}. For general $f$, the left-hand side of~\eqref{eq:6.6} integrates $f$ against a translation-invariant measure on the first point that is finite on compacts by the radial case, hence a constant multiple of Lebesgue measure. With growing radial tests $f$ and a countable family of nonnegative tests $h$ covering $[0, \infty) \setminus \cS$ and vanishing on $\cS$, we prove the distance claim and rule out colliding points.
+\end{proof}
+
+\begin{proof}[Proof of Lemma~\ref{lem:typical-particles}]
+We let $\cC$ be the set of counting measures of all cosets $Q(\Lambda + u_0)$ (with $Q \in O(d)$ and $u_0$ in a closed fundamental parallelepiped of $\Lambda$). From continuity in $(Q, u_0)$ and local finiteness of $\Lambda$, we see that $\cC$ is compact in the vague topology. By Lemmas~\ref{lem:volume-laws}--\ref{lem:identify-lattice}, every subsequence of $\xi_N$ has a further weak limit supported on $\cC$. Hence the vague distance from $\xi_N$ to $\cC$ vanishes in probability.
+
+Next we prove deterministic recentering stability. Suppose along a subsequence $N \to \infty$ we have centers $z_N$ whose measures $\xi_{N, z_N}$ converge vaguely to a coset in $\cC$. Given $b > 0$, we take particles with $u_i = u_{N, z_N}(x_i) \in B_b$ and pass to a further subsequence on which $u_i$ converges to a point of the limit coset. Inside $(b + 2T + 2, b + 2T + 3)$ we pick an enclosing radius whose sphere misses the limit coset, and we place small disjoint balls around the finitely many simple limit points inside. Since integer counts converge both inside each small ball and inside the enclosing ball, we pair all prelimit points with limit points at error tending to $0$.
+
+With $u_j = u_{N, z_N}(x_j)$, on this fixed window we get an orthogonal matrix $P_{N, i}$, independent of $j$, with
+\begin{equation}\label{eq:6.17}
+  u_{N, x_i}(x_j) = P_{N, i}(u_j - u_i) + O_{b, T}(R^{-1}).
+\end{equation}
+To verify this, we extend the frame at $z_N$ smoothly across its chart and invoke~\eqref{eq:6.9} with bounded shift $u_i$; at $x_i$, switching from that extended frame to the assigned frame inserts only the orthogonal matrix $P_{N, i}$, even along chart seams. By our small-chord bound, every candidate in either particle window sits inside the enclosing ball, and both scaled distances converge to Euclidean radii around the limit center. Since the shifted limit coset is an orthogonal copy of $\Lambda$ with no point at radius $T$, both particle windows eventually select the exact same points and satisfy~\eqref{eq:6.16}. A subsequence contradiction finishes deterministic stability.
+
+For the set $J_N$ of particle indices where this simultaneous matching fails at tolerance $\delta$, we pick a nonnegative radial $f \in C_c(\bR^d)$ of integral $1$ supported in $B_b$ and put
+\begin{equation}\label{eq:6.18}
+  W_N = \sum_{i \in J_N} f(u_{N, Z}(x_i)),
+\end{equation}
+with $0$ outside the coordinate domain as in~\eqref{eq:6.8}. Compactness of $\cC$ and deterministic stability force $\bP(W_N > 0) \to 0$: otherwise we pick windows approaching $\cC$ with an unmatched center in $B_b$ and pass to a convergent subsequence to contradict deterministic stability. By~\eqref{eq:6.7}, $W_N$ has bounded second moments; hence $\bE W_N \to 0$. Since the radial case of~\eqref{eq:6.8} gives us $\bE W_N = (1 + o(1))\#J_N / N$, we conclude $\#J_N = o(N)$.
+\end{proof}
+
+\begin{lemma}[Distance and spherical caps]\label{lem:stolarsky}
+On $S^d$, write $\sigma = \sigma_{S^d}$ and $C(z, t) = \{x \in S^d : \langle x, z \rangle \ge t\}$. With probability measure in $z$ and Lebesgue measure in $t$, define
+\begin{equation}\label{eq:6.19}
+  \cD_2(X_N)^2 = \int_{S^d} \int_{-1}^1 \left(\frac{\#(X_N \cap C(z, t))}{N} - \sigma(C(z, t))\right)^2 dt\,d\sigma(z),
+\end{equation}
+and put $\cD_2^*(N) = \inf_{X_N} \cD_2(X_N)$. Then
+\begin{equation}\label{eq:6.20}
+  \cD_2(X_N)^2 - \cD_2^*(N)^2 = \frac{\kappa_d}{N^2}\bigl(E_{-1}(S^d; N) - E_{-1}(X_N)\bigr),
+  \qquad
+  \kappa_d = \frac{\Gamma((d+1)/2)}{d\sqrt{\pi}\,\Gamma(d/2)}.
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+In the normalization of~\cite[Section~19]{Kit26a} for Stolarsky's identity~\cite{Sto73}, we set $\beta_N = N^{-1}\sum_{i=1}^N \delta_{x_i} - \sigma$. For $a, b \in [-1, 1]$, the integral of the product of two height indicators with thresholds $a, b$ equals $1 + \min(a, b) = 1 + (a + b - |a - b|)/2$. With $a = \langle x, z \rangle$ and $b = \langle y, z \rangle$, the zero-mass condition $\beta_N(S^d) = 0$ kills both the constant and linear terms against $\beta_N(dx)\beta_N(dy)$. By rotation invariance,
+\begin{equation}\label{eq:6.21}
+  \int_{S^d} |\langle x - y, z \rangle|\,d\sigma(z)
+  = |x - y|\,\frac{\int_{-1}^1 |u|(1 - u^2)^{d/2 - 1}\,du}{\int_{-1}^1 (1 - u^2)^{d/2 - 1}\,du}
+  = 2\kappa_d |x - y|.
+\end{equation}
+All integrands are bounded; we expand $\beta_N \times \beta_N$, use the constant distance potential of $\sigma$, and drop the zero diagonal to get
+\[
+\cD_2(X_N)^2 = \kappa_d(I_{-1}(S^d) - N^{-2} E_{-1}(X_N)).
+\]
+Once we subtract the infimum, we obtain~\eqref{eq:6.20}.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:local-cryst}]
+We already proved uniform distribution of $X_N$ on $M$ in Lemma~\ref{lem:unif-dist}. Along a sequence of increasing radii $T^{(k)} \to \infty$ outside $\cS$, Lemma~\ref{lem:typical-particles} gives us strictly increasing integers $n_k$ such that for all $N \ge n_k$ at most a $1/k$ fraction of particles fails at radius $T^{(k)}$ with tolerance $\tau_k := \min\{1/(2k), g_k/3\}$, where $g_k := \dist(T^{(k)}, \cS) > 0$. Each limit window has the strict gap $g_k$ at $T^{(k)}$, and $\tau_k < g_k$, so our deterministic check in Lemma~\ref{lem:typical-particles} also excludes points on the window boundary up to another $o(N)$ exceptions. After we enlarge $n_k$ until the total exceptional fraction is at most $2/k$, $T^{(k)}/\sqrt{R} \le 1/k$, and $C_M'(T^{(k)})^3/R^2 < \tau_k$ (with $C_M'$ from Lemma~\ref{lem:chord-geod}), we set $T_N = T^{(k)}$ and $\delta_N = 1/k$ for $n_k \le N < n_{k+1}$. Then intrinsic and chordal windows select the exact same points, open and closed balls coincide there, and Lemma~\ref{lem:chord-geod} puts the scaled normal coordinates within $\tau_k$ of $R F_{x_i}^{-1}\pi_{T_{x_i}M}(x_j - x_i)$. By injectivity of tangent projection on this shrinking graph neighborhood, we prove~\eqref{eq:1.8} at radius $T_N$ alongside the projected version on the same particles.
+
+For spherical cap discrepancy, we use~\eqref{eq:6.20} to turn~\eqref{eq:6.22} into an $o(N^{1 - 1/d})$ gap in $E_{-1}$; thus $(X_N)$ is near-optimal for $s = -1$ on $S^d$. By~\cite[Theorem~1.1]{Kit26a} and the remark after Definition~\ref{def:sharp}, $(X_N)$ is lattice-sharp, and the first part of our theorem applies. From~\cite[Theorem~1.4]{Kit26a} we also have $\cD_2^*(N)^2 = O(N^{-1 - 1/d})$, whence the relative condition $\cD_2(X_N)/\cD_2^*(N) \to 1$ suffices.
+\end{proof}
+
+\section*{Acknowledgments}
+This work was done overwhelmingly by AI models, steered by the author, variously using Anthropic's Claude, OpenAI's ChatGPT and Google's Gemini. The author stands behind every result and claim in this paper and assumes full responsibility for its correctness.
+
+{\footnotesize\raggedright
+\begin{thebibliography}{CKMRV22}
+\setlength{\itemsep}{-0.5pt plus 0.1pt}
+
+\bibitem[BGHM26]{BGHM26}
+C.~Beltr\'an, C.~Giannitsi, D.~P.~Hardin, and R.~W.~Matzke, \emph{Asymptotics for Riesz and logarithmic energy on compact submanifolds}, \arxiv{2612.00172v1} (2026).
+
+\bibitem[BS18]{BS18}
+L.~B\'etermin and E.~Sandier, \emph{Renormalized energy and asymptotic expansion of optimal logarithmic energy on the sphere}, Constr.\ Approx.\ \textbf{47} (2018), no.~1, 39--74, \doi{10.1007/s00365-016-9357-z}, \arxiv{1404.4485}.
+
+\bibitem[BL15]{BL15}
+X.~Blanc and M.~Lewin, \emph{The crystallization conjecture: a review}, EMS Surv.\ Math.\ Sci.\ \textbf{2} (2015), no.~2, 255--306, \doi{10.4171/EMSS/13}, \arxiv{1504.01153}.
+
+\bibitem[BHS19]{BHS19}
+S.~V.~Borodachov, D.~P.~Hardin, and E.~B.~Saff, \emph{Discrete Energy on Rectifiable Sets}, Springer Monographs in Mathematics, Springer, New York, 2019, \doi{10.1007/978-0-387-84808-2}.
+
+\bibitem[BHS12]{BHS12}
+J.~S.~Brauchart, D.~P.~Hardin, and E.~B.~Saff, \emph{The next-order term for optimal Riesz and logarithmic energy asymptotics on the sphere}, Contemp.\ Math.\ \textbf{578} (2012), 31--61, \doi{10.1090/conm/578/11483}, \arxiv{1202.4037v1}.
+
+\bibitem[CCV26]{CCV26}
+A.~Cohen, H.~Cohn, and M.~Viazovska, \emph{The stealthiest particle configurations in 8 and 24 dimensions}, \arxiv{2609.03121v1} (2026).
+
+\bibitem[CE03]{CE03}
+H.~Cohn and N.~Elkies, \emph{New upper bounds on sphere packings~I}, Ann.\ of Math.\ (2) \textbf{157} (2003), no.~2, 689--714, \doi{10.4007/annals.2003.157.689}, \arxiv{math/0110009v3}.
+
+\bibitem[CK07]{CK07}
+H.~Cohn and A.~Kumar, \emph{Universally optimal distribution of points on spheres}, J.\ Amer.\ Math.\ Soc.\ \textbf{20} (2007), no.~1, 99--148, \doi{10.1090/S0894-0347-06-00546-7}, \arxiv{math/0607446v2}.
+
+\bibitem[CKMRV22]{CKMRV22}
+H.~Cohn, A.~Kumar, S.~D.~Miller, D.~Radchenko, and M.~Viazovska, \emph{Universal optimality of the $E_8$ and Leech lattices and interpolation formulas}, Ann.\ of Math.\ (2) \textbf{196} (2022), no.~3, 983--1082, \doi{10.4007/annals.2022.196.3.3}, \arxiv{1902.05438v3}.
+
+\bibitem[Goe26]{Goe26}
+D.~Goel, \emph{Repelling points' energy correction solved beyond spheres in dimensions 2, 8 and 24}, preprint, 2026, \url{https://github.com/david44hello/paper_riesz-energy-homogeneous-manifolds}
+
+\bibitem[Gru00]{Gru00}
+P.~M.~Gruber, \emph{In many cases optimal configurations are almost regular hexagonal}, Rend.\ Circ.\ Mat.\ Palermo (2) Suppl.\ \textbf{65} (2000), 121--145.
+
+\bibitem[HS05]{HS05}
+D.~P.~Hardin and E.~B.~Saff, \emph{Minimal Riesz energy point configurations for rectifiable $d$-dimensional manifolds}, Adv.\ Math.\ \textbf{193} (2005), no.~1, 174--204, \doi{10.1016/j.aim.2004.05.006}, \arxiv{math-ph/0311024v3}.
+
+\bibitem[HSSS17]{HSSS17}
+D.~P.~Hardin, E.~B.~Saff, B.~Simanek, and Y.~Su, \emph{Next order energy asymptotics for Riesz potentials on flat tori}, Int.\ Math.\ Res.\ Not.\ IMRN \textbf{2017} (2017), no.~12, 3529--3556, \doi{10.1093/imrn/rnw049}, \arxiv{1511.01552}.
+
+\bibitem[Kit26a]{Kit26a}
+K.~Kitamura, \emph{Next-order Riesz and logarithmic energy on spheres of dimensions 2, 8 and 24}, preprint, 2026, \url{https://github.com/KitaKen1/riesz-energy-spheres}
+
+\bibitem[Kit26b]{Kit26b}
+K.~Kitamura, \emph{Quantitative stationary crystallization for the $E_8$ and Leech lattices}, preprint, 2026, \url{https://github.com/KitaKen1/e8-leech-stationary-crystallization}
+
+\bibitem[Ope26a]{Ope26a}
+OpenAI, \emph{An atomic certificate for triangular-lattice universal optimality}, preprint, September~26, 2026, \url{https://github.com/openai/math}
+
+\bibitem[Ope26b]{Ope26b}
+OpenAI, \emph{Universal optimality of the triangular lattice}, preprint, September~23, 2026, \url{https://github.com/openai/math}
+
+\bibitem[PS20]{PS20}
+M.~Petrache and S.~Serfaty, \emph{Crystallization for Coulomb and Riesz interactions as a consequence of the Cohn--Kumar conjecture}, Proc.\ Amer.\ Math.\ Soc.\ \textbf{148} (2020), no.~7, 3047--3057, \doi{10.1090/proc/15003}, \arxiv{1908.09714v3}.
+
+\bibitem[Rie38]{Rie38}
+M.~Riesz, \emph{Int\'egrales de Riemann--Liouville et potentiels}, Acta Sci.\ Math.\ (Szeged) \textbf{9} (1938), 1--42.
+
+\bibitem[SK97]{SK97}
+E.~B.~Saff and A.~B.~J.~Kuijlaars, \emph{Distributing many points on a sphere}, Math.\ Intelligencer \textbf{19} (1997), no.~1, 5--11, \doi{10.1007/BF03024331}.
+
+\bibitem[Sma98]{Sma98}
+S.~Smale, \emph{Mathematical problems for the next century}, Math.\ Intelligencer \textbf{20} (1998), no.~2, 7--15, \doi{10.1007/BF03025291}.
+
+\bibitem[Ste26]{Ste26}
+S.~Steinerberger, \emph{A set of points on the sphere with small Riesz energy}, \arxiv{2607.08049v1} (2026).
+
+\bibitem[Sto73]{Sto73}
+K.~B.~Stolarsky, \emph{Sums of distances between points on a sphere.~II}, Proc.\ Amer.\ Math.\ Soc.\ \textbf{41} (1973), no.~2, 575--582, \doi{10.1090/S0002-9939-1973-0333995-9}.
+
+\bibitem[Tho04]{Tho04}
+J.~J.~Thomson, \emph{On the structure of the atom: an investigation of the stability and periods of oscillation of a number of corpuscles arranged at equal intervals around the circumference of a circle; with application of the results to the theory of atomic structure}, Philos.\ Mag.\ (6) \textbf{7} (1904), no.~39, 237--265, \doi{10.1080/14786440409463107}.
+
+\end{thebibliography}
+}
+
+\end{document}
