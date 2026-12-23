@@ -1,0 +1,24 @@
+{
+  "challenge_module": "RegistryChallenge",
+  "solution_module": "RegistrySolution",
+  "definition_names": [],
+  "theorem_names": [
+    "SphericalCrystallization.epstein_zeta_continuation",
+    "SphericalCrystallization.leech_lattice_exists",
+    "SphericalCrystallization.theorem_1_1_uniform_distribution",
+    "SphericalCrystallization.theorem_1_1_local_crystallization",
+    "SphericalCrystallization.theorem_1_1_hexagonal",
+    "SphericalCrystallization.corollary_1_2_gruber_sphere",
+    "SphericalCrystallization.theorem_1_4_critical_energy",
+    "SphericalCrystallization.equation_1_12",
+    "SphericalCrystallization.theorem_1_4_critical_energy_sphere",
+    "SphericalCrystallization.theorem_1_4_hypersingular_energy",
+    "SphericalCrystallization.proposition_1_5_disk"
+  ],
+  "permitted_axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "enable_nanoda": true
+}
