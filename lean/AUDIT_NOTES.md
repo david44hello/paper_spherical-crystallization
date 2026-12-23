@@ -24,6 +24,6 @@ No step of the paper is a hypothesis. The two published results that are hypothe
 - **The limit** in `stieltjesOne` exists for $a > 0$. This is a part of `equation_1_12`.
 - **The infimum for $s > 0$ and the supremum for $s < 0$** are both called `optRieszEnergy`, as in the paper. At $s = 0$ the definition has a value, but $s \neq 0$ in all theorems.
 - **Distances.** `geodesicDist` has values in $[0, \infty]$. For the chordal distance the same type is used in `IsAsymptoticallyHexagonalOn`, so that one condition covers both. The numbers $(1 \pm \varepsilon_N)\sigma_N$ are not negative for large $N$. A negative one counts as zero there.
-- **Ordered pairs.** All energies are sums over ordered pairs, as in the paper. Gruber counts each pair once, which gives half the energy and the same minimizers.
+- **Ordered pairs.** All energies are sums over ordered pairs of different points, as in the paper. Gruber counts each pair once, which gives half the energy and the same minimizers.
 
 Copyright (C) Dave Goel 2026–now. Licensed under the Apache License 2.0; see `../LICENSE`.

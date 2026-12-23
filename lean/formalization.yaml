@@ -6,7 +6,7 @@ project:
     Eleven compared theorems on N points that minimize a repulsion energy, for large N. Let d be 2, 8
     or 24, and let M be a nonempty compact smooth d-dimensional submanifold of a Euclidean space R^m
     on which the isometries of R^m that preserve M act transitively, for example the unit sphere S^d.
-    The energies are the sums of |x_i - x_j|^(-s) over ordered pairs, s > -2 and s not 0 (maximized
+    The energies are the sums of |x_i - x_j|^(-s) over ordered pairs of different points, s > -2 and s not 0 (maximized
     for s < 0), and the logarithmic energy. (Theorem 1.1) For every sequence of nearly optimal point
     sets on M, with a difference to the optimal energy of o(N^(1+s/d)), or o(N^2) for s = d, or o(N) for the logarithm: the points are uniformly distributed; around all but o(N) of them the set is close to a
     rotated or reflected copy of the lattice of dimension d, which is the triangular lattice, E_8 or the Leech
