@@ -1,0 +1,37 @@
+-- Copyright (C) Dave Goel 2026--now. Licensed under the Apache License 2.0; see LICENSE.
+module
+
+public import SphericalCrystallization
+
+#check @SphericalCrystallization.epstein_zeta_continuation
+#print axioms SphericalCrystallization.epstein_zeta_continuation
+
+#check @SphericalCrystallization.leech_lattice_exists
+#print axioms SphericalCrystallization.leech_lattice_exists
+
+#check @SphericalCrystallization.theorem_1_1_uniform_distribution
+#print axioms SphericalCrystallization.theorem_1_1_uniform_distribution
+
+#check @SphericalCrystallization.theorem_1_1_local_crystallization
+#print axioms SphericalCrystallization.theorem_1_1_local_crystallization
+
+#check @SphericalCrystallization.theorem_1_1_hexagonal
+#print axioms SphericalCrystallization.theorem_1_1_hexagonal
+
+#check @SphericalCrystallization.corollary_1_2_gruber_sphere
+#print axioms SphericalCrystallization.corollary_1_2_gruber_sphere
+
+#check @SphericalCrystallization.theorem_1_4_critical_energy
+#print axioms SphericalCrystallization.theorem_1_4_critical_energy
+
+#check @SphericalCrystallization.equation_1_12
+#print axioms SphericalCrystallization.equation_1_12
+
+#check @SphericalCrystallization.theorem_1_4_critical_energy_sphere
+#print axioms SphericalCrystallization.theorem_1_4_critical_energy_sphere
+
+#check @SphericalCrystallization.theorem_1_4_hypersingular_energy
+#print axioms SphericalCrystallization.theorem_1_4_hypersingular_energy
+
+#check @SphericalCrystallization.proposition_1_5_disk
+#print axioms SphericalCrystallization.proposition_1_5_disk

@@ -1,0 +1,26 @@
+Copyright (C) Dave Goel 2026--now.
+
+This repository contains files of other authors, all licensed under the Apache License 2.0 (see LICENSE):
+
+1. lean/SphericalCrystallization/External/AreaFormula.lean, NormDet.lean and HaarLipschitz.lean are
+   TauCeti/MeasureTheory/Function/AreaFormula.lean, TauCeti/Analysis/InnerProductSpace/NormDet.lean and
+   TauCeti/MeasureTheory/Measure/Haar/Lipschitz.lean of https://github.com/TauCetiProject/TauCeti
+   (tag v4.35.0+patch1, commit 040e460d13a512f97280ca701265d75f71114490), Copyright (c) 2026 The Tau Ceti
+   contributors. Only the import lines were changed.
+
+2. lean/SphericalCrystallization/External/EisensteinPrimes.lean and EisensteinNorm.lean are adapted from
+   PaperLib/NumberTheory/Zsqrtd/ImaginaryOrder.lean, EisensteinPrimes.lean and EisensteinNormRepresentation.lean
+   of https://github.com/google-deepmind/formal-papers (commit bad099820035dac0f20e8ee86ef297a3174c1c3e),
+   Copyright (c) 2026 Google LLC and the contributors of that repository. Parts were left out, and the proofs
+   were adapted to Lean 4.35.
+
+3. lean/SphericalCrystallization/External/EisensteinZeta.lean is adapted from
+   Papers/arxiv_2510_24271/EisensteinZeta.lean of https://github.com/google-deepmind/formal-papers-2025
+   (folder arxiv/2510.24271, commit fde6d4f5b0e0d4fd44b90146a5cc341c0dfcb504) and from
+   PaperLib/NumberTheory/LSeries/HurwitzDirichlet.lean of https://github.com/google-deepmind/formal-papers
+   (commit bad099820035dac0f20e8ee86ef297a3174c1c3e), Copyright (c) 2026 Google LLC and the contributors of these
+   repositories. Parts were left out, and the proofs were adapted to Lean 4.35. The first of these files is
+   itself adapted from P. L. Krapivsky and J. M. Luck, "Regularized products of Gauss and Eisenstein integers and
+   primes", arXiv:2510.24271v2, Copyright (c) 2025 the authors, licensed under CC BY 4.0
+   (https://creativecommons.org/licenses/by/4.0/), provided without warranties. It is a translation of statements
+   and proofs of that paper into Lean. No endorsement by its authors is implied.
