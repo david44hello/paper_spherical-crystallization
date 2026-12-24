@@ -7,6 +7,8 @@ import Mathlib.Analysis.Calculus.Deriv.Polynomial
 import Mathlib.Analysis.SpecialFunctions.Gamma.BohrMollerup
 import Mathlib.MeasureTheory.Measure.LevyProkhorovMetric
 
+/-! # Minimizers on the disk are not hexagonal (Proposition 1.5) -/
+
 @[expose] public section
 
 namespace SphericalCrystallization
@@ -14,7 +16,7 @@ namespace SphericalCrystallization
 open scoped BigOperators Topology ENNReal Matrix Classical
 open MeasureTheory Filter
 
-/-! ### Part 1: Logarithmic minimizers on `D` lie on `∂D` (complex maximum modulus principle) -/
+/-! ### Logarithmic minimizers on `D` lie on `∂D` (complex maximum modulus principle) -/
 
 /-- The logarithmic energy on `closedUnitDisk` is bounded below (since `‖x - y‖ ≤ 2`). -/
 lemma logEnergy_bddBelow_closedUnitDisk (N : ℕ) :
@@ -233,7 +235,7 @@ lemma log_minimizer_on_unit_circle {N : ℕ} (hN : 2 ≤ N)
     csInf_le (logEnergy_bddBelow_closedUnitDisk N) ⟨X', rfl⟩
   linarith
 
-/-! ### Part 2: Unified 2D annulus volume-packing lemma & logarithmic Gruber refutation -/
+/-! ### Packing in an annulus, and logarithmic minimizers -/
 
 lemma volume_ball_euc2 (x : Euc 2) {r : ℝ} (hr : 0 ≤ r) :
     volume (Metric.ball x r) = ENNReal.ofReal (Real.pi * r ^ 2) := by
@@ -438,7 +440,7 @@ lemma log_minimizer_gruber_good_tendsto_zero
     exact hmul.congr' (hrew.mono fun N h => h.symm)
   exact squeeze_zero' (Eventually.of_forall fun N => by positivity) hbound hzero_lim
 
-/-! ### Part 3: Coulomb energy upper bound via i.i.d. sampling from `rieszDiskMeasure` -/
+/-! ### Coulomb energy upper bound via i.i.d. sampling from `rieszDiskMeasure` -/
 
 lemma rieszEnergy_one_bddBelow (N : ℕ) :
     BddBelow { E : ℝ | ∃ X : Config closedUnitDisk N, E = rieszEnergy 1 X.1 } := by
@@ -580,7 +582,7 @@ lemma optRieszEnergy_disk_le {N : ℕ} (hN : 2 ≤ N) :
   simp only [zero_lt_one, ↓reduceIte]
   exact le_trans (csInf_le (rieszEnergy_one_bddBelow N) ⟨⟨x, hx_valid⟩, rfl⟩) hx_le
 
-/-! ### Part 4: Weak convergence of Coulomb minimizers & positive Gruber failure fraction -/
+/-! ### Weak convergence of Coulomb minimizers, and the fraction of bad points -/
 
 /-- Empirical probability measure `(1 / N) ∑_{i : Fin N} δ_{x_i}` on `Euc 2`. -/
 noncomputable def empMeasure {N : ℕ} (x : Fin N → Euc 2) : Measure (Euc 2) :=
@@ -1099,11 +1101,11 @@ lemma coulomb_minimizer_weak_tendsto
       rw [← ofReal_integral_eq_lintegral_ofReal hμ_int' (Eventually.of_forall fun _ => by positivity),
         integral_prod _ hμ_int'] at hlint_le
       exact (ENNReal.ofReal_le_ofReal_iff (by positivity)).mp hlint_le
-    -- Apply strict uniqueness from `T10_DiskMeasure`!
+    -- Apply strict uniqueness from `T10_DiskMeasure`.
     obtain ⟨hge, huniq⟩ := rieszDiskMeasure_coulomb_unique μ μP.prop hμ_null hμ_supp hμ_int
     have heq_μ : μ = rieszDiskMeasure := huniq.mp (le_antisymm hμ_energy_le hge)
     exact Subtype.ext heq_μ
-  -- Full sequence `empProb` converges to `rieszProb` by sequential compactness!
+  -- Full sequence `empProb` converges to `rieszProb` by sequential compactness.
   have hemp_tendsto : Tendsto empProb atTop (nhds rieszProb) := by
     by_contra hnot
     rw [tendsto_nhds] at hnot
@@ -1380,56 +1382,5 @@ lemma coulomb_minimizer_gruber_fail_fraction
     exact div_le_div_of_nonneg_right (by exact_mod_cast hcard_le) hNpos.le
   dsimp only [c] at hmass hgood hc_pos ⊢
   linarith
-
-/-! ### Main Theorem (Target 10) -/
-
-/-- Target 10 (Proposition 1.4 and Proposition 7.1, eqs. (7.1)--(7.4), 100% unconditional):
-Refutation of Gruber's (2000, §7.2) closed-disk equilibrium-configuration conjecture on
-`D = { x ∈ ℝ^2 : ‖x‖ ≤ 1 }` with spacing `σ_N = √(2π / (√3 N))`. -/
-theorem t10_disk_counterexamples_gruber_refutation :
-    (∀ (N : ℕ) (X : Config closedUnitDisk N), 2 ≤ N →
-      logEnergy X.1 = optLogEnergy closedUnitDisk N →
-      ∀ i : Fin N, ‖X.1 i‖ = 1) ∧
-    (∀ (X : ∀ N : ℕ, Config closedUnitDisk N) (ε : ℕ → ℝ),
-      (∀ N : ℕ, 2 ≤ N → logEnergy (X N).1 = optLogEnergy closedUnitDisk N) →
-      Tendsto ε atTop (nhds 0) →
-      Tendsto
-        (fun N : ℕ =>
-          ((Finset.univ.filter (fun i : Fin N =>
-            IsGruberGood (fun x y => ‖x - y‖) (X N).1
-              (gruberSpacing Real.pi N) (ε N) i)).card : ℝ) / (N : ℝ))
-        atTop (nhds 0)) ∧
-    (rieszDiskMeasure closedUnitDisk = 1 ∧
-      rieszDiskMeasure closedUnitDiskᶜ = 0 ∧
-      (∀ x ∈ closedUnitDisk, ∫ y, ‖x - y‖⁻¹ ∂rieszDiskMeasure = Real.pi / 2) ∧
-      (∀ μ : Measure (Euc 2), IsProbabilityMeasure μ → NullSingletonClass μ → μ closedUnitDiskᶜ = 0 →
-        Integrable (Function.uncurry fun x y : Euc 2 => ‖x - y‖⁻¹) (μ.prod μ) →
-        Real.pi / 2 ≤ coulombEnergy2D μ ∧
-          (coulombEnergy2D μ = Real.pi / 2 ↔ μ = rieszDiskMeasure)) ∧
-      (rieszDiskMeasure { y : Euc 2 | Real.sqrt 3 / 2 ≤ ‖y‖ ∧ ‖y‖ ≤ 1 }).toReal = 1 / 2 ∧
-      Real.sqrt 3 / (2 * Real.pi) < 1 / 2) ∧
-    (∀ (X : ∀ N : ℕ, Config closedUnitDisk N) (ε : ℕ → ℝ),
-      (∀ N : ℕ, 2 ≤ N → rieszEnergy 1 (X N).1 = optRieszEnergy closedUnitDisk 1 N) →
-      Tendsto ε atTop (nhds 0) →
-      (∀ f : Euc 2 → ℝ, Continuous f →
-        Tendsto
-          (fun N : ℕ => (1 / (N : ℝ)) * ∑ i : Fin N, f ((X N).1 i))
-          atTop (nhds (∫ y, f y ∂rieszDiskMeasure))) ∧
-      ∀ᶠ N : ℕ in atTop,
-        ((Finset.univ.filter (fun i : Fin N =>
-          ¬ IsGruberGood (fun x y => ‖x - y‖) (X N).1
-            (gruberSpacing Real.pi N) (ε N) i)).card : ℝ) / (N : ℝ) ≥
-          (1 / 2 - Real.sqrt 3 / (2 * Real.pi)) / 2) :=
-  ⟨fun _ X hN hopt i => log_minimizer_on_unit_circle hN X hopt i,
-   fun X ε hopt hε => log_minimizer_gruber_good_tendsto_zero X ε hopt hε,
-   ⟨rieszDiskMeasure_closedUnitDisk,
-    rieszDiskMeasure_compl,
-    fun _ hx => rieszDiskMeasure_potential hx,
-    rieszDiskMeasure_coulomb_unique,
-    rieszDiskMeasure_outerAnnulus,
-    sqrt3_div_two_pi_lt_half⟩,
-   fun X ε hopt hε =>
-    ⟨coulomb_minimizer_weak_tendsto X hopt,
-     coulomb_minimizer_gruber_fail_fraction X ε hopt hε⟩⟩
 
 end SphericalCrystallization

@@ -5,6 +5,8 @@ public import Mathlib.LinearAlgebra.FreeModule.PID
 public import SphericalCrystallization.Theorems.T08_PointProcessCompact
 import Mathlib.LinearAlgebra.Dimension.OrzechProperty
 
+/-! # Properties of the limits (Lemma 5.3) -/
+
 @[expose] public section
 
 namespace SphericalCrystallization
@@ -12,10 +14,10 @@ namespace SphericalCrystallization
 open scoped BigOperators Topology ENNReal Matrix Classical BoundedContinuousFunction
 open MeasureTheory Filter
 
+/-! ### Weak-limit transfer (norm-orderedness, local finiteness, intensity 1, pair sums) -/
+
 private lemma euc_symm_apply {n : ℕ} (f : Fin n → ℝ) (i : Fin n) :
     ((EuclideanSpace.equiv (Fin n) ℝ).symm f).ofLp i = f i := rfl
-
-/-! ### Part 1: Weak-limit transfer (norm-orderedness, local finiteness, intensity 1, pair sums) -/
 
 /-- Local finiteness predicate for a configuration `ω : Cfg d`: for every `L : ℕ`, eventually
 `ω k` lies outside `B(0, L)`. -/
@@ -75,7 +77,7 @@ lemma weak_limit_second_moment {d m : ℕ} (Λ : UnitLattice d) (M : Homogeneous
   have hlim_K := tendsto_integral_of_continuous htend hcont_K
   refine le_of_tendsto hlim_K ?_
   filter_upwards [(hφ.tendsto_atTop).eventually (eventually_ge_atTop N₀)] with j hj
-  -- Pointwise `(∑_{k < K} ...)^2 ≤ (∑'_k ...)^2` on `cloudMeasure M (X (φ j))`!
+  -- Pointwise `(∑_{k < K} ...)^2 ≤ (∑'_k ...)^2` on `cloudMeasure M (X (φ j))`.
   have hN := φ j
   have hmono : (∫ ω, (∑ k ∈ Finset.range K, extCont f (ω k)) ^ 2 ∂(cloudMeasure M (X (φ j)) : Measure (Cfg d))) ≤
       ∫ ω, (∑' k : ℕ, extCont f (ω k)) ^ 2 ∂(cloudMeasure M (X (φ j)) : Measure (Cfg d)) := by
@@ -100,7 +102,7 @@ lemma weak_limit_second_moment {d m : ℕ} (Λ : UnitLattice d) (M : Homogeneous
         have hcomp := measure_compl (μ := (cloudMeasure M (X (φ j)) : Measure (Cfg d))) hset (measure_ne_top _ _)
         rw [measure_univ, hprob1, tsub_self] at hcomp; exact hcomp
       exact hae
-    -- Wait: refactor `hfin_ae` cleanly using `hae` directly!
+    -- `hfin_ae` follows from `hae`.
     have hfin_ae' : ∀ᵐ ω ∂(cloudMeasure M (X (φ j)) : Measure (Cfg d)),
         (∑' k : ℕ, extCont f (ω k)) = ∑ k ∈ Finset.range (φ j), extCont f (ω k) :=
       hfin_ae.mono fun ω hω => tsum_eq_sum fun k hk => by
@@ -178,7 +180,7 @@ lemma weak_limit_locally_finite {d m : ℕ} (Λ : UnitLattice d) (M : Homogeneou
       ae_lt_top (Measurable.iSup hS_meas) hsup_lt.ne
     filter_upwards [hord, hae_fin] with ω hω_ord hω_fin
     by_contra hnot; push Not at hnot
-    -- If `∀ K, sphereLast (ω K) ≤ radThresh L`, then `∀ k, extCont f (ω k) = 1`, so `S K ω = ofReal (K^2) → ∞`!
+    -- If `∀ K, sphereLast (ω K) ≤ radThresh L`, then `∀ k, extCont f (ω k) = 1`, so `S K ω = ofReal (K^2) → ∞`.
     have hall1 : ∀ k : ℕ, extCont f (ω k) = 1 := fun k => by
       have hle := hnot k
       have hmem := (sphereLast_le_radThresh_iff (Nat.cast_nonneg L)).mp hle
@@ -231,7 +233,7 @@ lemma weak_limit_radial_intensity {d m : ℕ} (Λ : UnitLattice d) (M : Homogene
   rcases second_moment_bound Λ M hd X hH1 L hL with ⟨C_L, N₀, hCL_pos, hbd2⟩
   have hrad_lim := (tendsto_radial_linear_stat M X f hf_cont hf_cs hf_rad).comp hφ.tendsto_atTop
   -- For EVERY `K ≥ 1`:
-  -- `∫ f - (Mf / K) * C_L ≤ ∫ ω, (∑_{k < K} extCont f (ω k)) ∂P ≤ ∫ f`!
+  -- `∫ f - (Mf / K) * C_L ≤ ∫ ω, (∑_{k < K} extCont f (ω k)) ∂P ≤ ∫ f`.
   have hK_bounds : ∀ K : ℕ, 1 ≤ K →
       (∫ u : Euc d, f u ∂volume) - (Mf / (K : ℝ)) * C_L ≤
         (∫ ω, (∑ k ∈ Finset.range K, extCont f (ω k)) ∂(P : Measure (Cfg d))) ∧
@@ -246,7 +248,7 @@ lemma weak_limit_radial_intensity {d m : ℕ} (Λ : UnitLattice d) (M : Homogene
         ∫ u : Euc d, f u ∂volume := by
       refine le_of_tendsto_of_tendsto hlim_K hrad_lim ?_
       filter_upwards with j
-      -- Pointwise `∑_{k < K} ≤ ∑'_k` on `cloudMeasure M (X (φ j))`!
+      -- Pointwise `∑_{k < K} ≤ ∑'_k` on `cloudMeasure M (X (φ j))`.
       have : IsProbabilityMeasure M.probMeasure := probMeasure_isProbabilityMeasure M
       have hset : MeasurableSet { ω : Cfg d | ∀ k : ℕ, φ j ≤ k → ω k = northPole d } := by
         have : { ω : Cfg d | ∀ k : ℕ, φ j ≤ k → ω k = northPole d } =
@@ -330,13 +332,13 @@ lemma weak_limit_radial_intensity {d m : ℕ} (Λ : UnitLattice d) (M : Homogene
         hae_fin.mono fun ω hω => by
           congr 1; exact tsum_eq_sum fun k hk => by
             simp only [Finset.mem_range, not_lt] at hk; rw [hω k hk, extCont_northPole]
-      -- Norm-ordered tail bound: `∑_{k < φ j} f - ∑_{k < K} f ≤ (Mf / K) * (∑_{k < φ j} bL)^2`!
+      -- Norm-ordered tail bound: `∑_{k < φ j} f - ∑_{k < K} f ≤ (Mf / K) * (∑_{k < φ j} bL)^2`.
       have htail_pt : ∀ᵐ ω ∂(cloudMeasure M (X (φ j)) : Measure (Cfg d)),
           (∑ k ∈ Finset.range (φ j), extCont f (ω k)) - (∑ k ∈ Finset.range K, extCont f (ω k)) ≤
           (Mf / (K : ℝ)) * (∑ k ∈ Finset.range (φ j), extCont bL (ω k)) ^ 2 := by
         filter_upwards [hae_fin, hae_ord] with ω hfin hord
         by_cases hle_rad : radThresh L ≤ sphereLast (ω K)
-        · -- Every `k ≥ K` has `sphereLast (ω k) ≥ radThresh L`, so `extCont f (ω k) = 0`!
+        · -- Every `k ≥ K` has `sphereLast (ω k) ≥ radThresh L`, so `extCont f (ω k) = 0`.
           have hzero : ∀ k : ℕ, K ≤ k → extCont f (ω k) = 0 := fun k hk => by
             have h1 : radThresh L ≤ sphereLast (ω k) := hle_rad.trans (hord K k hk)
             by_cases hnp : ω k = northPole d
@@ -354,7 +356,7 @@ lemma weak_limit_radial_intensity {d m : ℕ} (Λ : UnitLattice d) (M : Homogene
                       simp only [Finset.mem_range, not_lt] at hk; exact hzero k hk
             linarith
           exact hdiff0.trans (by positivity)
-        · -- `sphereLast (ω K) < radThresh L`, so ALL `m < K` have `bL (ω m) = 1` (and `m < φ j`)!
+        · -- `sphereLast (ω K) < radThresh L`, so all `m < K` have `bL (ω m) = 1` (and `m < φ j`).
           push Not at hle_rad
           have hK_lt : K < φ j := by
             by_contra hge; push Not at hge
@@ -416,7 +418,7 @@ lemma weak_limit_radial_intensity {d m : ℕ} (Λ : UnitLattice d) (M : Homogene
       have hmul := mul_le_mul_of_nonneg_left hb2_le (div_nonneg hMf_pos.le hK_pos.le)
       linarith
     exact ⟨h_lower, h_upper⟩
-  -- Pass `K → ∞` by Monotone Convergence on `P`!
+  -- Pass `K → ∞` by Monotone Convergence on `P`.
   have hord := weak_limit_isNormOrdered M X htend
   have hlf := weak_limit_locally_finite Λ M hd X hH1 hφ htend
   have hsum_eq_iSup : ∀ᵐ ω ∂(P : Measure (Cfg d)),
@@ -588,7 +590,7 @@ lemma weak_limit_pair_sum_le {d m : ℕ} (Λ : UnitLattice d) (M : HomogeneousMa
   exact (hφ.tendsto_atTop).eventually
     (pair_sum_limsup_le Λ M hd X hsat w hw_cont hw_nn hw_rad b hb hw_supp g hg_cont hg_nn T₀ hT₀ hg_supp K hη)
 
-/-! ### Part 2: Shell support, minimum separation, and deterministic packing bound -/
+/-! ### Shell support, minimum separation, and deterministic packing bound -/
 
 /-- Every `UnitLattice d` has a strictly positive minimum nonzero vector length `r_min > 0`. -/
 lemma unitLattice_rmin {d : ℕ} (Λ : UnitLattice d) :
@@ -689,7 +691,7 @@ lemma isClosed_shellRadii {d : ℕ} (Λ : UnitLattice d) : IsClosed Λ.shellRadi
   let Binv : Matrix (Fin d) (Fin d) ℝ := Λ.basis⁻¹
   let C : ℝ := (∑ i : Fin d, ∑ j : Fin d, |Binv i j|) + 1
   have hC_pos : 0 < C := by dsimp [C]; positivity
-  -- Every `Λ.shellRadii ∩ [-M, M]` is finite, hence closed!
+  -- Every `Λ.shellRadii ∩ [-M, M]` is finite, hence closed.
   rw [← isSeqClosed_iff_isClosed]
   intro u r hu hlim
   obtain ⟨M, hM⟩ : ∃ M : ℝ, 0 < M ∧ ∀ k, |u k| ≤ M := by
@@ -704,7 +706,7 @@ lemma isClosed_shellRadii {d : ℕ} (Λ : UnitLattice d) : IsClosed Λ.shellRadi
       have h2 : |u k| ≤ |r| + 1 := by linarith [abs_sub_abs_le_abs_sub (u k) r]
       have h3 : 0 ≤ ∑ m ∈ Finset.range K, |u m| := Finset.sum_nonneg fun _ _ => abs_nonneg _
       linarith
-  -- Actually let's prove `Finite { n : Fin d → ℤ | ‖Λ.point n‖ ≤ M }` cleanly!
+  -- The set is finite: `Finite { n : Fin d → ℤ | ‖Λ.point n‖ ≤ M }`.
   have hfin : Set.Finite { n : Fin d → ℤ | ‖Λ.point n‖ ≤ M } := by
     let B : ℤ := Nat.ceil (C * M) + 1
     have hsub : { n : Fin d → ℤ | ‖Λ.point n‖ ≤ M } ⊆ Set.pi Set.univ fun _ : Fin d => Set.Icc (-B) B := by
@@ -742,7 +744,7 @@ lemma isClosed_shellRadii {d : ℕ} (Λ : UnitLattice d) : IsClosed Λ.shellRadi
   have hmem_fin : ∀ k, u k ∈ Λ.shellRadii ∩ Set.Icc (-M) M := fun k => ⟨hu k, abs_le.mp (hM.2 k)⟩
   exact (hS_fin.isClosed.mem_of_tendsto hlim (Eventually.of_forall hmem_fin)).1
 
-/-- `P`-a.s. shell support (Lemma 6.3(1)): every pair of distinct finite points in `ω` has
+/-- `P`-a.s. shell support: every pair of distinct finite points in `ω` has
 distance lying in `Λ.shellRadii`. -/
 lemma weak_limit_shell_support {d m : ℕ} (Λ : UnitLattice d) (M : HomogeneousManifold d m)
     (hd : 2 ≤ d) (X : ∀ N : ℕ, Config M.carrier N)
@@ -753,7 +755,7 @@ lemma weak_limit_shell_support {d m : ℕ} (Λ : UnitLattice d) (M : Homogeneous
       ∀ k₁ k₂ : ℕ, k₁ ≠ k₂ → ω k₁ ≠ northPole d → ω k₂ ≠ northPole d →
         ‖stereoInv (ω k₁) - stereoInv (ω k₂)‖ ∈ Λ.shellRadii := by
   -- For any rational pair `(q₁, q₂) : ℚ × ℚ` with `q₁ < q₂` and `Set.Ioo q₁ q₂ ∩ Λ.shellRadii = ∅`,
-  -- and any `R_b : ℕ` (`R_b ≥ 1`) and `K : ℕ`, the truncated pair sum with tent function on `(q₁, q₂)` is `0` a.e.!
+  -- and any `R_b : ℕ` (`R_b ≥ 1`) and `K : ℕ`, the truncated pair sum with tent function on `(q₁, q₂)` is `0` a.e.
   have hopen_compl : IsOpen (Λ.shellRadii)ᶜ := (isClosed_shellRadii Λ).isOpen_compl
   have hpair_zero : ∀ (q : ℚ × ℚ), (q.1 : ℝ) < (q.2 : ℝ) →
       (∀ r ∈ Λ.shellRadii, r ∉ Set.Ioo (q.1 : ℝ) (q.2 : ℝ)) →
@@ -908,7 +910,7 @@ lemma weak_limit_shell_support {d m : ℕ} (Λ : UnitLattice d) (M : Homogeneous
       dsimp [g]; exact lt_max_of_lt_right (lt_min (sub_pos.mpr hmem.1) (sub_pos.mpr hmem.2))
     rw [hw1, hχ1, one_mul, one_mul] at hterm0
     linarith
-  -- Countable intersection over all `(q : ℚ × ℚ)` with `q.1 < q.2` disjoint from `Λ.shellRadii`, `R_b : ℕ`, `K : ℕ`!
+  -- Countable intersection over all `(q : ℚ × ℚ)` with `q.1 < q.2` disjoint from `Λ.shellRadii`, `R_b : ℕ`, `K : ℕ`.
   let Qvalid : Type := { q : ℚ × ℚ // (q.1 : ℝ) < (q.2 : ℝ) ∧ ∀ r ∈ Λ.shellRadii, r ∉ Set.Ioo (q.1 : ℝ) (q.2 : ℝ) }
   have hall : ∀ᵐ ω ∂(P : Measure (Cfg d)),
       ∀ (q : Qvalid) (R_b K : ℕ),
@@ -922,7 +924,7 @@ lemma weak_limit_shell_support {d m : ℕ} (Λ : UnitLattice d) (M : Homogeneous
   filter_upwards [hall] with ω hω k₁ k₂ hne hnp1 hnp2
   by_contra hnot
   -- Since `(Λ.shellRadii)ᶜ` is open and contains `r := ‖stereoInv (ω k₁) - stereoInv (ω k₂)‖`,
-  -- pick rational `q₁ < r < q₂` with `(q₁, q₂) ⊆ (Λ.shellRadii)ᶜ`!
+  -- pick rational `q₁ < r < q₂` with `(q₁, q₂) ⊆ (Λ.shellRadii)ᶜ`.
   rcases Metric.isOpen_iff.mp hopen_compl ‖stereoInv (ω k₁) - stereoInv (ω k₂)‖ hnot with ⟨ε, hε, hball⟩
   obtain ⟨q₁, hq₁_lo, hq₁_hi⟩ := exists_rat_btwn (show ‖stereoInv (ω k₁) - stereoInv (ω k₂)‖ - ε <
     ‖stereoInv (ω k₁) - stereoInv (ω k₂)‖ by linarith)
@@ -943,7 +945,7 @@ lemma weak_limit_shell_support {d m : ℕ} (Λ : UnitLattice d) (M : Homogeneous
       Nat.le_ceil (max ‖stereoInv (ω k₁)‖ ‖stereoInv (ω k₂)‖), le_max_right (q₂ : ℝ) 1])
     ⟨hq₁_hi, hq₂_lo⟩
 
-/-! ### Part 3: Deterministic packing, degenerate-span density zero, and PID lattice basis -/
+/-! ### Deterministic packing, degenerate-span density zero, and PID lattice basis -/
 
 /-- Volume of an open ball `Metric.ball x r` in `Euc d` scales as `r ^ d` times the unit ball volume. -/
 lemma volume_ball_euc {d : ℕ} (x : Euc d) {r : ℝ} (hr : 0 < r) :
@@ -1003,7 +1005,7 @@ lemma degenerate_span_density_zero {d : ℕ} (hd : 1 ≤ d) {S : Set (Euc d)} {r
   rcases hdeg with rfl | ⟨u₀, _, hne_top⟩
   · simp only [Set.empty_inter, Set.ncard_empty, Nat.cast_zero, zero_div]
     exact tendsto_const_nhds
-  -- Pick a unit vector `e ⊥ V := Submodule.span ℝ {u - u₀}`!
+  -- Pick a unit vector `e ⊥ V := Submodule.span ℝ {u - u₀}`.
   let V : Submodule ℝ (Euc d) := Submodule.span ℝ { v : Euc d | ∃ u ∈ S, v = u - u₀ }
   have horth_ne : Vᗮ ≠ ⊥ := by
     intro hbot
@@ -1016,7 +1018,7 @@ lemma degenerate_span_density_zero {d : ℕ} (hd : 1 ≤ d) {S : Set (Euc d)} {r
     have hmem : u - u₀ ∈ V := Submodule.subset_span ⟨u, hu, rfl⟩
     have h0 : @inner ℝ _ _ (u - u₀) w = 0 := (Submodule.mem_orthogonal V w).mp hwV (u - u₀) hmem
     dsimp [e]; rw [inner_smul_right, h0, mul_zero]
-  -- Pick a Householder / orthogonal `O : Euc d ≃ₗᵢ[ℝ] Euc d` mapping `e` to `e₀ := EuclideanSpace.single ⟨0, hd⟩ 1`!
+  -- Pick a Householder / orthogonal `O : Euc d ≃ₗᵢ[ℝ] Euc d` mapping `e` to `e₀ := EuclideanSpace.single ⟨0, hd⟩ 1`.
   let e₀ : Euc d := (EuclideanSpace.equiv (Fin d) ℝ).symm (fun i => if i.val = 0 then 1 else 0)
   have he₀_norm : ‖e₀‖ = 1 := by
     have hsq : ‖e₀‖ ^ 2 = 1 := by
@@ -1027,7 +1029,7 @@ lemma degenerate_span_density_zero {d : ℕ} (hd : 1 ≤ d) {S : Set (Euc d)} {r
       · intro i _ hi; have h0 : i.val ≠ 0 := fun h => hi (Fin.ext h); simp [h0]
       · intro h; exact absurd (Finset.mem_univ _) h
     nlinarith [norm_nonneg e₀]
-  -- Construct orthogonal reflection `O : Euc d ≃ₗᵢ[ℝ] Euc d` sending `e` to `e₀`!
+  -- Construct orthogonal reflection `O : Euc d ≃ₗᵢ[ℝ] Euc d` sending `e` to `e₀`.
   obtain ⟨O, hOe⟩ : ∃ O : Euc d ≃ₗᵢ[ℝ] Euc d, O e = e₀ := by
     by_cases heq : e = e₀
     · exact ⟨LinearIsometryEquiv.refl ℝ (Euc d), heq⟩
@@ -1067,7 +1069,7 @@ lemma degenerate_span_density_zero {d : ℕ} (hd : 1 ≤ d) {S : Set (Euc d)} {r
           real_inner_comm e₀ e]; ring
       have hc1 : c * @inner ℝ _ _ z e = 1 := by rw [hze]; dsimp [c]; field_simp [hz_sq_ne]
       rw [hc1, one_smul]; dsimp [z]; abel
-  -- Slab volume bound for `R ≥ max ‖u₀‖ 1 + r_min`!
+  -- Slab volume bound for `R ≥ max ‖u₀‖ 1 + r_min`.
   let V₁ : ℝ := (volume (Metric.ball (0 : Euc d) 1)).toReal
   have hV₁_pos : 0 < V₁ := volume_unitBall_euc_pos d
   let C_slab : ℝ := (r_min * 4 ^ (d - 1)) / (V₁ ^ 2 * (r_min / 2) ^ d)
@@ -1076,8 +1078,8 @@ lemma degenerate_span_density_zero {d : ℕ} (hd : 1 ≤ d) {S : Set (Euc d)} {r
   filter_upwards [eventually_ge_atTop (max ‖u₀‖ 1 + r_min + 1)] with R hR
   have hR_pos : 0 < R := by linarith [le_max_right ‖u₀‖ 1]
   have hR_u0 : ‖u₀‖ + r_min / 2 ≤ R := by linarith [le_max_left ‖u₀‖ 1]
-  -- `S ∩ closedBall 0 R` is finite (since separated in bounded ball)!
-  -- Even better: for ANY finite subset `F ⊆ S ∩ closedBall 0 R`, bound `F.card` by slab volume!
+  -- `S ∩ closedBall 0 R` is finite (since separated in bounded ball).
+  -- For every finite subset `F ⊆ S ∩ closedBall 0 R`, bound `F.card` by slab volume.
   have hfin_bound : ∀ F : Finset (Euc d), (∀ u ∈ F, u ∈ S ∧ ‖u‖ ≤ R) →
       (F.card : ℝ) * (V₁ * (r_min / 2) ^ d) ≤ r_min * (4 * R) ^ (d - 1) := by
     intro F hF
@@ -1090,7 +1092,7 @@ lemma degenerate_span_density_zero {d : ℕ} (hd : 1 ≤ d) {S : Set (Euc d)} {r
         have hrew : u - v = -(x - u) + (x - v) := by abel
         rw [hrew]; exact (norm_add_le _ _).trans (by rw [norm_neg])
       linarith
-    -- Map via `x ↦ O (x - u₀)` (volume-preserving!) into the axis-aligned box `[-r_min/2, r_min/2] × [-2R, 2R]^{d-1}`!
+    -- Map via `x ↦ O (x - u₀)` (volume-preserving) into the axis-aligned box `[-r_min/2, r_min/2] × [-2R, 2R]^{d-1}`.
     let box : Set (Fin d → ℝ) := Set.univ.pi fun i : Fin d =>
       if i.val = 0 then Set.Icc (-(r_min / 2)) (r_min / 2) else Set.Icc (-(2 * R)) (2 * R)
     let slab : Set (Euc d) := (fun x : Euc d => (O (x - u₀)).ofLp) ⁻¹' box
@@ -1168,7 +1170,7 @@ lemma degenerate_span_density_zero {d : ℕ} (hd : 1 ≤ d) {S : Set (Euc d)} {r
     simp_rw [volume_ball_euc _ (by linarith : 0 < r_min / 2)] at hto
     rw [Finset.sum_const, nsmul_eq_mul] at hto
     exact hto
-  -- Deduce `(S ∩ closedBall 0 R).Finite` from `hfin_bound` and finish!
+  -- Deduce `(S ∩ closedBall 0 R).Finite` from `hfin_bound` and finish.
   have hfin : (S ∩ Metric.closedBall (0 : Euc d) R).Finite := by
     by_contra hinf
     obtain ⟨F, hFsub, hFcard⟩ := Set.Infinite.exists_subset_card_eq hinf
@@ -1219,7 +1221,7 @@ lemma even_integral_subgroup_basis {d : ℕ} (hd_mag : MagicDim d)
     dsimp [α, evenScale]; split_ifs <;> positivity
   let Gen : Set (Euc d) := { v : Euc d | ∃ u ∈ S, v = u - u₀ }
   let G : AddSubgroup (Euc d) := AddSubgroup.closure Gen
-  -- Step 1: Polarization shows `∀ a b ∈ Gen`, `⟨α a, α b⟩ ∈ ℤ` and `‖α a‖^2 ∈ 2 ℤ`!
+  -- Step 1: Polarization shows `∀ a b ∈ Gen`, `⟨α a, α b⟩ ∈ ℤ` and `‖α a‖^2 ∈ 2 ℤ`.
   have hgen_even : ∀ a ∈ Gen, ∃ k : ℤ, ‖α • a‖ ^ 2 = 2 * (k : ℝ) := by
     rintro a ⟨u, hu, rfl⟩; exact heven u hu u₀ hu₀
   have hgen_inner : ∀ a ∈ Gen, ∀ b ∈ Gen, ∃ k : ℤ, @inner ℝ _ _ (α • a) (α • b) = (k : ℝ) := by
@@ -1234,7 +1236,7 @@ lemma even_integral_subgroup_basis {d : ℕ} (hd_mag : MagicDim d)
       norm_sub_sq_real _ _
     rw [hdiff, hk₁, hk₂, hk₃] at hpol
     push_cast; linarith
-  -- Extend to ALL `a, b ∈ G` by induction on `AddSubgroup.closure`!
+  -- Extend to all `a, b ∈ G` by induction on `AddSubgroup.closure`.
   have hG_inner : ∀ a ∈ G, ∀ b ∈ G, ∃ k : ℤ, @inner ℝ _ _ (α • a) (α • b) = (k : ℝ) := by
     have hleft : ∀ a ∈ G, ∀ b ∈ Gen, ∃ k : ℤ, @inner ℝ _ _ (α • a) (α • b) = (k : ℝ) := by
       intro a ha
@@ -1270,7 +1272,7 @@ lemma even_integral_subgroup_basis {d : ℕ} (hd_mag : MagicDim d)
       (fun x _ ihx => by
         rcases ihx with ⟨kx, hkx⟩
         refine ⟨kx, ?_⟩; rw [smul_neg, norm_neg, hkx]) ha
-  -- Step 2: Pick a basis `e : Fin d → Euc d` of `Euc d` with `∀ j, e j ∈ Gen ⊆ G`!
+  -- Step 2: Pick a basis `e : Fin d → Euc d` of `Euc d` with `∀ j, e j ∈ Gen ⊆ G`.
   obtain ⟨s_sub, hs_sub, hs_span, hs_indep⟩ := exists_linearIndependent ℝ Gen
   have htop_range : ⊤ ≤ Submodule.span ℝ (Set.range (Subtype.val : s_sub → Euc d)) := by
     rw [Subtype.range_coe_subtype, Set.ofPred_mem_eq]; exact (hs_span.trans hspan).ge
@@ -1289,7 +1291,7 @@ lemma even_integral_subgroup_basis {d : ℕ} (hd_mag : MagicDim d)
     have h := he_basis.span_eq
     have hfun : (he_basis : Fin d → Euc d) = e := by ext j; simp [he_basis, e]
     rwa [hfun] at h
-  -- Step 3: Inject `G` into `Fin d → ℤ` via `T(a)_j := ⟨α a, α (e j)⟩`!
+  -- Step 3: Inject `G` into `Fin d → ℤ` via `T(a)_j := ⟨α a, α (e j)⟩`.
   let T : Euc d →ₗ[ℝ] (Fin d → ℝ) :=
     { toFun := fun a j => @inner ℝ _ _ (α • a) (α • e j)
       map_add' := fun a b => by ext j; simp [smul_add, inner_add_left]
@@ -1311,7 +1313,7 @@ lemma even_integral_subgroup_basis {d : ℕ} (hd_mag : MagicDim d)
     have h0 := horth a
     rw [real_inner_self_eq_norm_sq, sq_eq_zero_iff, norm_eq_zero, smul_eq_zero] at h0
     exact h0.resolve_left hα_pos.ne'
-  -- Pull `T(G)` back to a `ℤ`-submodule `M_Z ≤ (Fin d → ℤ)`!
+  -- Pull `T(G)` back to a `ℤ`-submodule `M_Z ≤ (Fin d → ℤ)`.
   let embZ : (Fin d → ℤ) →ₗ[ℤ] (Fin d → ℝ) :=
     { toFun := fun z j => (z j : ℝ)
       map_add' := fun x y => by ext j; simp
@@ -1328,12 +1330,12 @@ lemma even_integral_subgroup_basis {d : ℕ} (hd_mag : MagicDim d)
         rintro r x ⟨a, ha, hax⟩
         refine ⟨r • a, G.zsmul_mem ha r, ?_⟩
         rw [map_zsmul, hax, map_zsmul] }
-  -- Apply `Submodule.basisOfPid` to get a `ℤ`-basis `bZ : Fin n → M_Z`!
+  -- Apply `Submodule.basisOfPid` to get a `ℤ`-basis `bZ : Fin n → M_Z`.
   obtain ⟨n, bZ⟩ := Submodule.basisOfPid (Pi.basisFun ℤ (Fin d)) M_Z
-  -- Lift each basis element `bZ j : M_Z` back to a unique `w j ∈ G`!
+  -- Lift each basis element `bZ j : M_Z` back to a unique `w j ∈ G`.
   let w : Fin n → Euc d := fun j => (bZ j).2.choose
   have hw_spec : ∀ j : Fin n, w j ∈ G ∧ T (w j) = embZ (bZ j).1 := fun j => (bZ j).2.choose_spec
-  -- Show `w` spans `G` over `ℤ`, hence spans `Euc d` over `ℝ`, AND is `ℝ`-linearly independent, so `n = d`!
+  -- Show `w` spans `G` over `ℤ`, hence spans `Euc d` over `ℝ`, and is `ℝ`-linearly independent, so `n = d`.
   have hw_span_G : ∀ a ∈ G, ∃ c : Fin n → ℤ, a = ∑ j : Fin n, c j • w j := by
     intro a ha
     have hTa_Z : ∃ z : Fin d → ℤ, T a = embZ z := by
@@ -1371,7 +1373,7 @@ lemma even_integral_subgroup_basis {d : ℕ} (hd_mag : MagicDim d)
       (fun r _ _ hx => Submodule.smul_mem _ r hx) hv
   have hw_indep_Z : LinearIndependent ℤ (fun j : Fin n => (bZ j).1) :=
     bZ.linearIndependent.map' M_Z.subtype (Submodule.ker_subtype M_Z)
-  -- Moreover, since `n ≤ d` (as `M_Z ≤ ℤ^d`) and `range w` spans `ℝ^d` (`d ≤ n`), we have `n = d`!
+  -- Moreover, since `n ≤ d` (as `M_Z ≤ ℤ^d`) and `range w` spans `ℝ^d` (`d ≤ n`), we have `n = d`.
   have hn_ge_d : d ≤ n := by
     have h1 := finrank_span_le_card (R := ℝ) (Set.range w)
     rw [hw_span_R, finrank_top, finrank_euclideanSpace_fin] at h1
@@ -1423,7 +1425,7 @@ lemma even_integral_subgroup_basis {d : ℕ} (hd_mag : MagicDim d)
     simpa [Module.finrank_fin_fun] using h1
   have hnd : n = d := le_antisymm hn_le_d hn_ge_d
   subst n
-  -- Form the `d × d` matrix `B` whose `j`-th column is `w j`!
+  -- Form the `d × d` matrix `B` whose `j`-th column is `w j`.
   let B : Matrix (Fin d) (Fin d) ℝ := Matrix.of fun i j => (w j).ofLp i
   have hB_mulVec : ∀ c : Fin d → ℝ,
       (EuclideanSpace.equiv (Fin d) ℝ).symm (B.mulVec c) = ∑ j : Fin d, c j • w j := fun c => by
@@ -1434,7 +1436,7 @@ lemma even_integral_subgroup_basis {d : ℕ} (hd_mag : MagicDim d)
     obtain ⟨c, hc_ne, hc_eq⟩ := Matrix.exists_mulVec_eq_zero_iff.mpr h0
     have hsum0 : ∑ j : Fin d, c j • w j = 0 := by
       rw [← hB_mulVec c, hc_eq]; simp
-    -- Since `range w` spans `ℝ^d` and has cardinality `d`, `w` is `ℝ`-linearly independent!
+    -- Since `range w` spans `ℝ^d` and has cardinality `d`, `w` is `ℝ`-linearly independent.
     have hind : LinearIndependent ℝ w :=
       linearIndependent_of_top_le_span_of_card_eq_finrank (by rw [hw_span_R]) (by rw [finrank_euclideanSpace_fin, Fintype.card_fin])
     exact hc_ne (funext fun j => Fintype.linearIndependent_iff.mp hind c hsum0 j)
@@ -1483,7 +1485,7 @@ lemma lattice_ball_count_tendsto {d : ℕ} (B : Matrix (Fin d) (Fin d) ℝ) (hde
   have hL_apply : ∀ y : Euc d, Lmap y = (EuclideanSpace.equiv (Fin d) ℝ).symm (B.mulVec y.ofLp) := fun y => by
     ext i; rfl
   have hdet_pos : 0 < |B.det| := abs_pos.mpr hdet
-  -- Fundamental parallelotope `P0 := Lmap '' { y | ∀ i, 0 ≤ y i ∧ y i < 1 }` has volume `|B.det|` and bounded diameter `D_B`!
+  -- Fundamental parallelotope `P0 := Lmap '' { y | ∀ i, 0 ≤ y i ∧ y i < 1 }` has volume `|B.det|` and bounded diameter `D_B`.
   let cell0 : Set (Fin d → ℝ) := Set.univ.pi fun _ : Fin d => Set.Ico (0 : ℝ) 1
   let P0 : Set (Euc d) := (fun y : Fin d → ℝ => (EuclideanSpace.equiv (Fin d) ℝ).symm (B.mulVec y)) '' cell0
   let D_B : ℝ := (∑ j : Fin d, ‖(EuclideanSpace.equiv (Fin d) ℝ).symm (fun i => B i j)‖) + 1
@@ -1529,7 +1531,7 @@ lemma lattice_ball_count_tendsto {d : ℕ} (B : Matrix (Fin d) (Fin d) ℝ) (hde
       exact eB.toContinuousLinearEquiv.toHomeomorph.toMeasurableEquiv.measurableSet_image.mpr hcell_meas
     rw [← hP0_pre, hmp.measure_preimage hfB_meas.nullMeasurableSet,
       Measure.addHaar_image_linearMap volume fB cell0, hcell_vol, mul_one, LinearMap.det_toLin']
-  -- Pairwise disjointness and tiling of `Euc d` by `{ x + P0 | x ∈ Lat }`!
+  -- Pairwise disjointness and tiling of `Euc d` by `{ x + P0 | x ∈ Lat }`.
   have hlat_tile : ∀ z : Euc d, ∃! n : Fin d → ℤ,
       z - (u₀ + (EuclideanSpace.equiv (Fin d) ℝ).symm (B.mulVec fun i => (n i : ℝ))) ∈ P0 := by
     intro z
@@ -1569,7 +1571,7 @@ lemma lattice_ball_count_tendsto {d : ℕ} (B : Matrix (Fin d) (Fin d) ℝ) (hde
       have hyi : y i = r i + (n i : ℝ) := congr_fun hy_eq i
       have hri := hr i (Set.mem_univ i)
       exact (Int.floor_eq_iff.mpr ⟨by linarith [hri.1], by linarith [hri.2]⟩).symm
-  -- Sandwich `(Lat ∩ closedBall 0 R).ncard / vol(B(0, R))` between `|B.det|⁻¹ * (1 - D_B / R)^d` and `|B.det|⁻¹ * (1 + D_B / R)^d`!
+  -- Sandwich `(Lat ∩ closedBall 0 R).ncard / vol(B(0, R))` between `|B.det|⁻¹ * (1 - D_B / R)^d` and `|B.det|⁻¹ * (1 + D_B / R)^d`.
   have hlow_lim : Tendsto (fun R : ℝ => |B.det|⁻¹ * (1 - D_B / R) ^ d) atTop (nhds |B.det|⁻¹) := by
     have h1 : Tendsto (fun R : ℝ => 1 - D_B / R) atTop (nhds (1 - 0)) :=
       tendsto_const_nhds.sub (tendsto_const_nhds.div_atTop tendsto_id)
@@ -1581,11 +1583,11 @@ lemma lattice_ball_count_tendsto {d : ℕ} (B : Matrix (Fin d) (Fin d) ℝ) (hde
     rw [add_zero] at h1
     simpa using (h1.pow d).const_mul |B.det|⁻¹
   refine tendsto_of_tendsto_of_tendsto_of_le_of_le' hlow_lim hhi_lim ?_ ?_
-  · -- Lower bound for `R ≥ D_B + 1`: `Metric.ball 0 (R - D_B) ⊆ ⋃_{x ∈ Lat ∩ closedBall 0 R} (x + P0)`!
+  · -- Lower bound for `R ≥ D_B + 1`: `Metric.ball 0 (R - D_B) ⊆ ⋃_{x ∈ Lat ∩ closedBall 0 R} (x + P0)`.
     filter_upwards [eventually_ge_atTop (D_B + 1)] with R hR
     have hR_pos : 0 < R := by linarith
     have hV₁_pos : 0 < (volume (Metric.ball (0 : Euc d) 1)).toReal := volume_unitBall_euc_pos d
-    -- First show `Lat ∩ closedBall 0 R` is finite (disjoint translates of `P0` inside `ball 0 (R + D_B + 1)`)!
+    -- First show `Lat ∩ closedBall 0 R` is finite (disjoint translates of `P0` inside `ball 0 (R + D_B + 1)`).
     have hdisj_all : ∀ x ∈ Lat, ∀ y ∈ Lat, x ≠ y → Disjoint ((x + ·) '' P0) ((y + ·) '' P0) := by
       rintro _ ⟨nx, rfl⟩ _ ⟨ny, rfl⟩ hne
       rw [Set.disjoint_left]
@@ -1632,7 +1634,7 @@ lemma lattice_ball_count_tendsto {d : ℕ} (B : Matrix (Fin d) (Fin d) ℝ) (hde
       push_cast at hto
       have hle := (le_div_iff₀ hdet_pos).mpr hto
       linarith [Nat.le_ceil (Vmax / |B.det|)]
-    -- Cover `ball 0 (R - D_B)` by `⋃ x ∈ hfin.toFinset, (x + ·) '' P0`!
+    -- Cover `ball 0 (R - D_B)` by `⋃ x ∈ hfin.toFinset, (x + ·) '' P0`.
     have hcov : Metric.ball (0 : Euc d) (R - D_B) ⊆ ⋃ x ∈ hfin.toFinset, (x + ·) '' P0 := by
       intro z hz
       rw [Metric.mem_ball, dist_zero_right] at hz
@@ -1671,8 +1673,8 @@ lemma lattice_ball_count_tendsto {d : ℕ} (B : Matrix (Fin d) (Fin d) ℝ) (hde
         ((Lat ∩ Metric.closedBall (0 : Euc d) R).ncard : ℝ) := by field_simp [hdet_pos.ne']
     linarith
   · -- Upper bound for `R ≥ D_B + 1`: disjoint `⋃_{x ∈ Lat ∩ closedBall 0 R} (x + P0) ⊆ Metric.ball 0 (R + D_B + 1)`?
-    -- Actually `Metric.closedBall 0 (R + D_B)` has the same volume as `Metric.ball 0 (R + D_B)` (`volume (Metric.ball 0 (R + D_B))`),
-    -- and every `p ∈ P0` has `‖p‖ < D_B` (because `D_B = ∑ ‖col_j‖ + 1`!) so `x + P0 ⊆ Metric.ball 0 (R + D_B)` STRICTLY!
+    -- `Metric.closedBall 0 (R + D_B)` has the same volume as `Metric.ball 0 (R + D_B)` (`volume (Metric.ball 0 (R + D_B))`),
+    -- and every `p ∈ P0` has `‖p‖ < D_B` (because `D_B = ∑ ‖col_j‖ + 1`) so `x + P0 ⊆ Metric.ball 0 (R + D_B)`.
     filter_upwards [eventually_ge_atTop (D_B + 1)] with R hR
     have hR_pos : 0 < R := by linarith
     have hV₁_pos : 0 < (volume (Metric.ball (0 : Euc d) 1)).toReal := volume_unitBall_euc_pos d

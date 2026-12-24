@@ -4,6 +4,8 @@ module
 public import SphericalCrystallization.Core.Basic
 public import SphericalCrystallization.Theorems.Prelude
 
+/-! # The Gaussian integral over `M` (Lemma A.3) and the positivity (3.2) -/
+
 @[expose] public section
 
 namespace SphericalCrystallization
@@ -11,9 +13,9 @@ namespace SphericalCrystallization
 open scoped BigOperators Topology ENNReal Matrix Classical
 open MeasureTheory Filter
 
-/-! ### Part 1: Lower-triangular Jacobian determinant and `(1 + ε)`-bi-Lipschitz bound -/
+/-! ### Lower-triangular Jacobian determinant and `(1 + ε)`-bi-Lipschitz bound -/
 
-/-- Lower-triangular Jacobian matrix with diagonal `(1, …, 1, J)` has determinant `J` (eq. 2.3). -/
+/-- Lower-triangular Jacobian matrix with diagonal `(1, …, 1, J)` has determinant `J`. -/
 lemma det_lowerTriangular_last_eq (d : ℕ) (hd : 0 < d) (A : Matrix (Fin d) (Fin d) ℝ) (J : ℝ)
     (hlower : ∀ i j : Fin d, i < j → A i j = 0)
     (hinit : ∀ i : Fin d, i.1 + 1 < d → A i i = 1)
@@ -35,7 +37,7 @@ lemma det_lowerTriangular_last_eq (d : ℕ) (hd : 0 < d) (A : Matrix (Fin d) (Fi
     exact hinit i hlt
   rw [h1, h2, mul_one]
 
-/-- Segment-integral `(1 + ε)`-bi-Lipschitz chordal bound (eqs. 2.4--2.5). -/
+/-- Segment-integral `(1 + ε)`-bi-Lipschitz chordal bound. -/
 lemma biLipschitz_of_fderiv_near_isometry
     (d m : ℕ) (ε : ℝ) (ψ : Euc d → Euc m) (ι₀ : Euc d →L[ℝ] Euc m) (a : ℝ)
     (hε0 : 0 < ε) (_hε1 : ε < 1 / 2) (_ha : 0 < a)
@@ -103,7 +105,7 @@ lemma biLipschitz_of_fderiv_near_isometry
     rw [hι] at htri
     nlinarith [hη_le, norm_nonneg (w - w')]
 
-/-! ### Part 2: Gaussian row integral and short-time asymptotic (Lemma 2.3) -/
+/-! ### Gaussian row integral and short-time asymptotic -/
 
 /-- Basepoint independence of the Gaussian row integral via extrinsic homogeneity. -/
 lemma rowIntegral_eq_basePoint {d m : ℕ} (M : HomogeneousManifold d m)
@@ -459,7 +461,7 @@ lemma exp_neg_le_const_mul_rpow_neg (a p : ℝ) (ha : 0 < a) :
     _ ≤ (a⁻¹ ^ k * (Nat.factorial k : ℝ)) * u ^ (-p) := by gcongr
 
 set_option maxHeartbeats 400000 in
-/-- Short-time row-integral asymptotic `|b(u) - u^(-d/2)| ≤ C₁ u^(-d/2 - 1)` for `u ≥ 1` (Lemma 2.3(2)). -/
+/-- Short-time row-integral asymptotic `|b(u) - u^(-d/2)| ≤ C₁ u^(-d/2 - 1)` for `u ≥ 1`. -/
 lemma rowIntegral_short_time_asymp {d m : ℕ} (M : HomogeneousManifold d m) :
     ∃ C₁ : ℝ, 0 < C₁ ∧ ∀ u : ℝ, 1 ≤ u →
       |rowIntegral M.volMeasure M.basePoint u - u ^ (-(d : ℝ) / 2)| ≤
@@ -641,7 +643,7 @@ lemma rowIntegral_short_time_asymp {d m : ℕ} (M : HomogeneousManifold d m) :
   have hcov : ∫ y, χ y * f y ∂M.volMeasure = ∫ v in Metric.ball (0 : Euc d) δ₀, g_u v ∂volume := by
     rw [hinner_eq_S, ← hinner_eq_U]
     exact M.graph_change_of_vars (fun y => χ y * f y) (hχ_cont.mul (by dsimp only [f]; fun_prop))
-  -- Prove 0 < ∫ y in S, χ y * f y ∂M.volMeasure so g_u is automatically IntegrableOn (ball 0 δ₀)!
+  -- Prove 0 < ∫ y in S, χ y * f y ∂M.volMeasure so g_u is automatically IntegrableOn (ball 0 δ₀).
   have hinner_pos : 0 < ∫ v in Metric.ball (0 : Euc d) δ₀, g_u v ∂volume := by
     rw [← hcov, hinner_eq_S]
     let ra : ℝ := min (c₁ / 2) M.ahlforsRadius
@@ -922,7 +924,7 @@ lemma rowIntegral_short_time_asymp {d m : ℕ} (M : HomogeneousManifold d m) :
       _ ≤ (Ctail * u ^ (-1 : ℝ)) * ((2 : ℝ) ^ ((d : ℝ) / 2) * u ^ (-(d : ℝ) / 2)) := by gcongr
       _ = Ctail * (2 : ℝ) ^ ((d : ℝ) / 2) * (u ^ (-1 : ℝ) * u ^ (-(d : ℝ) / 2)) := by ring
       _ = Ctail * (2 : ℝ) ^ ((d : ℝ) / 2) * u ^ (-(d : ℝ) / 2 - 1) := by rw [hrp]
-  -- Combine inner difference, tail, and outer error!
+  -- Combine inner difference, tail, and outer error.
   have hinner_diff :
       |(∫ v in Metric.ball (0 : Euc d) δ₀, g_u v ∂volume) -
         (∫ v in Metric.ball (0 : Euc d) δ₀, h0 v ∂volume)| ≤
@@ -996,7 +998,7 @@ lemma rowIntegral_short_time_asymp {d m : ℕ} (M : HomogeneousManifold d m) :
           dsimp only [Ctot]
           nlinarith
 
-/-! ### Part 3: Bochner nonnegativity (`D_N(t) ≥ 0`) and `H_N(t) ≥ 1` (eq. 3.2) -/
+/-! ### Bochner nonnegativity (`D_N(t) ≥ 0`) and `H_N(t) ≥ 1` -/
 
 /-- Helper: Gaussian integral representation `t^(m/2) * exp(-π t ‖y - z‖^2) =
 ∫ ξ : Euc m, exp(-π/t * ‖ξ‖^2) * exp(-2πi ⟨ξ, y - z⟩)`. -/
@@ -1037,7 +1039,7 @@ lemma gaussian_fourier_repr {m : ℕ} {t : ℝ} (ht : 0 < t) (y z : Euc m) :
     rw [h1, h2, ← Complex.ofReal_exp, hcpow, ← Complex.ofReal_mul]
   rw [← hlhs, h, hrhs]
 
-/-- Bochner Gaussian positivity (`D_N(t) ≥ 0`) and diagonal lower bound (`H_N(t) ≥ 1`, eq. 3.2). -/
+/-- Bochner Gaussian positivity (`D_N(t) ≥ 0`) and diagonal lower bound (`H_N(t) ≥ 1`). -/
 lemma gaussD_nonneg_and_gaussH_ge_one {d m N : ℕ} (M : HomogeneousManifold d m)
     (X : Config M.carrier N) {t : ℝ} (_hd : 2 ≤ d) (hN : 2 ≤ N) (ht : 0 < t) :
     0 ≤ gaussD M.volMeasure M.basePoint M.vol d X.1 t ∧
@@ -1046,7 +1048,7 @@ lemma gaussD_nonneg_and_gaussH_ge_one {d m N : ℕ} (M : HomogeneousManifold d m
   have hNpos : (0 : ℝ) < (N : ℝ) := by positivity
   let R : ℝ := microScale M.vol d N
   have hR_pos : 0 < R := Real.rpow_pos_of_pos (div_pos hNpos M.vol_pos) _
-  -- Part B: H_N(t) ≥ 1
+  -- H_N(t) ≥ 1
   have hH : 1 ≤ gaussH M.vol d X.1 t := by
     unfold gaussH
     dsimp only
@@ -1068,7 +1070,7 @@ lemma gaussD_nonneg_and_gaussH_ge_one {d m N : ℕ} (M : HomogeneousManifold d m
     rw [one_div, le_inv_mul_iff₀ hNpos]
     linarith
   refine ⟨?_, hH⟩
-  -- Part A: 0 ≤ D_N(t) via Gaussian Fourier transform (eq. 3.2)
+  -- 0 ≤ D_N(t) via Gaussian Fourier transform
   let c : ℝ := (N : ℝ) / M.vol
   have hc_nonneg : 0 ≤ c := div_nonneg hNpos.le M.vol_pos.le
   let e : Euc m → Euc m → ℂ := fun ξ y =>
@@ -1407,9 +1409,9 @@ lemma gaussD_nonneg_and_gaussH_ge_one {d m N : ℕ} (M : HomogeneousManifold d m
     mul_pos (Real.rpow_pos_of_pos ht _) hNpos
   exact nonneg_of_mul_nonneg_right (by simpa only [mul_assoc] using hnonneg) hfac
 
-/-! ### Main Target 01 Theorem -/
+/-! ### The facts together -/
 
-/-- Target 01 (Lemmas 2.1 core, 2.3, and Bochner positivity eq. (3.2)). -/
+/-- The Gaussian integral over `M` (Lemma A.3) and the positivity (3.2), with two facts on matrices and maps. -/
 theorem t01_charts_row_integral_and_bochner :
     (∀ (d : ℕ) (_hd : 0 < d) (A : Matrix (Fin d) (Fin d) ℝ) (J : ℝ),
       (∀ i j : Fin d, i < j → A i j = 0) →

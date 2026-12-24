@@ -6,6 +6,8 @@ public import Mathlib.MeasureTheory.Measure.LevyProkhorovMetric
 public import Mathlib.MeasureTheory.Measure.Portmanteau
 public import SphericalCrystallization.Theorems.T07_EquidistRigidity
 
+/-! # The point sets seen from a random point of `M` (Lemma 5.3) -/
+
 @[expose] public section
 
 namespace SphericalCrystallization
@@ -13,7 +15,7 @@ namespace SphericalCrystallization
 open scoped BigOperators Topology ENNReal Matrix Classical
 open MeasureTheory Filter
 
-/-! ### Part 1: Stereographic compactification of `Euc d` into the unit sphere `S^d ⊂ ℝ^(d+1)` -/
+/-! ### Stereographic compactification of `Euc d` into the unit sphere `S^d ⊂ ℝ^(d+1)` -/
 
 private lemma euc_symm_apply {n : ℕ} (f : Fin n → ℝ) (i : Fin n) :
     ((EuclideanSpace.equiv (Fin n) ℝ).symm f).ofLp i = f i := rfl
@@ -42,13 +44,6 @@ lemma sphereLast_le_one {d : ℕ} (y : SpherePt d) : sphereLast y ≤ 1 := by
   have h1 : |y.1.ofLp (Fin.last d)| ≤ ‖y.1‖ := PiLp.norm_apply_le y.1 (Fin.last d)
   rw [hny] at h1
   exact (le_abs_self _).trans h1
-
-lemma sphereLast_ge_neg_one {d : ℕ} (y : SpherePt d) : -1 ≤ sphereLast y := by
-  have hny : ‖y.1‖ = 1 := by rw [← dist_zero_right, ← Metric.mem_sphere]; exact y.2
-  have h1 : |y.1.ofLp (Fin.last d)| ≤ ‖y.1‖ := PiLp.norm_apply_le y.1 (Fin.last d)
-  rw [hny] at h1
-  unfold sphereLast
-  linarith [neg_abs_le (y.1.ofLp (Fin.last d))]
 
 lemma sphereLast_northPole (d : ℕ) : sphereLast (northPole d) = 1 := by
   simp [sphereLast, northPole]
@@ -263,7 +258,7 @@ lemma continuous_extCont {d : ℕ} {f : Euc d → ℝ} (hf : Continuous f)
     filter_upwards [hopen.mem_nhds hy] with z hz
     simp [extCont, hz]
 
-/-! ### Part 2: Configuration space `Cfg d = ℕ → SpherePt d`, compactness, and measurable sorting -/
+/-! ### Configuration space `Cfg d = ℕ → SpherePt d`, compactness, and measurable sorting -/
 
 /-- Space of norm-ordered point configurations in `ℝ^d ∪ {∞}`. -/
 abbrev Cfg (d : ℕ) : Type := ℕ → SpherePt d
@@ -311,7 +306,7 @@ lemma insertSortedFin_sorted {d m : ℕ} (x : SpherePt d) (v : Fin m → SphereP
     ∀ i j : Fin (m + 1), i ≤ j → sphereLast (insertSortedFin x v i) ≤ sphereLast (insertSortedFin x v j) := by
   let S : Finset (Fin m) := Finset.univ.filter fun j : Fin m => sphereLast (v j) ≤ sphereLast x
   let idx : ℕ := S.card
-  -- Since `v` is sorted, `S = { j | j.val < idx }`!
+  -- Since `v` is sorted, `S = { j | j.val < idx }`.
   have hS_iff : ∀ j : Fin m, sphereLast (v j) ≤ sphereLast x ↔ j.val < idx := by
     have hdown : ∀ a b : Fin m, a ≤ b → b ∈ S → a ∈ S := fun a b hab hb => by
       simp only [S, Finset.mem_filter, Finset.mem_univ, true_and] at hb ⊢
@@ -507,16 +502,6 @@ lemma sortVec_tsum_eq {d N : ℕ} (v : Fin N → SpherePt d) {g : SpherePt d →
   simp_rw [he]
   exact Equiv.sum_comp e (fun i => g (v i))
 
-lemma sortVec_range_sum_le {d N : ℕ} (v : Fin N → SpherePt d) {g : SpherePt d → ℝ}
-    (hg_nn : ∀ y, 0 ≤ g y) (hg0 : g (northPole d) = 0) (K : ℕ) :
-    (∑ k ∈ Finset.range K, g (sortVec v k)) ≤ ∑ i : Fin N, g (v i) := by
-  rw [← sortVec_tsum_eq v hg0]
-  have hfin : Summable (fun k : ℕ => g (sortVec v k)) :=
-    summable_of_ne_finset_zero (s := Finset.range N) fun k hk => by
-      simp only [Finset.mem_range, not_lt] at hk
-      simp [sortVec, not_lt.mpr hk, hg0]
-  exact hfin.sum_le_tsum (Finset.range K) (fun k _ => hg_nn _)
-
 lemma sortVec_pair_range_sum_le {d N : ℕ} (v : Fin N → SpherePt d) {G : SpherePt d → SpherePt d → ℝ}
     (hG_nn : ∀ y₁ y₂, 0 ≤ G y₁ y₂)
     (hG_l : ∀ y₂, G (northPole d) y₂ = 0) (hG_r : ∀ y₁, G y₁ (northPole d) = 0) (K : ℕ) :
@@ -570,7 +555,7 @@ lemma sortVec_pair_range_sum_le {d N : ℕ} (v : Fin N → SpherePt d) {G : Sphe
     _ = ∑ i : Fin N, ∑ j : Fin N, (if i = j then (0 : ℝ) else G (v i) (v j)) :=
         Equiv.sum_comp e (fun i => ∑ j : Fin N, if i = j then 0 else G (v i) (v j))
 
-/-! ### Part 3: Local normal-coordinate point clouds on `M` and radial bump helpers -/
+/-! ### Local normal-coordinate point clouds on `M` and radial bump helpers -/
 
 /-- Piecewise-linear radial bump function on `Euc d`: equals `1` for `‖v‖ ≤ r₁`, `0` for `‖v‖ ≥ r₂`,
 and lies in `[0, 1]` everywhere. -/
@@ -659,7 +644,7 @@ lemma cloudMeasure_isNormOrdered {d m N : ℕ} (M : HomogeneousManifold d m) (X 
     ext z; simp [localCloud, sortVec_isNormOrdered]
   rw [huniv, measure_univ]
 
-/-! ### Part 4: Finite-`N` intensity, second-moment, and pair-correlation limits -/
+/-! ### Finite-`N` intensity, second-moment, and pair-correlation limits -/
 
 /-- Exact expectation of a compactly supported radial linear statistic under `cloudMeasure M (X N)`. -/
 lemma tendsto_radial_linear_stat {d m : ℕ} (M : HomogeneousManifold d m)
@@ -686,7 +671,7 @@ lemma tendsto_radial_linear_stat {d m : ℕ} (M : HomogeneousManifold d m)
   refine ⟨max N₁ 1, fun N hN => ?_⟩
   have hN1 : 1 ≤ N := le_trans (le_max_right _ _) hN
   have hN_pos : (0 : ℝ) < (N : ℝ) := by exact_mod_cast hN1
-  -- Direct evaluation of the integral under `cloudMeasure M (X N)`!
+  -- Direct evaluation of the integral under `cloudMeasure M (X N)`.
   have hfin_ae : ∀ᵐ ω ∂(cloudMeasure M (X N) : Measure (Cfg d)),
       (∑' k : ℕ, extCont f (ω k)) = ∑ k ∈ Finset.range N, extCont f (ω k) := by
     have hset : MeasurableSet { ω : Cfg d | ∀ k : ℕ, N ≤ k → ω k = northPole d } := by
@@ -761,7 +746,7 @@ lemma tendsto_radial_linear_stat {d m : ℕ} (M : HomogeneousManifold d m)
       rw [hvol_eq]; field_simp [hN_pos.ne', M.vol_pos.ne']
     simp_rw [heach, ← Finset.mul_sum]
   rw [heval, Real.dist_eq]
-  -- Each term in the average is within `< ε` of `∫ f` by `hN₁`!
+  -- Each term in the average is within `< ε` of `∫ f` by `hN₁`.
   have hbound : ∀ i : Fin N,
       |((N : ℝ) / M.vol) *
           (∫ z in { z ∈ M.carrier | M.geodDist z ((X N).1 i) ≠ ⊤ ∧ (M.geodDist z ((X N).1 i)).toReal < M.injRadius },
@@ -841,7 +826,7 @@ lemma tendsto_radial_linear_stat {d m : ℕ} (M : HomogeneousManifold d m)
         exact ⟨⟨0, by omega⟩, Finset.mem_univ _⟩
     _ = ε := by simp [Finset.sum_const, Fintype.card_fin]; field_simp [hN_pos.ne']
 
-/-- Uniform second-moment bound on the ball counts of `cloudMeasure M (X N)` (eq. 6.7):
+/-- Uniform second-moment bound on the ball counts of `cloudMeasure M (X N)`:
 if `gaussH(X N, 1)` is bounded (in particular, converges to `Λ.thetaSeries 1`), then for every
 `L > 0` there exist `C_L > 0` and `N₀` such that for all `N ≥ N₀`:
 `∫ ω, (∑' k, extCont (radialBump L (L + 1)) (ω k))^2 ∂P_N ≤ C_L`. -/
@@ -862,9 +847,9 @@ lemma second_moment_bound {d m : ℕ} (Λ : UnitLattice d) (M : HomogeneousManif
   have hf_rad : ∀ u v : Euc d, ‖u‖ = ‖v‖ → f u = f v := radialBump_radial L (L + 1)
   have hf_ext_cont : Continuous (extCont f) :=
     continuous_extCont hf_cont ⟨L + 1, by linarith, fun v hv => radialBump_eq_zero (by linarith) hv⟩
-  -- Use `M.normal_coord_recenter` with `b = L + 1` and `T = L + 1`!
+  -- Use `M.normal_coord_recenter` with `b = L + 1` and `T = L + 1`.
   rcases M.normal_coord_recenter (L + 1) (L + 1) (by linarith) (by linarith) with ⟨C_rec, N_rec, hC_rec, hrec⟩
-  -- Wait for `R_N ≥ C_rec + 1`, `gaussH(X N, 1) ≤ Λ.thetaSeries 1 + 1`, and radial avg error `< 1`!
+  -- Take `N` with `R_N ≥ C_rec + 1`, `gaussH(X N, 1) ≤ Λ.thetaSeries 1 + 1`, and radial avg error `< 1`.
   have hR_tend : Tendsto (fun N : ℕ => microScale M.vol d N) atTop atTop :=
     (tendsto_rpow_atTop (by positivity : (0 : ℝ) < 1 / (d : ℝ))).comp
       (tendsto_natCast_atTop_atTop.atTop_div_const M.vol_pos)
@@ -888,7 +873,7 @@ lemma second_moment_bound {d m : ℕ} (Λ : UnitLattice d) (M : HomogeneousManif
   have hN_pos : (0 : ℝ) < (N : ℝ) := by exact_mod_cast hN1
   let R : ℝ := microScale M.vol d N
   have hR_pos : 0 < R := microScale_pos M.vol_pos (by omega)
-  -- Rewrite the `cloudMeasure` integral as an integral over `M.probMeasure`!
+  -- Rewrite the `cloudMeasure` integral as an integral over `M.probMeasure`.
   have hfin_ae : ∀ᵐ ω ∂(cloudMeasure M (X N) : Measure (Cfg d)),
       (∑' k : ℕ, extCont f (ω k)) ^ 2 = (∑ k ∈ Finset.range N, extCont f (ω k)) ^ 2 := by
     have hset : MeasurableSet { ω : Cfg d | ∀ k : ℕ, N ≤ k → ω k = northPole d } := by
@@ -918,7 +903,7 @@ lemma second_moment_bound {d m : ℕ} (Λ : UnitLattice d) (M : HomogeneousManif
   change (∫ ω, (∑ k ∈ Finset.range N, extCont f (ω k)) ^ 2 ∂(Measure.map (localCloud M (X N).1) M.probMeasure)) ≤ C_L
   rw [integral_map (measurable_localCloud M (X N)).aemeasurable hcont_sq.aestronglyMeasurable]
   -- Pointwise bound for `z ∈ M.carrier`:
-  -- `(∑_i extCont f (rawPt z i))^2 ≤ e^{π (2L + 3)^2} * ∑_{i, j} extCont f (rawPt z i) * exp(-π (R ‖x_i - x_j‖)^2)`!
+  -- `(∑_i extCont f (rawPt z i))^2 ≤ e^{π (2L + 3)^2} * ∑_{i, j} extCont f (rawPt z i) * exp(-π (R ‖x_i - x_j‖)^2)`.
   have hpt_bd : ∀ z ∈ M.carrier,
       (∑ k ∈ Finset.range N, extCont f (localCloud M (X N).1 z k)) ^ 2 ≤
       Real.exp (Real.pi * (2 * L + 3) ^ 2) *
@@ -935,7 +920,7 @@ lemma second_moment_bound {d m : ℕ} (Λ : UnitLattice d) (M : HomogeneousManif
     refine Finset.sum_le_sum fun i _ => ?_
     rw [Finset.mul_sum, Finset.mul_sum]
     refine Finset.sum_le_sum fun j _ => ?_
-    -- If either `extCont f (rawPt z i) = 0` or `extCont f (rawPt z j) = 0`, LHS is `0 ≤ RHS`!
+    -- If either `extCont f (rawPt z i) = 0` or `extCont f (rawPt z j) = 0`, LHS is `0 ≤ RHS`.
     have hnn_i : 0 ≤ extCont f (rawPt M (X N).1 N z i) := by
       unfold extCont
       split_ifs
@@ -945,7 +930,7 @@ lemma second_moment_bound {d m : ℕ} (Λ : UnitLattice d) (M : HomogeneousManif
         ‖R • M.invExp z ((X N).1 i)‖ < L + 1
     · by_cases hzj : M.geodDist z ((X N).1 j) ≠ ⊤ ∧ (M.geodDist z ((X N).1 j)).toReal < M.injRadius ∧
           ‖R • M.invExp z ((X N).1 j)‖ < L + 1
-      · -- Both `i` and `j` lie in `B(0, L + 1)` in normal coordinates at `z`!
+      · -- Both `i` and `j` lie in `B(0, L + 1)` in normal coordinates at `z`.
         rcases hrec N hN_rec z hz ((X N).1 i) ((X N).2.1 i) hzi.1 hzi.2.1 hzi.2.2.le with ⟨P_iso, hP⟩
         have hP_j := hP ((X N).1 j) ((X N).2.1 j) hzj.1 hzj.2.1 (by linarith [hzj.2.2])
         have hinv_le : ‖R • M.invExp ((X N).1 i) ((X N).1 j)‖ ≤ 2 * L + 3 := by
@@ -984,7 +969,7 @@ lemma second_moment_bound {d m : ℕ} (Λ : UnitLattice d) (M : HomogeneousManif
               mul_le_mul_of_nonneg_left h1_le_exp hnn_i
           _ = Real.exp (Real.pi * (2 * L + 3) ^ 2) *
                 (extCont f (rawPt M (X N).1 N z i) * Real.exp (-Real.pi * (R * ‖(X N).1 i - (X N).1 j‖) ^ 2)) := by ring
-      · -- `extCont f (rawPt z j) = 0`!
+      · -- `extCont f (rawPt z j) = 0`.
         have hfj0 : extCont f (rawPt M (X N).1 N z j) = 0 := by
           dsimp only [rawPt]
           split_ifs with hc
@@ -994,7 +979,7 @@ lemma second_moment_bound {d m : ℕ} (Λ : UnitLattice d) (M : HomogeneousManif
             exact radialBump_eq_zero (by linarith) hge
           · exact extCont_northPole f
         rw [hfj0, mul_zero]; positivity
-    · -- `extCont f (rawPt z i) = 0`!
+    · -- `extCont f (rawPt z i) = 0`.
       have hfi0 : extCont f (rawPt M (X N).1 N z i) = 0 := by
         dsimp only [rawPt]
         split_ifs with hc
@@ -1004,7 +989,7 @@ lemma second_moment_bound {d m : ℕ} (Λ : UnitLattice d) (M : HomogeneousManif
           exact radialBump_eq_zero (by linarith) hge
         · exact extCont_northPole f
       rw [hfi0, zero_mul, zero_mul, mul_zero]
-  -- Integrate `hpt_bd` over `M.probMeasure`!
+  -- Integrate `hpt_bd` over `M.probMeasure`.
   have hint_lhs : Integrable (fun z => (∑ k ∈ Finset.range N, extCont f (localCloud M (X N).1 z k)) ^ 2) M.probMeasure := by
     refine (integrable_const ((N : ℝ) ^ 2)).mono'
       (hcont_sq.measurable.comp (measurable_localCloud M (X N))).aestronglyMeasurable
@@ -1066,7 +1051,7 @@ lemma second_moment_bound {d m : ℕ} (Λ : UnitLattice d) (M : HomogeneousManif
           refine Finset.sum_congr rfl fun j _ => integral_mul_const _ _
       _ = _ := by
           congr 1; refine Finset.sum_congr rfl fun i _ => (Finset.mul_sum _ _ _).symm
-  -- Bound each `∫ z, extCont f (rawPt z i) ∂M.probMeasure ≤ (I_f + 1) / N` via `hN_rad`!
+  -- Bound each `∫ z, extCont f (rawPt z i) ∂M.probMeasure ≤ (I_f + 1) / N` via `hN_rad`.
   have hi_bd : ∀ i : Fin N, (∫ z, extCont f (rawPt M (X N).1 N z i) ∂M.probMeasure) ≤ (I_f + 1) / (N : ℝ) := by
     intro i
     rw [integral_probMeasure]
@@ -1140,7 +1125,7 @@ lemma second_moment_bound {d m : ℕ} (Λ : UnitLattice d) (M : HomogeneousManif
           f (R • M.invExp z ((X N).1 i)) ∂M.volMeasure := by
       field_simp [hN_pos.ne', M.vol_pos.ne']
     linarith [show (1 / (N : ℝ)) * (I_f + 1) = (I_f + 1) / (N : ℝ) by ring]
-  -- Finish the bound using `gaussH(X N, 1) ≤ Λ.thetaSeries 1 + 1`!
+  -- Finish the bound using `gaussH(X N, 1) ≤ Λ.thetaSeries 1 + 1`.
   refine hmono.trans ?_
   calc Real.exp (Real.pi * (2 * L + 3) ^ 2) *
         ∑ i : Fin N, (∫ z, extCont f (rawPt M (X N).1 N z i) ∂M.probMeasure) *
@@ -1191,14 +1176,14 @@ lemma pair_sum_limsup_le {d m : ℕ} (Λ : UnitLattice d) (M : HomogeneousManifo
   have hw_ext_cont : Continuous (extCont w) := continuous_extCont hw_cont ⟨b, hb.le, hw_supp⟩
   have hχ_ext_cont : Continuous (extCont χ) :=
     continuous_extCont hχ_cont ⟨b + T₀ + 2, by linarith, fun v hv => radialBump_eq_zero (by linarith) hv⟩
-  -- Continuous bounded pair kernel `G : SpherePt d → SpherePt d → ℝ` vanishing at `northPole d`!
+  -- Continuous bounded pair kernel `G : SpherePt d → SpherePt d → ℝ` vanishing at `northPole d`.
   let G : SpherePt d → SpherePt d → ℝ := fun y₁ y₂ =>
     extCont w y₁ * extCont χ y₂ * g ‖stereoInv y₁ - stereoInv y₂‖
   have hG_cont : Continuous (Function.uncurry G) := by
     rw [continuous_iff_continuousAt]
     rintro ⟨y₁, y₂⟩
     by_cases h1 : y₁ = northPole d
-    · -- In a neighborhood of `y₁ = northPole d`, `extCont w = 0`, so `G = 0`!
+    · -- In a neighborhood of `y₁ = northPole d`, `extCont w = 0`, so `G = 0`.
       have hopen : IsOpen { p : SpherePt d × SpherePt d | radThresh b < sphereLast p.1 } :=
         isOpen_lt continuous_const ((continuous_sphereLast d).comp continuous_fst)
       have hmem : (y₁, y₂) ∈ { p : SpherePt d × SpherePt d | radThresh b < sphereLast p.1 } := by
@@ -1252,7 +1237,7 @@ lemma pair_sum_limsup_le {d m : ℕ} (Λ : UnitLattice d) (M : HomogeneousManifo
     exact mul_nonneg (mul_nonneg h1 h2) (hg_nn _)
   have hG_l : ∀ y₂, G (northPole d) y₂ = 0 := fun y₂ => by simp [G, extCont_northPole]
   have hG_r : ∀ y₁, G y₁ (northPole d) = 0 := fun y₁ => by simp [G, extCont_northPole]
-  -- Pick `δ_g > 0` by uniform continuity of `g` on compact `[-1, T₀ + 2]`!
+  -- Pick `δ_g > 0` by uniform continuity of `g` on compact `[-1, T₀ + 2]`.
   let I_w : ℝ := ∫ u : Euc d, w u ∂volume
   have hIw_nn : 0 ≤ I_w := integral_nonneg hw_nn
   have hΘ_pos : 0 < Λ.thetaSeries 1 := by linarith [unitLattice_theta_sub_one_nonneg Λ zero_lt_one]
@@ -1269,20 +1254,20 @@ lemma pair_sum_limsup_le {d m : ℕ} (Λ : UnitLattice d) (M : HomogeneousManifo
   have hg_unif := (isCompact_Icc (a := (-1 : ℝ)) (b := T₀ + 2)).uniformContinuousOn_of_continuous hg_cont.continuousOn
   rw [Metric.uniformContinuousOn_iff] at hg_unif
   rcases hg_unif ε_g hε_g_pos with ⟨δ_g, hδ_g_pos, hδ_g⟩
-  -- Use `M.normal_coord_recenter` with `b` and `T = T₀ + 1`!
+  -- Use `M.normal_coord_recenter` with `b` and `T = T₀ + 1`.
   rcases M.normal_coord_recenter b (T₀ + 1) hb (by linarith) with ⟨C_rec, N_rec, hC_rec, hrec⟩
-  -- Pick `g_pad` continuous `≥ 0` on `ℝ` with `g(r) ≤ g(r') + ε_g` whenever `|r - r'| < δ_g`!
-  -- Actually we can bound directly pointwise: for `N` large, `|‖u_i - u_j‖ - R ‖x_i - x_j‖| < min δ_g 1`,
-  -- so `g ‖u_i - u_j‖ ≤ g (R ‖x_i - x_j‖) + ε_g * exp(π (T₀ + 2)^2) * exp(-π (R ‖x_i - x_j‖)^2)`!
+  -- Pick `g_pad` continuous `≥ 0` on `ℝ` with `g(r) ≤ g(r') + ε_g` whenever `|r - r'| < δ_g`.
+  -- Pointwise bound: for `N` large, `|‖u_i - u_j‖ - R ‖x_i - x_j‖| < min δ_g 1`,
+  -- so `g ‖u_i - u_j‖ ≤ g (R ‖x_i - x_j‖) + ε_g * exp(π (T₀ + 2)^2) * exp(-π (R ‖x_i - x_j‖)^2)`.
   have hR_tend : Tendsto (fun N : ℕ => microScale M.vol d N) atTop atTop :=
     (tendsto_rpow_atTop (by positivity : (0 : ℝ) < 1 / (d : ℝ))).comp
       (tendsto_natCast_atTop_atTop.atTop_div_const M.vol_pos)
-  -- Wait for `R_N` large enough that:
+  -- Take `R_N` large enough that:
   -- (a) `(b + T₀ + 2) / R_N ≤ M.shortChordRadius`,
   -- (b) `C_rec / R_N + M.chordGeodConst * (T₀ + 2)^3 / R_N^2 < min δ_g (1/2)`,
   -- (c) `gaussH(X N, 1) ≤ Λ.thetaSeries 1 + 1`,
   -- (d) radial average error of `w` is `< ε_w`,
-  -- (e) `vague_radial_convergence_of_gaussH_tendsto` for `g` is within `η / 4 / (I_w + 1)`!
+  -- (e) `vague_radial_convergence_of_gaussH_tendsto` for `g` is within `η / 4 / (I_w + 1)`.
   let R_need : ℝ := max (max ((b + T₀ + 2) / M.shortChordRadius) (2 * C_rec / min δ_g (1 / 2)))
     (max (Real.sqrt (2 * M.chordGeodConst * (T₀ + 2) ^ 3 / min δ_g (1 / 2))) 1) + 1
   have hev_R : ∀ᶠ N : ℕ in atTop, R_need ≤ microScale M.vol d N :=
@@ -1324,13 +1309,13 @@ lemma pair_sum_limsup_le {d m : ℕ} (Λ : UnitLattice d) (M : HomogeneousManifo
   change (∫ ω, (∑ k₁ ∈ Finset.range K, ∑ k₂ ∈ Finset.range K,
       if k₁ = k₂ then (0 : ℝ) else G (ω k₁) (ω k₂)) ∂(Measure.map (localCloud M (X N).1) M.probMeasure)) ≤ _
   rw [integral_map (measurable_localCloud M (X N)).aemeasurable hcont_K.aestronglyMeasurable]
-  -- Step 1: Bound the `K`-truncated sum by the full `Fin N × Fin N` sum!
+  -- Step 1: Bound the `K`-truncated sum by the full `Fin N × Fin N` sum.
   have hpt1 : ∀ z : Euc m,
       (∑ k₁ ∈ Finset.range K, ∑ k₂ ∈ Finset.range K,
           if k₁ = k₂ then (0 : ℝ) else G (localCloud M (X N).1 z k₁) (localCloud M (X N).1 z k₂)) ≤
       ∑ i : Fin N, ∑ j : Fin N, if i = j then 0 else G (rawPt M (X N).1 N z i) (rawPt M (X N).1 N z j) :=
     fun z => sortVec_pair_range_sum_le (rawPt M (X N).1 N z) hG_nn hG_l hG_r K
-  -- Step 2: Pointwise bound for `z ∈ M.carrier` and `i ≠ j`!
+  -- Step 2: Pointwise bound for `z ∈ M.carrier` and `i ≠ j`.
   have hpt2 : ∀ z ∈ M.carrier, ∀ i j : Fin N, i ≠ j →
       G (rawPt M (X N).1 N z i) (rawPt M (X N).1 N z j) ≤
       extCont w (rawPt M (X N).1 N z i) *
@@ -1347,7 +1332,7 @@ lemma pair_sum_limsup_le {d m : ℕ} (Λ : UnitLattice d) (M : HomogeneousManifo
     · by_cases hzj : M.geodDist z ((X N).1 j) ≠ ⊤ ∧ (M.geodDist z ((X N).1 j)).toReal < M.injRadius ∧
           ‖R • M.invExp z ((X N).1 j)‖ < b + T₀ + 2
       · by_cases hdist : ‖R • M.invExp z ((X N).1 i) - R • M.invExp z ((X N).1 j)‖ < T₀
-        · -- Both `i` and `j` are in the recentering window!
+        · -- Both `i` and `j` are in the recentering window.
           rcases hrec N hN_rec z hz ((X N).1 i) ((X N).2.1 i) hzi.1 hzi.2.1 hzi.2.2.le with ⟨P_iso, hP⟩
           have hP_j := hP ((X N).1 j) ((X N).2.1 j) hzj.1 hzj.2.1 (by linarith [hzj.2.2])
           have h1_diff : |‖R • M.invExp ((X N).1 i) ((X N).1 j)‖ -
@@ -1462,14 +1447,14 @@ lemma pair_sum_limsup_le {d m : ℕ} (Λ : UnitLattice d) (M : HomogeneousManifo
             _ ≤ g (R * ‖(X N).1 i - (X N).1 j‖) +
                   ε_g * Real.exp (Real.pi * (T₀ + 2) ^ 2) * Real.exp (-Real.pi * (R * ‖(X N).1 i - (X N).1 j‖) ^ 2) := by
                 have := mul_le_mul_of_nonneg_left hexp_ge1 hε_g_pos.le; linarith
-        · -- `g ‖u_i - u_j‖ = 0`!
+        · -- `g ‖u_i - u_j‖ = 0`.
           have hraw_i : stereoInv (rawPt M (X N).1 N z i) = R • M.invExp z ((X N).1 i) := by
             simp [rawPt, hzi.1, hzi.2.1, stereoInv_stereo, R]
           have hraw_j : stereoInv (rawPt M (X N).1 N z j) = R • M.invExp z ((X N).1 j) := by
             simp [rawPt, hzj.1, hzj.2.1, stereoInv_stereo, R]
           dsimp [G]; rw [hraw_i, hraw_j, hg_supp _ (not_lt.mp hdist), mul_zero]
           exact mul_nonneg hw_nn_i (add_nonneg (hg_nn _) (by positivity))
-      · -- `extCont χ (rawPt z j) = 0`!
+      · -- `extCont χ (rawPt z j) = 0`.
         have hχ0 : extCont χ (rawPt M (X N).1 N z j) = 0 := by
           dsimp only [rawPt]
           split_ifs with hc
@@ -1478,7 +1463,7 @@ lemma pair_sum_limsup_le {d m : ℕ} (Λ : UnitLattice d) (M : HomogeneousManifo
           · exact extCont_northPole χ
         dsimp [G]; rw [hχ0, mul_zero, zero_mul]
         exact mul_nonneg hw_nn_i (add_nonneg (hg_nn _) (by positivity))
-    · -- `extCont w (rawPt z i) = 0`!
+    · -- `extCont w (rawPt z i) = 0`.
       have hw0 : extCont w (rawPt M (X N).1 N z i) = 0 := by
         dsimp only [rawPt]
         split_ifs with hc
@@ -1486,7 +1471,7 @@ lemma pair_sum_limsup_le {d m : ℕ} (Λ : UnitLattice d) (M : HomogeneousManifo
           exact hw_supp _ (not_lt.mp fun h => hzi ⟨hc.1, hc.2, h⟩)
         · exact extCont_northPole w
       dsimp [G]; rw [hw0, zero_mul, zero_mul, zero_mul]
-  -- Step 3: Integrate `hpt1` + `hpt2` over `M.probMeasure`!
+  -- Step 3: Integrate `hpt1` + `hpt2` over `M.probMeasure`.
   obtain ⟨CG, hCG⟩ := (isCompact_univ : IsCompact (Set.univ : Set (SpherePt d × SpherePt d))).exists_bound_of_continuousOn
     hG_cont.continuousOn
   have hint_lhs : Integrable (fun z => ∑ k₁ ∈ Finset.range K, ∑ k₂ ∈ Finset.range K,
@@ -1531,7 +1516,7 @@ lemma pair_sum_limsup_le {d m : ℕ} (Λ : UnitLattice d) (M : HomogeneousManifo
           rw [integral_finsetSum _ fun j _ => (hint_wi i).mul_const _]
           refine Finset.sum_congr rfl fun j _ => integral_mul_const _ _
       _ = _ := Finset.sum_congr rfl fun i _ => (Finset.mul_sum _ _ _).symm
-  -- Step 4: Bound each `∫ z, extCont w (rawPt z i) ∂M.probMeasure ≤ (I_w + ε_w) / N` via `hrad_N`!
+  -- Step 4: Bound each `∫ z, extCont w (rawPt z i) ∂M.probMeasure ≤ (I_w + ε_w) / N` via `hrad_N`.
   have hwi_bd : ∀ i : Fin N, (∫ z, extCont w (rawPt M (X N).1 N z i) ∂M.probMeasure) ≤ (I_w + ε_w) / (N : ℝ) := by
     intro i
     rw [integral_probMeasure]
@@ -1604,7 +1589,7 @@ lemma pair_sum_limsup_le {d m : ℕ} (Λ : UnitLattice d) (M : HomogeneousManifo
           w (R • M.invExp z ((X N).1 i)) ∂M.volMeasure := by
       field_simp [hN_pos.ne', M.vol_pos.ne']
     linarith [show (1 / (N : ℝ)) * (I_w + ε_w) = (I_w + ε_w) / (N : ℝ) by ring]
-  -- Step 5: Assemble the final bound `≤ I_w * S_Λ + η`!
+  -- Step 5: Assemble the final bound `≤ I_w * S_Λ + η`.
   have hterm_nn : ∀ i j : Fin N, 0 ≤ term i j := fun i j => by
     dsimp [term]
     split_ifs

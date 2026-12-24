@@ -5,6 +5,8 @@ public import SphericalCrystallization.Core.Basic
 public import SphericalCrystallization.Theorems.T05_DualFloorBoxDisc
 public import SphericalCrystallization.Theorems.T06_FlatCubeModel
 
+/-! # A random set of `L^d` points in a cube, almost all of them from a lattice -/
+
 @[expose] public section
 
 namespace SphericalCrystallization
@@ -12,7 +14,7 @@ namespace SphericalCrystallization
 open scoped BigOperators Topology ENNReal Matrix Classical
 open MeasureTheory Filter
 
-/-! ### Part 1: Lattice tiling, linear change of variables, and null-hyperplane helpers -/
+/-! ### Lattice tiling, linear change of variables, and null-hyperplane helpers -/
 
 /-- Volume of an axis-aligned box `∏ r, [a r, b r]` in `Fin d → ℝ`. -/
 lemma volume_axisBox {d : ℕ} (a b : Fin d → ℝ) (hab : ∀ r, a r ≤ b r) :
@@ -68,10 +70,6 @@ noncomputable def matrixLinearEquiv {d : ℕ} (A : Matrix (Fin d) (Fin d) ℝ) (
   Matrix.toLin'OfInv
     (Matrix.nonsing_inv_mul A (isUnit_iff_ne_zero.mpr hA))
     (Matrix.mul_nonsing_inv A (isUnit_iff_ne_zero.mpr hA))
-
-lemma matrixLinearEquiv_apply {d : ℕ} (A : Matrix (Fin d) (Fin d) ℝ) (hA : A.det ≠ 0)
-    (u : Fin d → ℝ) :
-    matrixLinearEquiv A hA u = A.mulVec u := rfl
 
 lemma matrixLinearEquiv_det {d : ℕ} (A : Matrix (Fin d) (Fin d) ℝ) (hA : A.det ≠ 0) :
     LinearMap.det (matrixLinearEquiv A hA : (Fin d → ℝ) →ₗ[ℝ] (Fin d → ℝ)) = A.det := by
@@ -268,7 +266,7 @@ lemma integral_lattice_shift {d : ℕ} (A : Matrix (Fin d) (Fin d) ℝ) (hA : A.
   rw [integral_tiling_unit_cube g boxN hg hsupp]
   exact integral_mulVec_eq A hA f
 
-/-! ### Part 2: Flat-cube random configuration model on `[0, L]^d` -/
+/-! ### Flat-cube random configuration model on `[0, L]^d` -/
 
 /-- Parameters for the unbiased fixed-count random flat-cube model on `[0, L]^d`. -/
 structure FlatCubeParams (d : ℕ) where
@@ -455,7 +453,7 @@ noncomputable def latPts (u : Fin d → ℝ) : Finset (Fin d → ℝ) :=
 noncomputable def rCount (u : Fin d → ℝ) : ℕ :=
   P.L ^ d - (P.latPts u).card
 
-/-- Deterministic box-discrepancy bound for `latPts u` in ANY sub-box `B = ∏ [a j, b j] ⊆ [0, L]^d`
+/-- Deterministic box-discrepancy bound for `latPts u` in every sub-box `B = ∏ [a j, b j] ⊆ [0, L]^d`
 of side lengths `≤ T` (`2 ≤ T`): `|#(latPts u ∩ B) - ρ_L |B|| ≤ C_1 log^d(2T)`. -/
 lemma latPts_box_discrepancy (u : Fin d → ℝ) (hu : u ∈ axisBox (fun _ => (0 : ℝ)) (fun _ => 1))
     (T : ℝ) (a b : Fin d → ℝ) (hT : 2 ≤ T)
@@ -630,7 +628,7 @@ lemma flatPts_ae_good :
       rw [ae_iff]
       simp only [ne_eq, not_not]
       -- Use Fubini on the `k₁`-th coordinate via `measurePreserving_piFinSuccAbove`?
-      -- Even simpler: integrate the indicator `1_{w k₁ = w k₂}`!
+      -- Integrate the indicator `1_{w k₁ = w k₂}`.
       have hprod : P.muAdd { w | w k₁ = w k₂ } =
           (P.muBox.prod P.muBox) { p : (Fin d → ℝ) × (Fin d → ℝ) | p.1 = p.2 } := by
         let proj : (Fin P.rMax → Fin d → ℝ) → (Fin d → ℝ) × (Fin d → ℝ) := fun w => (w k₁, w k₂)

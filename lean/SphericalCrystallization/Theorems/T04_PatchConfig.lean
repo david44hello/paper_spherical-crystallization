@@ -7,6 +7,8 @@ public import SphericalCrystallization.Theorems.T02_MellinEpstein
 public import SphericalCrystallization.Theorems.T03_Periodization
 public import SphericalCrystallization.Theorems.T04_PatchRecovery
 
+/-! # Sets of points made of lattice patches (Lemma 4.1) -/
+
 @[expose] public section
 
 namespace SphericalCrystallization
@@ -79,9 +81,9 @@ private lemma volume_scaled_unitLatticeCell {d : ℕ} (Λ : UnitLattice d) {R : 
   have hfin : Module.finrank ℝ (Euc d) = d := by simp [Euc]
   rw [hfin, abs_of_pos (pow_pos (inv_pos.mpr hR) d), inv_pow]
 
-/-- Lemma 4.2(1): given a `c₀`-separated `N`-point configuration `x` on `M` with `n₀ ≤ N`
+/-- Given a `c₀`-separated `N`-point configuration `x` on `M` with `n₀ ≤ N`
 retained equal-volume cells `E_α` of rescaled diameter `≤ 2 ρ` around `x_α` and omitted
-measure `(M_omit).toReal ≤ C_omit * M.vol / R`, we get the uniform small-`t` bound eq. (4.4). -/
+measure `(M_omit).toReal ≤ C_omit * M.vol / R`, we get the uniform small-`t` bound (C.1). -/
 private lemma patch_recovery_small_t_bound {d m N n₀ : ℕ} (M : HomogeneousManifold d m)
     (hN : 2 ≤ N) (hn₀ : n₀ ≤ N)
     {_c₀ ρ C₀ C' C_omit : ℝ}
@@ -347,7 +349,7 @@ private lemma patch_recovery_small_t_bound {d m N n₀ : ℕ} (M : HomogeneousMa
       (4 * (C' + C₀) * C_omit / R) * min (N : ℝ) (t ^ (-(d : ℝ) / 2)) := by ring
   linarith [hdec, hTerm1, hTerm2, hTerm3]
 
-/-- Single-`N` construction of the separated patch-lattice recovery configuration (Lemma 4.1). -/
+/-- Single-`N` construction of the separated patch-lattice recovery configuration. -/
 private lemma patch_recovery_build_N {d m N : ℕ} (M : HomogeneousManifold d m) (Λ : UnitLattice d)
     (hd : 2 ≤ d) (hN : 2 ≤ N)
     {ρ ℓ c₀ ε : ℝ} (hρ_pos : 0 < ρ)
@@ -735,7 +737,7 @@ private lemma patch_recovery_build_N {d m N : ℕ} (M : HomogeneousManifold d m)
       rw [hx_ret α, hx_ret β]; exact hsame_chart_lb α β hk,
     hM_omit_bound, hmN_bound⟩
 
-/-- Single-`N` step of Lemma 4.1(3) (eq. 4.2): given the retained cells and thresholds for a
+/-- One step of Lemma 4.1 (3): given the retained cells and thresholds for a
 fixed `N`, proves `gaussH M.vol d x t ≤ Θ_Λ(t (1 + ε)^(-2)) + η`. -/
 private lemma patch_recovery_limsup_step {d m N n₀ : ℕ} (M : HomogeneousManifold d m)
     (Λ : UnitLattice d) (hd : 2 ≤ d) (hN : 2 ≤ N) (hn₀_le : n₀ ≤ N)
@@ -1063,7 +1065,7 @@ private lemma patch_recovery_limsup_step {d m N n₀ : ℕ} (M : HomogeneousMani
     _ ≤ (Λ.thetaSeries (t * (1 + ε) ^ (-2 : ℝ)) + η / 2) + η / 2 := by linarith [hbdry_N]
     _ = Λ.thetaSeries (t * (1 + ε) ^ (-2 : ℝ)) + η := by ring
 
-/-- Lemma 4.1(3) (eq. 4.2): pointwise `limsup` bound `H_N(t) ≤ Θ_Λ(t (1 + ε)^(-2)) + η`
+/-- Lemma 4.1 (3): the pointwise `limsup` bound `H_N(t) ≤ Θ_Λ(t (1 + ε)^(-2)) + η`
 for the patch-lattice configurations constructed by `patch_recovery_build_N`. -/
 private lemma patch_recovery_limsup {d m : ℕ} (M : HomogeneousManifold d m) (Λ : UnitLattice d)
     (hd : 2 ≤ d) {ρ c₀ ε C_omit : ℝ} (hρ_pos : 0 < ρ) (hc₀_pos : 0 < c₀)
@@ -1183,11 +1185,11 @@ private lemma patch_recovery_limsup {d m : ℕ} (M : HomogeneousManifold d m) (�
     (hE_meas_hi N hN) (hE_piece_hi N hN) (hE_disj_hi N hN) (hE_vol_hi N hN)
     (hx_in_hi N hN) (hE_diam_hi N hN) (hkv_inj_hi N hN) (hsame_lb_hi N hN) (hmN_hi N hN)
 
-/-- Combined Lemmas 4.1 and 4.2: for every `HomogeneousManifold d m` (`d ≥ 2`) and
+/-- Lemmas 4.1 and C.1: for every `HomogeneousManifold d m` (`d ≥ 2`) and
 `UnitLattice d`, there exist universal constants `c₀, C₃ > 0` (independent of `ε, N`) such that
 for every `ε ∈ (0, 1/4)` there exist `C₄ > 0`, `N₀ ≥ 2`, and configurations `X : ∀ N, Config M.carrier N`
-satisfying the small-`t` mixed-Hessian bound (eq. 4.4), the large-`t` exponential bound (eq. 4.5),
-and the pointwise `limsup` bound `H_N(t) ≤ Θ_Λ(t (1 + ε)^(-2)) + o(1)` (eq. 4.2). -/
+satisfying the small-`t` mixed-Hessian bound, the large-`t` exponential bound,
+and the pointwise `limsup` bound `H_N(t) ≤ Θ_Λ(t (1 + ε)^(-2)) + o(1)`. -/
 theorem patch_recovery_exists {d m : ℕ} (M : HomogeneousManifold d m) (Λ : UnitLattice d)
     (hd : 2 ≤ d) :
     ∃ (c₀ C₃ : ℝ), 0 < c₀ ∧ 0 < C₃ ∧
@@ -1299,7 +1301,7 @@ theorem patch_recovery_exists {d m : ℕ} (M : HomogeneousManifold d m) (Λ : Un
   let X : ∀ N : ℕ, Config M.carrier N := fun N =>
     if h : N₀ ≤ N then X_hi N h else Classical.choice (config_nonempty M hd1 N)
   refine ⟨C₄, N₀, hC₄_pos, hN₀_ge2, X, ?_, ?_, ?_⟩
-  · -- (1) Small-`t` bound (eq. 4.4)
+  · -- (1) Small-`t` bound
     intro N hN t ht0 ht1
     have hXN : X N = X_hi N hN := by simp only [X, hN, ↓reduceDIte]
     rw [hXN]
@@ -1321,7 +1323,7 @@ theorem patch_recovery_exists {d m : ℕ} (M : HomogeneousManifold d m) (Λ : Un
       mul_le_mul_of_nonneg_right hC_le (Real.rpow_nonneg ht0.le _)
     dsimp only [C₄]
     linarith
-  · -- (2) Large-`t` bound (eq. 4.5)
+  · -- (2) Large-`t` bound
     intro N hN t ht1
     have hXN : X N = X_hi N hN := by simp only [X, hN, ↓reduceDIte]
     rw [hXN]
@@ -1336,7 +1338,7 @@ theorem patch_recovery_exists {d m : ℕ} (M : HomogeneousManifold d m) (Λ : Un
     calc gaussH M.vol d (X_hi N hN).1 t - 1
         ≤ C_tail * Real.exp (-Real.pi * c₀ ^ 2 * t / 2) := hlt
       _ ≤ C₃ * Real.exp (-Real.pi * c₀ ^ 2 * t / 2) := by gcongr
-  · -- (3) Pointwise `limsup` bound (eq. 4.2)
+  · -- (3) Pointwise `limsup` bound
     intro t ht0 η hη0
     exact patch_recovery_limsup M Λ hd hρ_pos hc₀_pos hc₀_le_rad hε0 hε4 hC_omit_pos N₀ hN₀_ge2
       X_hi n0_hi hn0_hi kOf_hi vOf_hi E_hi hsep_hi hE_meas_hi hE_piece_hi hE_disj_hi hE_vol_hi

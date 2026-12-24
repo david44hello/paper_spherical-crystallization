@@ -3,6 +3,8 @@ module
 
 public import SphericalCrystallization.Theorems.T01_RowIntegralBochner
 
+/-! # Mellin integrals on the half line -/
+
 @[expose] public section
 
 namespace SphericalCrystallization
@@ -10,7 +12,7 @@ namespace SphericalCrystallization
 open scoped BigOperators Topology ENNReal Matrix Classical
 open MeasureTheory Filter
 
-/-! ### Scalar Mellin Identities on `(0, ∞)` (Lemma 3.2 primitives) -/
+/-! ### Scalar Mellin Identities on `(0, ∞)` -/
 
 /-- Universal improper-integral limit: for any `f` integrable on `(0, ∞)`,
 `∫ t in (1/(n+1))..(n+1), f t → ∫ t in Ioi 0, f t` as `n → ∞`. -/

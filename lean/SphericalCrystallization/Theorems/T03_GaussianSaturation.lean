@@ -3,6 +3,8 @@ module
 
 public import SphericalCrystallization.Theorems.T03_Periodization
 
+/-! # Lower bounds for the energies, and saturation (Proposition 3.3) -/
+
 @[expose] public section
 
 namespace SphericalCrystallization
@@ -10,7 +12,7 @@ namespace SphericalCrystallization
 open scoped BigOperators Topology ENNReal Matrix Classical Polynomial
 open MeasureTheory Filter
 
-/-! ### Part 2: Fatou Lower Bounds, `L^1` Squeeze, and Vague Radial Shell Convergence -/
+/-! ### Fatou Lower Bounds, `L^1` Squeeze, and Vague Radial Shell Convergence -/
 
 /-- Unified Fatou lower bound on `Set.Ioi 0`: if `f N t ≥ -g t` (`g ≥ 0` integrable) and
 `liminf_{N → ∞} f N t ≥ f_lim t` pointwise on `Set.Ioi 0`, then
@@ -24,7 +26,7 @@ lemma liminf_integral_ge_of_lower_bound {f : ℕ → ℝ → ℝ} {f_lim g : ℝ
     ∀ ε : ℝ, 0 < ε →
       ∀ᶠ N : ℕ in atTop, (∫ t in Set.Ioi (0 : ℝ), f_lim t) - ε ≤ ∫ t in Set.Ioi (0 : ℝ), f N t := by
   intro ε hε
-  -- Work with g' t = max (g t) (-f_lim t) so both f (n + 2) t + g' t ≥ 0 AND f_lim t + g' t ≥ 0!
+  -- Work with g' t = max (g t) (-f_lim t) so both f (n + 2) t + g' t ≥ 0 and f_lim t + g' t ≥ 0.
   let g' : ℝ → ℝ := fun t => max (g t) (-f_lim t)
   have hg'_int : IntegrableOn g' (Set.Ioi 0) volume := hg_int.sup hflim_int.neg
   have hflim_g'_nn : ∀ t : ℝ, 0 ≤ f_lim t + g' t := fun t => by
@@ -177,7 +179,7 @@ lemma eventually_sSup_le_of_forall_seq {α : ℕ → Type*} (hne : ∀ N, Nonemp
   obtain ⟨N, hN_cond, hN_le⟩ := (hfreq2.and_eventually hev_X).exists
   linarith [hX N hN_cond]
 
-/-- Unified `L^1` squeeze lemma (eq. 3.37): if `f N t ≥ -g t`, `liminf f N t ≥ f_lim t`,
+/-- Unified `L^1` squeeze lemma: if `f N t ≥ -g t`, `liminf f N t ≥ f_lim t`,
 and `∫ f N → ∫ f_lim`, then `∫ |f N - f_lim| → 0`. -/
 lemma tendsto_l1_of_liminf_and_integral_tendsto {f : ℕ → ℝ → ℝ} {f_lim g : ℝ → ℝ}
     (hf_int : ∀ N : ℕ, 2 ≤ N → IntegrableOn (f N) (Set.Ioi 0) volume)
@@ -247,7 +249,7 @@ lemma tendsto_l1_of_liminf_and_integral_tendsto {f : ℕ → ℝ → ℝ} {f_lim
   have h1 := hN₀ (N - 2) (by omega)
   rwa [show N - 2 + 2 = N by omega] at h1
 
-/-- Monotonicity recovery (eq. 3.38): if `∫_{Ioc a b} |H_N(t) - Θ_Λ(t)| dt → 0` for every
+/-- Monotonicity recovery: if `∫_{Ioc a b} |H_N(t) - Θ_Λ(t)| dt → 0` for every
 `0 < a < b`, then `H_N(t) → Θ_Λ(t)` pointwise for every `t > 0`. -/
 lemma tendsto_gaussH_of_l1 {d m : ℕ} (Λ : UnitLattice d) (M : HomogeneousManifold d m)
     (X : ∀ N : ℕ, Config M.carrier N)
@@ -360,7 +362,7 @@ lemma tendsto_gaussH_of_l1 {d m : ℕ} (Λ : UnitLattice d) (M : HomogeneousMani
     nlinarith
   rw [Real.dist_eq, abs_lt]; exact ⟨by linarith, by linarith⟩
 
-/-- Vague radial shell convergence (eqs. 3.39–3.40) from pointwise Gaussian saturation
+/-- Vague radial shell convergence from pointwise Gaussian saturation
 `H_N(t) → Θ_Λ(t)` for all `t > 0`, via Weierstrass approximation on `[0, 1]`. -/
 lemma vague_radial_convergence_of_gaussH_tendsto {d m : ℕ} (Λ : UnitLattice d)
     (M : HomogeneousManifold d m) (X : ∀ N : ℕ, Config M.carrier N)
@@ -375,7 +377,7 @@ lemma vague_radial_convergence_of_gaussH_tendsto {d m : ℕ} (Λ : UnitLattice d
       atTop
       (nhds (∑' n : Fin d → ℤ, if n = 0 then (0 : ℝ) else f ‖Λ.point n‖)) := by
   obtain ⟨R₀, hR₀_pos, hR₀⟩ := hf_supp
-  -- Define g(u) = u⁻¹ * f(√(-log u / π)) on (0, 1], g(0) = 0; identically 0 near 0!
+  -- Define g(u) = u⁻¹ * f(√(-log u / π)) on (0, 1], g(0) = 0; identically 0 near 0.
   let g : ℝ → ℝ := fun u =>
     if u ≤ 0 then 0 else u⁻¹ * f (Real.sqrt (-Real.log u / Real.pi))
   have hg_cont : ContinuousOn g (Set.Icc (0 : ℝ) 1) := by
@@ -420,7 +422,7 @@ lemma vague_radial_convergence_of_gaussH_tendsto {d m : ℕ} (Λ : UnitLattice d
     simp only [not_le.mpr hu_pos, ↓reduceIte]
     rw [Real.log_exp, show -(-Real.pi * r ^ 2) / Real.pi = r ^ 2 by field_simp [Real.pi_pos.ne'],
       Real.sqrt_sq hr, mul_inv_cancel_left₀ hu_pos.ne']
-  -- Summability of f ‖Λ.point n‖ (finitely many nonzero terms, or bounded by C * exp(-π ‖v‖^2)!)
+  -- Summability of f ‖Λ.point n‖ (finitely many nonzero terms, or bounded by C * exp(-π ‖v‖^2))
   have hf_le_exp : ∃ C : ℝ, 0 < C ∧ ∀ r : ℝ, 0 ≤ r → |f r| ≤ C * Real.exp (-Real.pi * r ^ 2) := by
     obtain ⟨M_f, hM_f⟩ := (isCompact_Icc (a := (0 : ℝ)) (b := R₀)).exists_bound_of_continuousOn hf_cont.continuousOn
     refine ⟨max M_f 1 * Real.exp (Real.pi * R₀ ^ 2), by positivity, fun r hr => ?_⟩
@@ -692,7 +694,7 @@ lemma vague_radial_convergence_of_gaussH_tendsto {d m : ℕ} (Λ : UnitLattice d
     (∑' n : Fin d → ℤ, if n = 0 then (0 : ℝ) else f ‖Λ.point n‖)
   linarith
 
-/-! ### Part 3: Target 03 Main Theorem (All Five Energy Regimes + Shell Saturation) -/
+/-! ### Propositions 3.1 and 3.3 -/
 
 /-- Helper: pointwise `liminf` of `gaussD - 1` (and `gaussD`) from `gaussH_universal_liminf_ge`
 and `t01` convergence `B_N(t) → t^(-d/2)`. -/
@@ -828,7 +830,7 @@ lemma mellin_integrands_integrableOn {d m N : ℕ} (M : HomogeneousManifold d m)
         (fun t : ℝ => (gaussD M.volMeasure M.basePoint M.vol d X.1 t - 1 + Real.exp (-Real.pi * t)) / t)
         (Set.Ioc 0 1) volume := by
       -- Express as (H - 1 - (N - 1) exp(-π t))/t - (B - N exp(-π t))/t
-      -- Even simpler: |D(t) - 1 + exp(-π t)| / t ≤ (|N - H(t)| + |N - B(t)| + (1 - exp(-π t))) / t ≤ const on (0, 1]!
+      -- |D(t) - 1 + exp(-π t)| / t ≤ (|N - H(t)| + |N - B(t)| + (1 - exp(-π t))) / t ≤ const on (0, 1].
       obtain ⟨D, hD_pos, hD⟩ := manifold_diameter M
       have : IsFiniteMeasure M.volMeasure := M.isFiniteMeasure
       refine Integrable.mono' (integrableOn_const (C := 2 * (N : ℝ) * Real.pi * R ^ 2 * D ^ 2 + Real.pi)
@@ -1091,7 +1093,7 @@ lemma lattice_mellin_integrands_integrableOn {d : ℕ} (Λ : UnitLattice d) (hd 
         (fun t ht => by dsimp only [p]; simp only [not_le.mpr ht, ↓reduceIte]; ring) measurableSet_Ioi
     rw [← Set.Ioc_union_Ioi_eq_Ioi (zero_le_one : (0 : ℝ) ≤ 1)]; exact h01.union h1i
 
-/-- Target 03 (Propositions 3.1 and 3.3, eqs. (3.3), (3.31)--(3.40)):
+/-- Propositions 3.1 and 3.3:
 Universal Gaussian periodization lower bound, universal energy bounds in all five regimes,
 Gaussian saturation `H_N(t) → Θ_Λ(t)`, and vague radial shell convergence `ν_N → ν_Λ`. -/
 theorem t03_universal_gaussian_lower_bound_and_shell_saturation
@@ -1252,7 +1254,7 @@ theorem t03_universal_gaussian_lower_bound_and_shell_saturation
       have hba : b - a ≠ 0 := by linarith
       field_simp [hba]
     linarith
-  -- Assemble all 7 conjuncts of Target 03!
+  -- The seven parts.
   refine ⟨?_, ?_, ?_, ?_, ?_, ?_, ?_⟩
   · -- (1) Proposition 3.1
     intro X t ht ε hε
@@ -1590,7 +1592,7 @@ theorem t03_universal_gaussian_lower_bound_and_shell_saturation
           rw [mul_sub, mul_div_cancel₀ _ ht_pos.ne'] at hmul; linarith)
         (ε / mellinK (s / 2)) (div_pos hε hK_pos)
       have hZ_eq : Λ.epsteinZeta s = mellinK (s / 2) * ∫ t in Set.Ioi (0 : ℝ), t ^ (s / 2 - 1) * (Λ.thetaSeries t - 1) := by
-        -- From epsteinZeta_eq_direct and the split already used in T02_MellinEpstein!
+        -- From epsteinZeta_eq_direct and the split already used in T02_MellinEpstein.
         have hinv := unitLattice_theta_inv_integral Λ (s / 2)
         have h01_p := integral_Ioc_zero_one_rpow (by dsimp only [p]; linarith : -1 < s / 2 - p - 1)
         have h01_1 := integral_Ioc_zero_one_rpow (by linarith : -1 < s / 2 - 1)

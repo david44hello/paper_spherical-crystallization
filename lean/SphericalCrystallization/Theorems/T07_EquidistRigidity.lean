@@ -8,6 +8,8 @@ public import SphericalCrystallization.Theorems.T03_GaussianSaturation
 public import SphericalCrystallization.Theorems.T04_CriticalHypersingular
 public import SphericalCrystallization.Theorems.T06_SubcriticalLog
 
+/-! # Uniform distribution (Theorem 1.1 (1), Lemma 5.2) and even lattices (Lemma 5.5) -/
+
 @[expose] public section
 
 namespace SphericalCrystallization
@@ -15,7 +17,7 @@ namespace SphericalCrystallization
 open scoped BigOperators Topology ENNReal Matrix Classical
 open MeasureTheory Filter
 
-/-! ### Part 2: Binary quadratic-form reduction (eq. 6.14) -/
+/-! ### Binary quadratic-form reduction -/
 
 theorem t07_part2_binary_quad_reduction (a b c : ℤ)
     (ha_even : Even a) (_hc_even : Even c) (ha_pos : 0 < a) (hac : a ≤ c)
@@ -38,7 +40,7 @@ theorem t07_part2_binary_quad_reduction (a b c : ℤ)
   · omega
   · exact ⟨rfl, Or.inl rfl, by omega⟩
 
-/-! ### Part 4: Even-integral lattice covolume bound (eq. 6.12) -/
+/-! ### Even-integral lattice covolume bound -/
 
 private lemma evenScale_pow_two_mul (d : ℕ) (hd : MagicDim d) :
     (evenScale d) ^ (2 * d) = if d = 2 then 3 else 1 := by
@@ -151,7 +153,7 @@ theorem t07_part4_even_integral_covolume (d : ℕ) (B : Matrix (Fin d) (Fin d) �
       rw [hα1, one_mul] at h1; exact h1
   nlinarith [sq_abs B.det, abs_nonneg B.det]
 
-/-! ### Part 3: Unconditional `d = 2` uniqueness of `A_2` among even-integral lattices -/
+/-! ### Uniqueness of `A_2` among even-integral lattices -/
 
 private lemma triangular_gram :
     let e0 := triangularLattice.point ![1, 0]
@@ -400,7 +402,7 @@ theorem t07_part3_dim2_uniqueness (L : UnitLattice 2)
     have hreal : ((a * c - b ^ 2 : ℤ) : ℝ) = 3 := by
       push_cast; nlinarith [h1, hM_det]
     exact_mod_cast hreal
-  -- Apply Part 2!
+  -- Apply the reduction of the form.
   rcases t07_part2_binary_quad_reduction a b c ha_even hc_even ha_pos hac hb_red hdet_eq3 with
     ⟨ha2, hb1, hc2⟩
   -- Flip sign of `n₂` if `b = -1` so that `⟨v₁, v₂'⟩ = 1`
@@ -413,7 +415,7 @@ theorem t07_part3_dim2_uniqueness (L : UnitLattice 2)
       ring
     rw [hdet', hU_det, mul_one]
     dsimp [sgn]; split_ifs <;> norm_num
-  -- Now `w0 = L.point n₁`, `w1 = L.point n₂'` have exact triangular Gram matrix!
+  -- Now `w0 = L.point n₁`, `w1 = L.point n₂'` have exact triangular Gram matrix.
   let w0 : Euc 2 := L.point n₁
   let w1 : Euc 2 := L.point n₂'
   have hw0_sq : ‖w0‖ ^ 2 = 2 / Real.sqrt 3 := by
@@ -590,33 +592,7 @@ theorem t07_part3_dim2_uniqueness (L : UnitLattice 2)
       ext j; simp [Matrix.mulVec, dotProduct]
     rw [hcast, Matrix.mulVec_mulVec, Matrix.mulVec_mulVec, Matrix.mul_assoc, hQB']
 
-/-! ### Part 5: Identification of `E_8` / `Λ_24` from expected theta energy (Lemma 6.4) -/
-
-theorem t07_part5_identify_lattice (d : ℕ) (Λ : UnitLattice d) (Ω : Type) [MeasurableSpace Ω]
-    (μ : Measure Ω) [IsProbabilityMeasure μ] (L : Ω → UnitLattice d) (t : ℝ)
-    (_hd : d = 8 ∨ d = 24) (_hmag : IsMagicLattice d Λ) (huniq : GaussianPeriodicUniqueness Λ)
-    (ht : 0 < t)
-    (hint : Integrable (fun ω => (L ω).thetaSeries t) μ)
-    (hle : (∫ ω, (L ω).thetaSeries t ∂μ) ≤ Λ.thetaSeries t) :
-    ∀ᵐ ω ∂μ, (L ω).IsIsometric Λ := by
-  have hnonneg : ∀ ω, 0 ≤ (L ω).thetaSeries t - Λ.thetaSeries t := fun ω =>
-    sub_nonneg.mpr (huniq (L ω) t ht).1
-  have hint_sub : Integrable (fun ω => (L ω).thetaSeries t - Λ.thetaSeries t) μ :=
-    hint.sub (integrable_const _)
-  have hint_eq0 : ∫ ω, ((L ω).thetaSeries t - Λ.thetaSeries t) ∂μ = 0 := by
-    have hge : 0 ≤ ∫ ω, ((L ω).thetaSeries t - Λ.thetaSeries t) ∂μ :=
-      integral_nonneg hnonneg
-    have hle' : ∫ ω, ((L ω).thetaSeries t - Λ.thetaSeries t) ∂μ ≤ 0 := by
-      rw [integral_sub hint (integrable_const _), integral_const, probReal_univ, one_smul]
-      linarith
-    linarith
-  have hae0 : (fun ω => (L ω).thetaSeries t - Λ.thetaSeries t) =ᵐ[μ] 0 :=
-    (integral_eq_zero_iff_of_nonneg hnonneg hint_sub).mp hint_eq0
-  filter_upwards [hae0] with ω hω
-  have heq : (L ω).thetaSeries t = Λ.thetaSeries t := sub_eq_zero.mp hω
-  exact (huniq (L ω) t ht).2 heq
-
-/-! ### Part 1: Gaussian saturation for `NearOptimalAny` and macroscopic equidistribution (Lemma 6.1) -/
+/-! ### Gaussian saturation for `NearOptimalAny` and macroscopic equidistribution -/
 
 /-- Any near-optimal sequence `(X N)` (for any Riesz exponent `s > -2`, `s ≠ 0`, or logarithmic energy)
 satisfies both pointwise Gaussian saturation `H_N(t) → Θ_Λ(t)` and vague radial shell convergence. -/
@@ -634,7 +610,8 @@ theorem nearOptimalAny_gaussian_saturation {d m : ℕ} (Λ : UnitLattice d) (M :
         atTop
         (nhds (∑' n : Fin d → ℤ, if n = 0 then (0 : ℝ) else f ‖Λ.point n‖))) := by
   have hT03 := (t03_universal_gaussian_lower_bound_and_shell_saturation d m Λ M hmag huo).2.2.2.2.2.2 X
-  have hT04 := t04_critical_and_hypersingular_asymptotics.2.1 d m Λ M hmag huo
+  have hT04 := And.intro (critical_asymptotic Λ M hmag huo)
+    (fun (s : ℝ) (hs : (d : ℝ) < s) => hypersingular_asymptotic Λ M hmag huo hs)
   have hT06 := t06_double_box_ibp_and_subcritical_log_asymptotics.2 d m Λ M hmag huo
   apply hT03
   rcases hnear with ⟨s, hs_gt, hs_ne, hnr⟩ | hnl
@@ -710,7 +687,7 @@ private lemma integral_ofReal_complex {α : Type*} [MeasurableSpace α] {μ : Me
   · exact Complex.ofRealCLM.integral_comp_comm hg
   · rw [integral_undef hg, integral_undef (fun h => hg (Complex.reCLM.integrable_comp h)), Complex.ofReal_zero]
 
-/-- Gaussian Bochner Cauchy--Schwarz inequality on `M` (eq. 6.2):
+/-- Gaussian Bochner Cauchy--Schwarz inequality on `M`:
 for any `N ≥ 2`, `t > 0`, `X : Config M.carrier N`, and continuous `f : Euc m → ℝ`, letting
 `f_t(x) = (1 / gaussB(t)) * ((N / M.vol) * ∫_M exp(-π t R^2 ‖x - y‖^2) f(y) dμ_M(y))`,
 we have `|(1/N) ∑_i f_t(x_i) - ∫ f dσ_M|^2 ≤ (gaussD(X, t) / gaussB(t)) * ∫ f^2 dσ_M`. -/
@@ -757,7 +734,7 @@ private lemma bochner_cauchy_schwarz_smooth {d m N : ℕ} (M : HomogeneousManifo
     have h1 := hf_le_M x hx
     have h2 := sq_le_sq' (by linarith [abs_nonneg (f x)]) h1
     simpa [sq_abs] using h2
-  -- Fourier weight `W(ξ) = exp(-(π / u) ‖ξ‖^2) ≥ 0` and complex characters `A(ξ), Bf(ξ)`!
+  -- Fourier weight `W(ξ) = exp(-(π / u) ‖ξ‖^2) ≥ 0` and complex characters `A(ξ), Bf(ξ)`.
   let W : Euc m → ℝ := fun ξ => Real.exp (-(Real.pi / u) * ‖ξ‖ ^ 2)
   have hW_nn : ∀ ξ, 0 ≤ W ξ := fun _ => Real.exp_nonneg _
   have hW_int : Integrable W volume := by
@@ -823,7 +800,7 @@ private lemma bochner_cauchy_schwarz_smooth {d m N : ℕ} (M : HomogeneousManifo
       (fun ξ => by filter_upwards [ae_iff.mpr (probMeasure_compl_zero M)] with y hy
                    rw [norm_mul, Complex.norm_real, Real.norm_eq_abs, heChar_norm, mul_one]; exact hf_le_M y hy)
       (integrable_const Mf) (Eventually.of_forall fun y => continuous_const.mul (by dsimp [eChar]; fun_prop))
-  -- Core Bochner identity for ANY bounded continuous `g₁, g₂` (or atomic + probability):
+  -- Bochner's identity for bounded continuous `g₁, g₂` (or atomic + probability):
   -- `∫ ξ, W ξ * (A_hat ξ * conj(F_hat ξ)) = u^(m/2) * (B / N) * ((1/N) ∑_i fSmooth(x_i) - ∫ f dσ_M)`
   have hker_eq : ∀ y z : Euc m,
       ((u ^ ((m : ℝ) / 2) * Real.exp (-Real.pi * t * (R * ‖y - z‖) ^ 2) : ℝ) : ℂ) =
@@ -834,7 +811,7 @@ private lemma bochner_cauchy_schwarz_smooth {d m N : ℕ} (M : HomogeneousManifo
     rw [h1]
     congr 1; ext ξ; rw [← heChar_sub]; dsimp [W]
     rw [Complex.ofReal_exp]; push_cast; rfl
-  -- Evaluate the three Bochner integrals `I_AF`, `I_AA`, `I_FF` via Fubini!
+  -- Evaluate the three Bochner integrals `I_AF`, `I_AA`, `I_FF` via Fubini.
   have hW_int_C : Integrable (fun ξ : Euc m => (W ξ : ℂ)) volume := Complex.ofRealCLM.integrable_comp hW_int
   have hW_prod : Integrable (fun p : Euc m × Euc m => W p.1) (volume.prod M.probMeasure) := by
     refine (integrable_prod_iff (f := fun p : Euc m × Euc m => W p.1)
@@ -844,7 +821,7 @@ private lemma bochner_cauchy_schwarz_smooth {d m N : ℕ} (M : HomogeneousManifo
   have hI_AF : (∫ ξ : Euc m, (W ξ : ℂ) * (A_hat ξ * starRingEnd ℂ (F_hat ξ)) ∂volume) =
       ((u ^ ((m : ℝ) / 2) * (B / (N : ℝ)) *
         ((1 / (N : ℝ)) * (∑ i : Fin N, fSmooth (X.1 i)) - ∫ y, f y ∂M.probMeasure) : ℝ) : ℂ) := by
-    -- Expand `A_hat ξ * conj(F_hat ξ)` and swap `∫_ξ` with `∑_i` and `∫_M`!
+    -- Expand `A_hat ξ * conj(F_hat ξ)` and swap `∫_ξ` with `∑_i` and `∫_M`.
     have hF_conj : ∀ ξ, starRingEnd ℂ (F_hat ξ) = ∫ y, (f y : ℂ) * starRingEnd ℂ (eChar ξ y) ∂M.probMeasure := fun ξ => by
       dsimp [F_hat]
       rw [← integral_conj]
@@ -932,7 +909,7 @@ private lemma bochner_cauchy_schwarz_smooth {d m N : ℕ} (M : HomogeneousManifo
     rw [hsplit_AF, integral_sub ((integrable_finsetSum _ fun i _ => hint_i i).const_mul _) hint_prob,
       integral_const_mul, integral_finsetSum _ fun i _ => hint_i i]
     simp_rw [hprod_y, hprod_xy]
-    -- Simplify `∫_M (∫_M K_t(x, y) f(y) dσ_M(y)) dσ_M(x) = (B / N) * ∫_M f dσ_M`!
+    -- Simplify `∫_M (∫_M K_t(x, y) f(y) dσ_M(y)) dσ_M(x) = (B / N) * ∫_M f dσ_M`.
     have hprob_fSmooth : ∀ x : Euc m,
         (∫ y, Real.exp (-Real.pi * t * (R * ‖x - y‖) ^ 2) * f y ∂M.probMeasure) = (B / (N : ℝ)) * fSmooth x := fun x => by
       rw [integral_probMeasure]; dsimp [fSmooth]; field_simp [M.vol_pos.ne', hN_pos.ne', hB_pos.ne']
@@ -967,7 +944,7 @@ private lemma bochner_cauchy_schwarz_smooth {d m N : ℕ} (M : HomogeneousManifo
     simp_rw [hprob_fSmooth, Complex.ofReal_mul]
     rw [← Finset.mul_sum, ← Finset.mul_sum]
     push_cast; ring
-  -- Evaluate `I_AA = ∫ ξ, W ξ * ‖A_hat ξ‖^2 = u^(m/2) * (gaussD(X, t) / N)`!
+  -- Evaluate `I_AA = ∫ ξ, W ξ * ‖A_hat ξ‖^2 = u^(m/2) * (gaussD(X, t) / N)`.
   have hI_AA : (∫ ξ : Euc m, W ξ * ‖A_hat ξ‖ ^ 2 ∂volume) =
       u ^ ((m : ℝ) / 2) * (gaussD M.volMeasure M.basePoint M.vol d X.1 t / (N : ℝ)) := by
     apply Complex.ofReal_injective
@@ -1174,7 +1151,7 @@ private lemma bochner_cauchy_schwarz_smooth {d m N : ℕ} (M : HomogeneousManifo
     push_cast
     simp_rw [← Finset.mul_sum]
     field_simp [hNC]; ring
-  -- Bound `I_FF = ∫ ξ, W ξ * ‖F_hat ξ‖^2 ≤ u^(m/2) * (B / N) * ∫ f^2 dσ_M`!
+  -- Bound `I_FF = ∫ ξ, W ξ * ‖F_hat ξ‖^2 ≤ u^(m/2) * (B / N) * ∫ f^2 dσ_M`.
   have hI_FF : (∫ ξ : Euc m, W ξ * ‖F_hat ξ‖ ^ 2 ∂volume) ≤
       u ^ ((m : ℝ) / 2) * (B / (N : ℝ)) * ∫ y, (f y) ^ 2 ∂M.probMeasure := by
     have hFF_eq : (∫ ξ : Euc m, W ξ * ‖F_hat ξ‖ ^ 2 ∂volume) =
@@ -1238,7 +1215,7 @@ private lemma bochner_cauchy_schwarz_smooth {d m N : ℕ} (M : HomogeneousManifo
       rw [integral_ofReal_complex, integral_const_mul]
     rw [hFF_eq, mul_assoc]
     refine mul_le_mul_of_nonneg_left ?_ (Real.rpow_nonneg hu_pos.le _)
-    -- `f x * f y ≤ (f x^2 + f y^2) / 2`!
+    -- `f x * f y ≤ (f x^2 + f y^2) / 2`.
     have hprod_le : (∫ x, (∫ y, Real.exp (-Real.pi * t * (R * ‖x - y‖) ^ 2) * (f x * f y) ∂M.probMeasure) ∂M.probMeasure) ≤
         ∫ x, (∫ y, Real.exp (-Real.pi * t * (R * ‖x - y‖) ^ 2) * (((f x) ^ 2 + (f y) ^ 2) / 2) ∂M.probMeasure) ∂M.probMeasure := by
       have hint_l : Integrable (Function.uncurry fun x y => Real.exp (-Real.pi * t * (R * ‖x - y‖) ^ 2) * (f x * f y))
@@ -1362,7 +1339,7 @@ private lemma bochner_cauchy_schwarz_smooth {d m N : ℕ} (M : HomogeneousManifo
         hint_sq.integral_prod_left
       rw [integral_const_mul, integral_add hint1_x hint2_x, hterm1, hterm2]; ring
     exact hprod_le.trans_eq hrhs_eq
-  -- Apply elementary Cauchy--Schwarz `∀ λ : ℝ, 0 ≤ ∫ W * (‖A‖ + λ ‖F‖)^2`!
+  -- Apply elementary Cauchy--Schwarz `∀ λ : ℝ, 0 ≤ ∫ W * (‖A‖ + λ ‖F‖)^2`.
   have hCS : ‖∫ ξ : Euc m, (W ξ : ℂ) * (A_hat ξ * starRingEnd ℂ (F_hat ξ)) ∂volume‖ ^ 2 ≤
       (∫ ξ : Euc m, W ξ * ‖A_hat ξ‖ ^ 2 ∂volume) * (∫ ξ : Euc m, W ξ * ‖F_hat ξ‖ ^ 2 ∂volume) := by
     have hnorm_le : ‖∫ ξ : Euc m, (W ξ : ℂ) * (A_hat ξ * starRingEnd ℂ (F_hat ξ)) ∂volume‖ ≤
@@ -1386,7 +1363,7 @@ private lemma bochner_cauchy_schwarz_smooth {d m N : ℕ} (M : HomogeneousManifo
         (Eventually.of_forall fun ξ => by
           rw [Real.norm_of_nonneg (mul_nonneg (hW_nn _) (mul_nonneg (norm_nonneg _) (norm_nonneg _)))]
           exact mul_le_mul_of_nonneg_left (mul_le_mul (hA_bd ξ) (hF_bd ξ) (norm_nonneg _) (by norm_num)) (hW_nn _))
-    -- Nonnegativity of `a * λ^2 + 2 * b * λ + c` for all `λ : ℝ` gives `b^2 ≤ a * c`!
+    -- Nonnegativity of `a * λ^2 + 2 * b * λ + c` for all `λ : ℝ` gives `b^2 ≤ a * c`.
     let a : ℝ := ∫ ξ : Euc m, W ξ * ‖A_hat ξ‖ ^ 2 ∂volume
     let b : ℝ := ∫ ξ : Euc m, W ξ * (‖A_hat ξ‖ * ‖F_hat ξ‖) ∂volume
     let c : ℝ := ∫ ξ : Euc m, W ξ * ‖F_hat ξ‖ ^ 2 ∂volume
@@ -1425,7 +1402,7 @@ private lemma bochner_cauchy_schwarz_smooth {d m N : ℕ} (M : HomogeneousManifo
     calc ‖∫ ξ : Euc m, (W ξ : ℂ) * (A_hat ξ * starRingEnd ℂ (F_hat ξ)) ∂volume‖ ^ 2
         ≤ b ^ 2 := pow_le_pow_left₀ (norm_nonneg _) hnorm_le 2
       _ ≤ a * c := hb2_le
-  -- Cancel `(u^(m/2))^2 * (B / N)^2` from `hCS`!
+  -- Cancel `(u^(m/2))^2 * (B / N)^2` from `hCS`.
   rw [hI_AF, Complex.norm_real, Real.norm_eq_abs, sq_abs, hI_AA] at hCS
   have hD_nn : 0 ≤ gaussD M.volMeasure M.basePoint M.vol d X.1 t := by
     have : 0 ≤ u ^ ((m : ℝ) / 2) * (gaussD M.volMeasure M.basePoint M.vol d X.1 t / (N : ℝ)) := by
@@ -1449,7 +1426,7 @@ private lemma bochner_cauchy_schwarz_smooth {d m N : ℕ} (M : HomogeneousManifo
   rw [hlhs_eq, hrhs_eq] at hCS2
   exact le_of_mul_le_mul_left hCS2 hfactor_pos
 
-/-- Target 07 Part 1 (Theorem 1.1(1), Lemma 6.1): macroscopic uniform distribution of every
+/-- Theorem 1.1 (1): uniform distribution of every
 near-optimal sequence `(X N)` on `M`. -/
 theorem t07_part1_equidistribution (d m : ℕ) (Λ : UnitLattice d) (M : HomogeneousManifold d m)
     (X : ∀ N : ℕ, Config M.carrier N)
@@ -1473,8 +1450,8 @@ theorem t07_part1_equidistribution (d m : ℕ) (Λ : UnitLattice d) (M : Homogen
   have hf2_nn : 0 ≤ ∫ y, (f y) ^ 2 ∂M.probMeasure := integral_nonneg fun _ => sq_nonneg _
   rw [Metric.tendsto_atTop]
   intro ε hε
-  -- Step 1: Choose small `t > 0` so `(t^(d/2) * Θ_Λ(t) - 1) * ∫ f^2 < (ε / 4)^2`!
-  -- By Poisson summation, `t^(d/2) * Θ_Λ(t) - 1 = Θ_{Λ^*}(t⁻¹) - 1 → 0` as `t ↓ 0`!
+  -- Step 1: Choose small `t > 0` so `(t^(d/2) * Θ_Λ(t) - 1) * ∫ f^2 < (ε / 4)^2`.
+  -- By Poisson summation, `t^(d/2) * Θ_Λ(t) - 1 = Θ_{Λ^*}(t⁻¹) - 1 → 0` as `t ↓ 0`.
   have hdual_lim : Tendsto (fun k : ℕ => Λ.dual.thetaSeries ((k : ℝ) + 1) - 1) atTop (nhds 0) := by
     rcases unitLattice_theta_sub_one_exp_decay Λ.dual with ⟨A₀, γ, hA₀, hγ, hdec⟩
     refine squeeze_zero (fun k => unitLattice_theta_sub_one_nonneg Λ.dual (by positivity))
@@ -1501,12 +1478,12 @@ theorem t07_part1_equidistribution (d m : ℕ) (Λ : UnitLattice d) (M : Homogen
     have h1 := hk₀ k₀ le_rfl
     rw [Real.dist_eq, sub_zero, abs_of_nonneg (unitLattice_theta_sub_one_nonneg Λ.dual (by positivity))] at h1
     exact h1
-  -- Step 2: Uniform continuity of `f` on compact `M.carrier` gives `δ > 0` for `ε / 4`!
+  -- Step 2: Uniform continuity of `f` on compact `M.carrier` gives `δ > 0` for `ε / 4`.
   have hunif := M.isCompact.uniformContinuousOn_of_continuous hf.continuousOn
   rw [Metric.uniformContinuousOn_iff] at hunif
   rcases hunif (ε / 4) (by linarith) with ⟨δ, hδ_pos, hδ⟩
   -- Step 3: As `N → ∞`:
-  -- (a) `gaussD(X N, t) / gaussB(t) → t^(d/2) * Θ_Λ(t) - 1 < target / 2`, so eventually `< target`!
+  -- (a) `gaussD(X N, t) / gaussB(t) → t^(d/2) * Θ_Λ(t) - 1 < target / 2`, so eventually `< target`.
   have hB_lim : Tendsto (fun N : ℕ => gaussB M.volMeasure M.basePoint M.vol d N t)
       atTop (nhds (t ^ (-(d : ℝ) / 2))) := gaussB_tendsto_pointwise M hd ht_pos
   have hD_lim : Tendsto (fun N : ℕ => gaussD M.volMeasure M.basePoint M.vol d (X N).1 t)
@@ -1526,11 +1503,11 @@ theorem t07_part1_equidistribution (d m : ℕ) (Λ : UnitLattice d) (M : Homogen
       gaussD M.volMeasure M.basePoint M.vol d (X N).1 t /
         gaussB M.volMeasure M.basePoint M.vol d N t < target :=
     hratio_lim.eventually (Iio_mem_nhds (by linarith))
-  -- (b) Gaussian tail error `2 * Mf * (N / gaussB(t)) * exp(-π t R^2 δ^2) → 0` as `N → ∞`!
+  -- (b) Gaussian tail error `2 * Mf * (N / gaussB(t)) * exp(-π t R^2 δ^2) → 0` as `N → ∞`.
   have htail_lim : Tendsto (fun N : ℕ =>
       (2 * Mf * (N : ℝ) / gaussB M.volMeasure M.basePoint M.vol d N t) *
         Real.exp (-Real.pi * t * (microScale M.vol d N * δ) ^ 2)) atTop (nhds 0) := by
-    -- `exp(-c R^2) ≤ (d! / c^d) * R^(-2d) = C / N^2`, so `N * exp(-c R^2) ≤ C / N → 0`!
+    -- `exp(-c R^2) ≤ (d. / c^d) * R^(-2d) = C / N^2`, so `N * exp(-c R^2) ≤ C / N → 0`.
     let c : ℝ := Real.pi * t * δ ^ 2
     have hc_pos : 0 < c := by dsimp [c]; positivity
     have hN_exp_zero : Tendsto (fun N : ℕ => (N : ℝ) * Real.exp (-Real.pi * t * (microScale M.vol d N * δ) ^ 2))
@@ -1579,7 +1556,7 @@ theorem t07_part1_equidistribution (d m : ℕ) (Λ : UnitLattice d) (M : Homogen
   let B : ℝ := gaussB M.volMeasure M.basePoint M.vol d N t
   let fSmooth : Euc m → ℝ := fun x =>
     (1 / B) * (((N : ℝ) / M.vol) * ∫ y, Real.exp (-Real.pi * t * (R * ‖x - y‖) ^ 2) * f y ∂M.volMeasure)
-  -- Uniform smoothing bound `|fSmooth x - f x| ≤ ε / 2` for every `x ∈ M.carrier`!
+  -- Uniform smoothing bound `|fSmooth x - f x| ≤ ε / 2` for every `x ∈ M.carrier`.
   have hsmooth_unif : ∀ x ∈ M.carrier, |fSmooth x - f x| ≤ ε / 2 := by
     intro x hx
     have hrow : ((N : ℝ) / M.vol) * (∫ y, Real.exp (-Real.pi * t * (R * ‖x - y‖) ^ 2) ∂M.volMeasure) = B := by
@@ -1670,7 +1647,7 @@ theorem t07_part1_equidistribution (d m : ℕ) (Λ : UnitLattice d) (M : Homogen
         field_simp [hB_pos.ne', M.vol_pos.ne']
       rw [mul_add, h1, h2]
     rw [mul_assoc] at hmul; linarith [hmul, hrhs_rew, htail]
-  -- Apply Bochner Cauchy--Schwarz to `fSmooth`!
+  -- Apply Bochner Cauchy--Schwarz to `fSmooth`.
   have hCS := bochner_cauchy_schwarz_smooth M (X N) hN2 ht_pos f hf
   have hsmooth_diff : |(1 / (N : ℝ)) * (∑ i : Fin N, fSmooth ((X N).1 i)) - ∫ y, f y ∂M.probMeasure| < ε / 4 := by
     have hsq_lt : ((1 / (N : ℝ)) * (∑ i : Fin N, fSmooth ((X N).1 i)) - ∫ y, f y ∂M.probMeasure) ^ 2 < (ε / 4) ^ 2 := by
@@ -1680,7 +1657,7 @@ theorem t07_part1_equidistribution (d m : ℕ) (Λ : UnitLattice d) (M : Homogen
         _ = (ε / 4) ^ 2 := by dsimp [target]; field_simp [(by positivity : (∫ y, (f y) ^ 2 ∂M.probMeasure) + 1 ≠ 0)]
     nlinarith [sq_abs ((1 / (N : ℝ)) * (∑ i : Fin N, fSmooth ((X N).1 i)) - ∫ y, f y ∂M.probMeasure),
       abs_nonneg ((1 / (N : ℝ)) * (∑ i : Fin N, fSmooth ((X N).1 i)) - ∫ y, f y ∂M.probMeasure)]
-  -- Triangle inequality!
+  -- Triangle inequality.
   have havg_diff : |(1 / (N : ℝ)) * (∑ i : Fin N, f ((X N).1 i)) -
       (1 / (N : ℝ)) * (∑ i : Fin N, fSmooth ((X N).1 i))| ≤ ε / 2 := by
     rw [← mul_sub, ← Finset.sum_sub_distrib, abs_mul, abs_of_pos (one_div_pos.mpr hN_pos)]
@@ -1697,41 +1674,5 @@ theorem t07_part1_equidistribution (d m : ℕ) (Λ : UnitLattice d) (M : Homogen
     ((1 / (N : ℝ)) * (∑ i : Fin N, fSmooth ((X N).1 i)) - ∫ y, f y ∂M.probMeasure)
   rw [sub_add_sub_cancel] at htri
   linarith
-
-/-- Target 07 (Theorem 1.1(1), Lemma 6.1, Lemma 6.3 algebraic rigidity & `d = 2` uniqueness,
-and Lemma 6.4). -/
-theorem t07_macroscopic_equidistribution_and_even_lattice_rigidity :
-    (∀ (d m : ℕ) (Λ : UnitLattice d) (M : HomogeneousManifold d m)
-      (X : ∀ N : ℕ, Config M.carrier N),
-      IsMagicLattice d Λ → GaussianUniversalOptimality Λ → NearOptimalAny M.carrier d X →
-      ∀ f : Euc m → ℝ, Continuous f →
-        Tendsto
-          (fun N : ℕ => (1 / (N : ℝ)) * ∑ i : Fin N, f ((X N).1 i))
-          atTop
-          (nhds (∫ x, f x ∂M.probMeasure))) ∧
-    (∀ (a b c : ℤ), Even a → Even c → 0 < a → a ≤ c → 2 * |b| ≤ a → a * c - b ^ 2 = 3 →
-      a = 2 ∧ (b = 1 ∨ b = -1) ∧ c = 2) ∧
-    (∀ (L : UnitLattice 2),
-      (∀ n : Fin 2 → ℤ, ∃ k : ℤ, ‖evenScale 2 • L.point n‖ ^ 2 = 2 * (k : ℝ)) →
-      L.IsIsometric triangularLattice) ∧
-    (∀ (d : ℕ) (B : Matrix (Fin d) (Fin d) ℝ),
-      MagicDim d → B.det ≠ 0 →
-      (∀ j : Fin d, ∃ k : ℤ,
-        ‖evenScale d • (EuclideanSpace.equiv (Fin d) ℝ).symm (fun i => B i j)‖ ^ 2 =
-          2 * (k : ℝ)) →
-      (∀ j₁ j₂ : Fin d, ∃ k : ℤ,
-        @inner ℝ _ _
-          (evenScale d • (EuclideanSpace.equiv (Fin d) ℝ).symm (fun i => B i j₁))
-          (evenScale d • (EuclideanSpace.equiv (Fin d) ℝ).symm (fun i => B i j₂)) =
-          (k : ℝ)) →
-      (1 : ℝ) ≤ |B.det|) ∧
-    (∀ (d : ℕ) (Λ : UnitLattice d) (Ω : Type) [MeasurableSpace Ω] (μ : Measure Ω)
-      [IsProbabilityMeasure μ] (L : Ω → UnitLattice d) (t : ℝ),
-      (d = 8 ∨ d = 24) → IsMagicLattice d Λ → GaussianPeriodicUniqueness Λ → 0 < t →
-      Integrable (fun ω => (L ω).thetaSeries t) μ →
-      (∫ ω, (L ω).thetaSeries t ∂μ) ≤ Λ.thetaSeries t →
-      ∀ᵐ ω ∂μ, (L ω).IsIsometric Λ) :=
-  ⟨t07_part1_equidistribution, t07_part2_binary_quad_reduction, t07_part3_dim2_uniqueness,
-    t07_part4_even_integral_covolume, t07_part5_identify_lattice⟩
 
 end SphericalCrystallization

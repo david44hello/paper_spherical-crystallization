@@ -8,6 +8,8 @@ public import SphericalCrystallization.Theorems.T06_FlatCubeModel
 public import SphericalCrystallization.Theorems.T06_RandomCube
 public import SphericalCrystallization.Theorems.T06_FlatCubeBounds
 
+/-! # Gaussian sums over the random set in a cube, for large `t` and for large cubes -/
+
 @[expose] public section
 
 namespace SphericalCrystallization
@@ -15,7 +17,7 @@ namespace SphericalCrystallization
 open scoped BigOperators Topology ENNReal Matrix Classical
 open MeasureTheory Filter
 
-/-! ### Part 1: Lattice theta tail decay and 1D background Gaussian integral `I1D` -/
+/-! ### Lattice theta tail decay and 1D background Gaussian integral `I1D` -/
 
 /-- Minimum nonzero vector norm and uniform exponential decay of `Λ.thetaSeries u - 1` for `u ≥ 4/9`. -/
 lemma unitLattice_min_norm_pos {d : ℕ} (Λ : UnitLattice d) (_hd : 1 ≤ d) :
@@ -86,7 +88,7 @@ lemma unitLattice_theta_sub_one_le_rpow {d : ℕ} (Λ : UnitLattice d) (hd : 2 �
     exact tsum_nonneg fun n => by split_ifs <;> positivity
   let c : ℝ := Real.pi * r₀ ^ 2
   have hc_pos : 0 < c := by positivity
-  -- `exp(-c * u) ≤ (d! / c^d) * u^(-d) ≤ C₀ * u^(-d/2)` for `u ≥ 4/9`
+  -- `exp(-c * u) ≤ (d. / c^d) * u^(-d) ≤ C₀ * u^(-d/2)` for `u ≥ 4/9`
   let C : ℝ := (A + 1) * Real.exp (c * (4 / 9)) * ((Nat.factorial d : ℝ) / c ^ d) * (9 / 4 : ℝ) ^ ((d : ℝ) / 2)
   have hC_pos : 0 < C := by
     have hfac : (0 : ℝ) < (Nat.factorial d : ℝ) := by exact_mod_cast Nat.factorial_pos d
@@ -346,7 +348,7 @@ lemma tendsto_I1D_atTop {u : ℝ} (hu : 0 < u) :
     linarith
   · linarith
 
-/-! ### Part 2: `I_flat` factorization, `S_flat` pair-class bounds, continuity, and `L → ∞` limit (Lemma 5.5(2)--(3)) -/
+/-! ### `I_flat` factorization, `S_flat` pair-class bounds, continuity, and `L → ∞` limit -/
 
 namespace FlatCubeParams
 
@@ -1079,7 +1081,7 @@ private lemma S_flat_T3_le {u : ℝ} (hu : 0 < u) :
     _ = (9 * P.C₁ ^ 2 * (Real.log (2 * (P.L : ℝ))) ^ (2 * d) / (P.L : ℝ) ^ (2 * d)) * u ^ (-(d : ℝ) / 2) := by
         rw [two_mul d, pow_add]; ring
 
-/-- Exact pair-class bounds for `S_flat u` (`u > 0`, eqs. 5.28--5.30):
+/-- Exact pair-class bounds for `S_flat u` (`u > 0`):
 1. `S_flat u = S_lat + 2 * S_cross + S_add` where:
    - `S_lat = P.rho * ∑' w : Fin d → ℤ, if w = 0 then 0 else (∏ r, max (1 - |P.alpha * (P.Γ.point w) r| / L) 0) * exp(-π u ‖P.alpha • P.Γ.point w‖^2)`
    - `0 ≤ 2 * S_cross ≤ (6 * C_1 * (log(2L))^d / L^d) * u^(-d/2)`
@@ -1170,7 +1172,7 @@ theorem S_flat_pair_class_bounds {u : ℝ} (hu : 0 < u) :
   rw [hS_split, hT1_eq]
   exact ⟨by linarith, by linarith⟩
 
-/-- Lemma 5.5(2) (eq. 5.25): uniform large-`t` domination independent of `ε ∈ (0, 1/2)` and `L ≥ L₀`. -/
+/-- A bound for large `t` that is independent of `ε ∈ (0, 1/2)` and `L ≥ L₀`. -/
 theorem large_t_uniform_bounds {d : ℕ} (Γ : UnitLattice d) (hd : 2 ≤ d) :
     ∃ C₄ : ℝ, 0 < C₄ ∧
       ∀ (P : FlatCubeParams d), P.Γ = Γ →
@@ -1353,7 +1355,7 @@ lemma exists_flatCubeParams_family {d : ℕ} (hd : 2 ≤ d) (Γ : UnitLattice d)
   linarith [show 2 * C₁ * ((Real.log (2 * (L : ℝ))) ^ d / (L : ℝ) ^ d) =
       2 * C₁ * (Real.log (2 * (L : ℝ))) ^ d / (L : ℝ) ^ d by ring]
 
-/-- Lemma 5.5(3) (eq. 5.26): for every fixed `t > 0`,
+/-- For every fixed `t > 0`,
 `D_{L,Γ}^{flat}(t) → Θ_Γ(t) - t^(-d/2)` as `L → ∞`. -/
 theorem D_flat_tendsto_theta {d : ℕ} (hd : 2 ≤ d) (Γ : UnitLattice d) (C₁ : ℝ) (_hC₁ : 0 < C₁)
     (L₀ : ℕ) (P : ∀ L : ℕ, L₀ ≤ L → FlatCubeParams d)

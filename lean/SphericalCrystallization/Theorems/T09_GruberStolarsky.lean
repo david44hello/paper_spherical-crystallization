@@ -5,6 +5,8 @@ public import SphericalCrystallization.Core.Basic
 public import SphericalCrystallization.Theorems.Prelude
 public import SphericalCrystallization.Theorems.T08_LocalCrystallization
 
+/-! # Regular hexagons (Corollary 5.8) and the spherical cap discrepancy (Lemma D.1) -/
+
 @[expose] public section
 
 namespace SphericalCrystallization
@@ -12,41 +14,7 @@ namespace SphericalCrystallization
 open scoped BigOperators Topology ENNReal Matrix Classical
 open MeasureTheory Filter
 
-/-! ### Part 2: Gruber spacing on `S^2` (eq. 6.23) -/
-
-theorem t09_part2_gruberSpacing (N : ℕ) :
-    gruberSpacing (4 * Real.pi) N = Real.sqrt (8 * Real.pi / (Real.sqrt 3 * (N : ℝ))) := by
-  unfold gruberSpacing
-  congr 1
-  ring
-
-/-! ### Part 3: Spherical geodesic vs. chordal distance on `S^2` (eq. 6.25) -/
-
-theorem t09_part3_spherical_geod (x y : Euc 3)
-    (hx : x ∈ unitSphere 2) (hy : y ∈ unitSphere 2) :
-    Real.arccos (@inner ℝ _ _ x y) = 2 * Real.arcsin (‖x - y‖ / 2) := by
-  have hnx : ‖x‖ = 1 := by simpa [unitSphere, Metric.mem_sphere, dist_zero_right] using hx
-  have hny : ‖y‖ = 1 := by simpa [unitSphere, Metric.mem_sphere, dist_zero_right] using hy
-  have hdiff_sq : ‖x - y‖ ^ 2 = 2 - 2 * @inner ℝ _ _ x y := by
-    rw [norm_sub_sq_real, hnx, hny]; ring
-  have hdiff_nn : 0 ≤ ‖x - y‖ / 2 := by positivity
-  have hdiff_le1 : ‖x - y‖ / 2 ≤ 1 := by
-    have htri : ‖x - y‖ ≤ ‖x‖ + ‖y‖ := norm_sub_le x y
-    linarith
-  let θ : ℝ := Real.arcsin (‖x - y‖ / 2)
-  have hθ_nn : 0 ≤ θ := Real.arcsin_nonneg.mpr hdiff_nn
-  have hθ_le : θ ≤ Real.pi / 2 := Real.arcsin_le_pi_div_two _
-  have hsin : Real.sin θ = ‖x - y‖ / 2 := Real.sin_arcsin (by linarith) hdiff_le1
-  have hcos : Real.cos (2 * θ) = @inner ℝ _ _ x y := by
-    rw [Real.cos_two_mul', hsin]
-    have h1 : Real.cos θ ^ 2 = 1 - (‖x - y‖ / 2) ^ 2 := by
-      have := Real.sin_sq_add_cos_sq θ
-      rw [hsin] at this; linarith
-    rw [h1]
-    linarith
-  rw [← hcos, Real.arccos_cos (by linarith) (by linarith)]
-
-/-! ### Part 4: Stolarsky's invariance principle on `S^d` (`d ≥ 2`, Lemma 6.6) -/
+/-! ### Stolarsky's invariance principle on `S^d` (`d ≥ 2`) -/
 
 /-- Householder reflection sending unit vector `a` to unit vector `b` in `ℝ^n`. -/
 private noncomputable def householderIsom {n : ℕ} (a b : Euc n)
@@ -997,7 +965,7 @@ theorem t09_part4_stolarsky (d : ℕ) (σ : Measure (Euc (d + 1))) [IsProbabilit
         (optRieszEnergy (unitSphere d) (-1) N - rieszEnergy (-1) X.1) := by
   have hae_sph : ∀ᵐ w ∂σ, w ∈ unitSphere d := by rwa [ae_iff]
   have hN_pos : (0 : ℝ) < (N : ℝ) := by exact_mod_cast (by omega : 0 < N)
-  -- First prove the Stolarsky identity for ANY `Y : Config (unitSphere d) N`
+  -- First prove the Stolarsky identity for every `Y : Config (unitSphere d) N`
   have hid : ∀ Y : Config (unitSphere d) N,
       l2CapDiscrepancySq d σ Y.1 =
         stolarskyKappa d * (contRieszEnergy σ (-1) - (1 / (N : ℝ) ^ 2) * rieszEnergy (-1) Y.1) := by
@@ -1428,13 +1396,13 @@ theorem t09_part4_stolarsky (d : ℕ) (σ : Measure (Euc (d + 1))) [IsProbabilit
   rw [hid X, hopt_eq]
   ring
 
-/-! ### Part 5: `L^2` cap discrepancy optimality implies `s = -1` Riesz near-optimality -/
+/-! ### `L^2` cap discrepancy optimality implies `s = -1` Riesz near-optimality -/
 
+/-- On the unit sphere `S^d`, `d ∈ {2, 8, 24}`, with a rotation invariant measure: sets of points with nearly optimal cap
+discrepancy, (5.13), are near-optimal for `s = -1`. -/
 theorem t09_part5_discrepancy_to_near_optimal (d : ℕ) (Λ : UnitLattice d)
     (M : HomogeneousManifold d (d + 1)) (X : ∀ N : ℕ, Config M.carrier N)
-    (hmag : IsMagicLattice d Λ) (_huo : GaussianUniversalOptimality Λ)
-    (_huniq : d ≠ 2 → GaussianPeriodicUniqueness Λ)
-    (hcarrier : M.carrier = unitSphere d)
+    (hmag : IsMagicLattice d Λ) (hcarrier : M.carrier = unitSphere d)
     (hrot : ∀ U : Euc (d + 1) ≃ₗᵢ[ℝ] Euc (d + 1), Measure.map U M.probMeasure = M.probMeasure)
     (htend : Tendsto
       (fun N : ℕ =>
@@ -1508,7 +1476,7 @@ theorem t09_part5_discrepancy_to_near_optimal (d : ℕ) (Λ : UnitLattice d)
           (N : ℝ) ^ (1 + (-1 : ℝ) / (d : ℝ)) := by
           rw [hexp, ← div_eq_mul_inv]
 
-/-! ### Part 1: Gruber's hexagonal crystallization from Target 08 (Corollary 6.8, eqs. 1.9, 6.24) -/
+/-! ### Gruber's hexagonal crystallization from local crystallization -/
 
 private lemma hexMinDist_pos : 0 < hexMinDist := by
   unfold hexMinDist
@@ -1647,7 +1615,7 @@ private lemma tendsto_microScale_atTop (A : ℝ) (hA : 0 < A) :
     _ = Real.sqrt ((max b 0) ^ 2) := (Real.sqrt_sq (le_max_right _ _)).symm
     _ ≤ Real.sqrt ((N : ℝ) / A) := Real.sqrt_le_sqrt hdiv
 
-/-- Target 09 Part 1 from Target 08's local `A_2` crystallization on a 2-manifold. -/
+/-- Corollary 5.8 from the local crystallization on a surface. -/
 theorem t09_part1_of_t08 (m : ℕ) (M : HomogeneousManifold 2 m) (X : ∀ N : ℕ, Config M.carrier N)
     (ht08 :
       ∃ (T δ : ℕ → ℝ) (E : ∀ N : ℕ, Finset (Fin N)),
@@ -2126,48 +2094,5 @@ theorem t09_part1_of_t08 (m : ℕ) (M : HomogeneousManifold 2 m) (X : ∀ N : �
         have h1 := (abs_le.mp hr.2.2).2
         have hε_mul : ε N * σ < (1 / 20 : ℝ) * σ := mul_lt_mul_of_pos_right hε_lt hσ_pos
         linarith
-
-/-- Target 09 (Theorem 1.1(3)--(4), Lemma 6.6, and Corollary 6.8, eqs. (1.9), (6.19)--(6.25)). -/
-theorem t09_gruber_hexagonal_conjecture_and_stolarsky_discrepancy :
-    (∀ (m : ℕ) (M : HomogeneousManifold 2 m) (X : ∀ N : ℕ, Config M.carrier N),
-      GaussianUniversalOptimality triangularLattice → NearOptimalAny M.carrier 2 X →
-      ∃ (ε : ℕ → ℝ) (E : ∀ N : ℕ, Finset (Fin N)),
-        Tendsto ε atTop (nhds 0) ∧ (∀ N : ℕ, 0 < ε N) ∧
-        Tendsto (fun N : ℕ => ((E N).card : ℝ) / (N : ℝ)) atTop (nhds 0) ∧
-        ∀ᶠ N : ℕ in atTop, ∀ i : Fin N, i ∉ E N →
-          IsGruberGoodPair M.geodDist (fun x y => ‖x - y‖) (X N).1
-            (gruberSpacing M.vol N) (ε N) i) ∧
-    (∀ (N : ℕ), gruberSpacing (4 * Real.pi) N = Real.sqrt (8 * Real.pi / (Real.sqrt 3 * (N : ℝ)))) ∧
-    (∀ x y : Euc 3, x ∈ unitSphere 2 → y ∈ unitSphere 2 →
-      Real.arccos (@inner ℝ _ _ x y) = 2 * Real.arcsin (‖x - y‖ / 2)) ∧
-    (∀ (d : ℕ) (σ : Measure (Euc (d + 1))) [IsProbabilityMeasure σ],
-      2 ≤ d → σ (unitSphere d)ᶜ = 0 →
-      (∀ U : Euc (d + 1) ≃ₗᵢ[ℝ] Euc (d + 1), Measure.map U σ = σ) →
-      (∀ (N : ℕ) (X : Config (unitSphere d) N), 2 ≤ N →
-        l2CapDiscrepancySq d σ X.1 =
-          stolarskyKappa d * (contRieszEnergy σ (-1) - (1 / (N : ℝ) ^ 2) * rieszEnergy (-1) X.1) ∧
-        l2CapDiscrepancySq d σ X.1 - optL2CapDiscrepancySq d σ N =
-          (stolarskyKappa d / (N : ℝ) ^ 2) *
-            (optRieszEnergy (unitSphere d) (-1) N - rieszEnergy (-1) X.1))) ∧
-    (∀ (d : ℕ) (Λ : UnitLattice d) (M : HomogeneousManifold d (d + 1))
-      (X : ∀ N : ℕ, Config M.carrier N),
-      IsMagicLattice d Λ → GaussianUniversalOptimality Λ →
-      (d ≠ 2 → GaussianPeriodicUniqueness Λ) →
-      M.carrier = unitSphere d →
-      (∀ U : Euc (d + 1) ≃ₗᵢ[ℝ] Euc (d + 1), Measure.map U M.probMeasure = M.probMeasure) →
-      Tendsto
-        (fun N : ℕ =>
-          (l2CapDiscrepancySq d M.probMeasure (X N).1 -
-            optL2CapDiscrepancySq d M.probMeasure N) * (N : ℝ) ^ (1 + 1 / (d : ℝ)))
-        atTop (nhds 0) →
-      NearOptimalRiesz M.carrier d (-1) X) :=
-  ⟨fun m M X huo hnear =>
-      t09_part1_of_t08 m M X
-        (t08_universal_local_lattice_crystallization 2 m triangularLattice M X rfl huo
-          (fun h => absurd rfl h) hnear),
-    t09_part2_gruberSpacing,
-    t09_part3_spherical_geod,
-    t09_part4_stolarsky,
-    t09_part5_discrepancy_to_near_optimal⟩
 
 end SphericalCrystallization

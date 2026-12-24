@@ -8,6 +8,8 @@ public import SphericalCrystallization.Theorems.T05_DualFloorBoxDisc
 public import SphericalCrystallization.Theorems.T06_RandomTiling
 public import SphericalCrystallization.Theorems.T06_LatticeContinuity
 
+/-! # The optimal energy for `-2 < s < d` and for the logarithm -/
+
 @[expose] public section
 
 namespace SphericalCrystallization
@@ -15,7 +17,7 @@ namespace SphericalCrystallization
 open scoped BigOperators Topology ENNReal Matrix Classical
 open MeasureTheory Filter
 
-/-! ### Part 1: Exact 1D integration-by-parts identity for atomic minus Lebesgue signed measure (eq. 5.19 base) -/
+/-! ### Exact 1D integration-by-parts identity for atomic minus Lebesgue signed measure -/
 
 theorem t06_part1_box_ibp_1d (a b : ℝ) (f f' : ℝ → ℝ) (P : Finset ℝ)
     (hab : a ≤ b) (hP : ∀ p ∈ P, p ∈ Set.Icc a b)
@@ -109,7 +111,7 @@ theorem t06_part1_box_ibp_1d (a b : ℝ) (f f' : ℝ → ℝ) (P : Finset ℝ)
   rw [hatomic, hlebesgue, hsub_int]
   ring
 
-/-! ### Part 2: First-moment helpers and residual Mellin integrals -/
+/-! ### First-moment helpers and residual Mellin integrals -/
 
 /-- First-moment upper bound on a probability space: if `f` is integrable and `∫ f ∂μ ≤ B`,
 then there exists a valid `ω` with `f ω ≤ B`. -/
@@ -260,7 +262,7 @@ lemma residual_mellin_bound_log {a : ℝ} (ha : 0 ≤ a) :
         rw [integral_const_mul, (integral_Ioc_zero_one_rpow (by norm_num : (-1 : ℝ) < -(1 : ℝ) / 2)).2]
         ring
 
-/-! ### Part 3: Upper bounds in all three regimes (`0 < s < d`, `-2 < s < 0`, `log`) via `exists_tiling_random_config` -/
+/-! ### Upper bounds in all three regimes (`0 < s < d`, `-2 < s < 0`, `log`) via `exists_tiling_random_config` -/
 
 /-- Subcritical (`0 < s < d`) asymptotic upper bound on `optRieszEnergy M.carrier s N`. -/
 lemma optRiesz_upper_subcrit {d m : ℕ} (Λ : UnitLattice d) (M : HomogeneousManifold d m)
@@ -270,7 +272,7 @@ lemma optRiesz_upper_subcrit {d m : ℕ} (Λ : UnitLattice d) (M : HomogeneousMa
         (M.vol ^ (-s / (d : ℝ)) * (N : ℝ) ^ (1 + s / (d : ℝ))) ≤ Λ.epsteinZeta s + η := by
   have hd_pos : 0 < d := by omega
   have hK_pos : 0 < mellinK (s / 2) := div_pos (Real.rpow_pos_of_pos Real.pi_pos _) (Real.Gamma_pos_of_pos (by linarith))
-  -- Step 4: pick `T05` lattice `Γ` with `|Γ.epsteinZeta s - Λ.epsteinZeta s| < η / 4`
+  -- Step 4: pick a lattice `Γ` with `|Γ.epsteinZeta s - Λ.epsteinZeta s| < η / 4`
   rcases exists_t05_lattice_epstein_close hd Λ s hs0.ne' hsd.ne (η / 4) (by linarith) with
     ⟨Γ, cΓ, C₁, hcΓ, hC₁, hfloor, hdisc, hZ_close, _⟩
   -- Step 3: pick `L ≥ L₀` with `mellinK(s/2) * ∫ t^(s/2 - 1) (D_flat_L - 1) < Γ.epsteinZeta s + η / 4`
@@ -398,7 +400,7 @@ lemma optRiesz_upper_subcrit {d m : ℕ} (Λ : UnitLattice d) (M : HomogeneousMa
   let R : ℝ := microScale M.vol d N
   have hR_pos : 0 < R := microScale_pos M.vol_pos (by omega)
   rcases hrand N hN with ⟨hR1, Ω, _, μ, _, X, K, m_res, diam, hKm, hm_res_bd, _, _, hX_meas, hX_valid, hExp_D⟩
-  -- Apply Tonelli to `rieszEnergy s (X ω)`!
+  -- Apply Tonelli to `rieszEnergy s (X ω)`.
   have hscale_pos : 0 < M.vol ^ (-s / (d : ℝ)) * (N : ℝ) ^ (1 + s / (d : ℝ)) := by
     have := M.vol_pos; positivity
   let cFac : ℝ := M.vol ^ (-s / (d : ℝ)) * (N : ℝ) ^ (1 + s / (d : ℝ)) * mellinK (s / 2)
@@ -427,7 +429,7 @@ lemma optRiesz_upper_subcrit {d m : ℕ} (Λ : UnitLattice d) (M : HomogeneousMa
     exact IntegrableOn.congr_fun (hchg.const_mul _) (fun t ht => (hrew t ht).symm) measurableSet_Ioi
   have hB_eq : contRieszEnergy M.probMeasure s * (N : ℝ) ^ 2 =
       cFac * ∫ t in Set.Ioi (0 : ℝ), t ^ (s / 2 - 1) * gaussB M.volMeasure M.basePoint M.vol d N t := by
-    -- Pick any `X₀ : Config M.carrier N` from `hX_valid` and subtract `rieszEnergy_mellin_pos` and `rieszEnergy_mellin_subcrit`!
+    -- Pick any `X₀ : Config M.carrier N` from `hX_valid` and subtract `rieszEnergy_mellin_pos` and `rieszEnergy_mellin_subcrit`.
     rcases hX_valid.exists with ⟨ω₀, hω₀⟩
     let X₀ : Config M.carrier N := ⟨X ω₀, hω₀⟩
     have h1 := rieszEnergy_mellin_pos M X₀ hN2 hs0
@@ -441,7 +443,7 @@ lemma optRiesz_upper_subcrit {d m : ℕ} (Λ : UnitLattice d) (M : HomogeneousMa
     have hmul := congrArg (cFac * ·) hsub
     dsimp [cFac] at hmul ⊢
     linarith [h1.2, h2, hmul]
-  -- Pointwise upper bound on `E[gaussD t] - 1`: `E[gaussD t] - 1 ≤ (K L^d / N) * (U ε t - 1)` for ALL `t > 0`!
+  -- Pointwise upper bound on `E[gaussD t] - 1`: `E[gaussD t] - 1 ≤ (K L^d / N) * (U ε t - 1)` for all `t > 0`.
   let frac : ℝ := ((K * P.L ^ d : ℕ) : ℝ) / (N : ℝ)
   have hfrac_nn : 0 ≤ frac := by dsimp [frac]; positivity
   have hfrac_le1 : frac ≤ 1 := by
@@ -467,7 +469,7 @@ lemma optRiesz_upper_subcrit {d m : ℕ} (Λ : UnitLattice d) (M : HomogeneousMa
         · rw [min_eq_right hmin]; linarith [hb.2.2.1, hres_le]
       · linarith [hb.2.2.1, hres_le]
     linarith
-  -- Tonelli upper bound on `∫⁻ ω, ENNReal.ofReal (rieszEnergy s (X ω)) ∂μ`!
+  -- Tonelli upper bound on `∫⁻ ω, ENNReal.ofReal (rieszEnergy s (X ω)) ∂μ`.
   let F : Ω → ℝ → ℝ≥0∞ := fun ω t => ENNReal.ofReal (t ^ (s / 2 - 1) * (gaussH M.vol d (X ω) t - 1))
   have hF_meas : Measurable (Function.uncurry F) := by
     refine ENNReal.continuous_ofReal.measurable.comp ?_
@@ -571,7 +573,7 @@ lemma optRiesz_upper_subcrit {d m : ℕ} (Λ : UnitLattice d) (M : HomogeneousMa
     dsimp [gU]
     have h1 := mul_le_mul_of_nonneg_left (hED_sub1_le t ht) (Real.rpow_nonneg ht.le (s / 2 - 1))
     linarith
-  -- Deduce `Integrable (rieszEnergy s ∘ X) μ` and first-moment witness `ω`!
+  -- Deduce `Integrable (rieszEnergy s ∘ X) μ` and first-moment witness `ω`.
   rw [hLHS] at hswap
   have hlint_le : (∫⁻ ω, ENNReal.ofReal (rieszEnergy s (X ω)) ∂μ) ≤
       ENNReal.ofReal (contRieszEnergy M.probMeasure s * (N : ℝ) ^ 2 + cFac * (frac * I_U)) := by
@@ -615,7 +617,7 @@ lemma optRiesz_upper_subcrit {d m : ℕ} (Λ : UnitLattice d) (M : HomogeneousMa
     have h1 : optRieszEnergy M.carrier s N - contRieszEnergy M.probMeasure s * (N : ℝ) ^ 2 ≤
         cFac * (frac * I_U) := by linarith
     dsimp [cFac] at h1; linarith
-  -- Bound `frac * (mellinK(s/2) * I_U) ≤ mellinK(s/2) * I_U + η / 4`!
+  -- Bound `frac * (mellinK(s/2) * I_U) ≤ mellinK(s/2) * I_U + η / 4`.
   have h1mfrac : 1 - frac ≤ (C_res / M.vol) / R := by
     have h1 : 1 - frac = (m_res : ℝ) / (N : ℝ) := by
       dsimp [frac]; field_simp [hN_pos.ne']
@@ -669,7 +671,7 @@ lemma optRiesz_lower_neg {d m : ℕ} (Λ : UnitLattice d) (M : HomogeneousManifo
       nlinarith
     exact div_neg_of_pos_of_neg (Real.rpow_pos_of_pos Real.pi_pos _) hG_neg
   have hnegK_pos : 0 < -mellinK (s / 2) := neg_pos.mpr hK_neg
-  -- Step 4: pick `T05` lattice `Γ` within `η / 4`
+  -- Step 4: pick a lattice `Γ` within `η / 4`
   rcases exists_t05_lattice_epstein_close hd Λ s hs1.ne hsd (η / 4) (by linarith) with
     ⟨Γ, cΓ, C₁, hcΓ, hC₁, hfloor, hdisc, hZ_close, _⟩
   -- Step 3: pick `L ≥ L₀` within `η / 4`
@@ -808,7 +810,7 @@ lemma optRiesz_lower_neg {d m : ℕ} (Λ : UnitLattice d) (M : HomogeneousManifo
     have := M.vol_pos; positivity
   let cFac : ℝ := M.vol ^ (-s / (d : ℝ)) * (N : ℝ) ^ (1 + s / (d : ℝ)) * (-mellinK (s / 2))
   have hcFac_pos : 0 < cFac := mul_pos hscale_pos hnegK_pos
-  -- Tonelli on `N - gaussH(X ω, t) ≥ 0`!
+  -- Tonelli on `N - gaussH(X ω, t) ≥ 0`.
   have hN_sub_H_nn : ∀ (ω : Ω) (t : ℝ), 0 ≤ t → 0 ≤ (N : ℝ) - gaussH M.vol d (X ω) t := fun ω t ht => by
     rw [sub_gaussH M.vol d (X ω) t (by omega)]
     refine mul_nonneg (by positivity) (Finset.sum_nonneg fun i _ => Finset.sum_nonneg fun j _ => ?_)
@@ -914,7 +916,7 @@ lemma optRiesz_lower_neg {d m : ℕ} (Λ : UnitLattice d) (M : HomogeneousManifo
     rw [hrew] at hsub
     have hmul := congrArg (cFac * ·) hsub
     dsimp [cFac] at hH_eq hmul ⊢; linarith [h2, hH_eq, hmul]
-  -- Tonelli on `F ω t = ofReal (t^(s/2 - 1) * (N - gaussH(X ω, t)))`!
+  -- Tonelli on `F ω t = ofReal (t^(s/2 - 1) * (N - gaussH(X ω, t)))`.
   let F : Ω → ℝ → ℝ≥0∞ := fun ω t => ENNReal.ofReal (t ^ (s / 2 - 1) * ((N : ℝ) - gaussH M.vol d (X ω) t))
   have hF_meas : Measurable (Function.uncurry F) := by
     refine ENNReal.continuous_ofReal.measurable.comp ?_
@@ -944,7 +946,7 @@ lemma optRiesz_lower_neg {d m : ℕ} (Λ : UnitLattice d) (M : HomogeneousManifo
           · positivity
           · exact Real.rpow_le_rpow (norm_nonneg _) (hD_M _ (hmem i) _ (hmem j)) (by linarith)
       _ = (N : ℝ) ^ 2 * D_M ^ (-s) := by simp [Finset.sum_const, Fintype.card_fin, sq, mul_assoc]
-  -- Evaluate `∫ ω, rieszEnergy s (X ω) ∂μ` via `hswap`!
+  -- Evaluate `∫ ω, rieszEnergy s (X ω) ∂μ` via `hswap`.
   have hLHS : (∫⁻ ω, (∫⁻ t in Set.Ioi (0 : ℝ), F ω t) ∂μ) =
       ENNReal.ofReal (cFac⁻¹ * ∫ ω, rieszEnergy s (X ω) ∂μ) := by
     rw [← integral_const_mul, ofReal_integral_eq_lintegral_ofReal (hE_int.const_mul _)
@@ -977,7 +979,7 @@ lemma optRiesz_lower_neg {d m : ℕ} (Λ : UnitLattice d) (M : HomogeneousManifo
       (by filter_upwards [ae_restrict_mem measurableSet_Ioi] with t ht
           exact mul_nonneg (Real.rpow_nonneg ht.le _) (hN_sub_H_nn ω t ht.le))]
     congr 1; rw [hH_val]; field_simp [hcFac_pos.ne']
-  -- Lower bound `∫⁻ t in Ioi 0, ∫⁻ ω, F ω t ∂μ` using `E[gaussD t] ≤ frac * U ε t + residual(t)`!
+  -- Lower bound `∫⁻ t in Ioi 0, ∫⁻ ω, F ω t ∂μ` using `E[gaussD t] ≤ frac * U ε t + residual(t)`.
   let frac : ℝ := ((K * P.L ^ d : ℕ) : ℝ) / (N : ℝ)
   let Rsum : ℝ := (1 / (N : ℝ)) * ∑ j : Fin m_res,
     ((1 / (s / 2 + 1) + 1 / (-(s / 2))) * Real.pi ^ (-(s / 2)) * (R * diam j) ^ (-s))
@@ -1054,7 +1056,7 @@ lemma optRiesz_lower_neg {d m : ℕ} (Λ : UnitLattice d) (M : HomogeneousManifo
       have hres_rw : t ^ (s / 2 - 1) * ((1 / (N : ℝ)) * ∑ j : Fin m_res, min 1 (Real.pi * t * (R * diam j) ^ 2)) = resFn t := by
         dsimp [resFn]; rw [← mul_assoc, mul_comm (t ^ (s / 2 - 1)), mul_assoc, Finset.mul_sum]
       linarith
-    -- Compare `ENNReal.ofReal (∫ lowFn)` with `∫⁻ ofReal (...)` via `le_trans (ENNReal.ofReal_le_ofReal hlow_le)`!
+    -- Compare `ENNReal.ofReal (∫ lowFn)` with `∫⁻ ofReal (...)` via `le_trans (ENNReal.ofReal_le_ofReal hlow_le)`.
     have hED_int_pos : IntegrableOn (fun t : ℝ => t ^ (s / 2 - 1) *
         (((N : ℝ) - gaussB M.volMeasure M.basePoint M.vol d N t) -
           ∫ ω, gaussD M.volMeasure M.basePoint M.vol d (X ω) t ∂μ)) (Set.Ioi 0) volume := by
@@ -1104,7 +1106,7 @@ lemma optRiesz_lower_neg {d m : ℕ} (Λ : UnitLattice d) (M : HomogeneousManifo
     apply ENNReal.ofReal_le_ofReal
     refine hlow_le.trans (setIntegral_mono_on hlow_int hED_int_pos measurableSet_Ioi fun t ht => ?_)
     dsimp [lowFn]; linarith [hED_le_U t ht]
-  -- Extract the lower bound on `∫ ω, rieszEnergy s (X ω) ∂μ`!
+  -- Extract the lower bound on `∫ ω, rieszEnergy s (X ω) ∂μ`.
   rw [hLHS] at hswap
   have hE_exp_ge : contRieszEnergy M.probMeasure s * (N : ℝ) ^ 2 +
       M.vol ^ (-s / (d : ℝ)) * (N : ℝ) ^ (1 + s / (d : ℝ)) * (mellinK (s / 2) * (frac * I_U + Rsum)) ≤
@@ -1137,7 +1139,7 @@ lemma optRiesz_lower_neg {d m : ℕ} (Λ : UnitLattice d) (M : HomogeneousManifo
       (optRieszEnergy M.carrier s N - contRieszEnergy M.probMeasure s * (N : ℝ) ^ 2) /
         (M.vol ^ (-s / (d : ℝ)) * (N : ℝ) ^ (1 + s / (d : ℝ))) := by
     rw [le_div_iff₀ hscale_pos]; linarith
-  -- Bound the two error terms by `η / 8` each!
+  -- Bound the two error terms by `η / 8` each.
   have hfrac_le1 : frac ≤ 1 := by
     dsimp [frac]; rw [div_le_one hN_pos]; exact_mod_cast (by omega : K * P.L ^ d ≤ N)
   have h1mfrac : 1 - frac ≤ (C_res / M.vol) / R := by
@@ -1195,7 +1197,7 @@ lemma optLog_upper {d m : ℕ} (Λ : UnitLattice d) (M : HomogeneousManifold d m
         (Real.log M.vol / (d : ℝ)) * (N : ℝ)) / (N : ℝ) ≤ Λ.epsteinZetaDerivZero + η := by
   have hd_pos : 0 < d := by omega
   have hd2 : (2 : ℝ) ≤ (d : ℝ) := by exact_mod_cast hd
-  -- Step 4: pick `T05` lattice `Γ` within `η / 4` of `Λ.epsteinZetaDerivZero`
+  -- Step 4: pick a lattice `Γ` within `η / 4` of `Λ.epsteinZetaDerivZero`
   rcases exists_t05_lattice_epstein_close hd Λ 1 one_ne_zero (by linarith)
       (η / 4) (by linarith) with ⟨Γ, cΓ, C₁, hcΓ, hC₁, hfloor, hdisc, _, hZ'_close⟩
   -- Step 3: pick `L ≥ L₀` within `η / 4`
@@ -1346,8 +1348,8 @@ lemma optLog_upper {d m : ℕ} (Λ : UnitLattice d) (M : HomogeneousManifold d m
   let R : ℝ := microScale M.vol d N
   have hR_pos : 0 < R := microScale_pos M.vol_pos (by omega)
   rcases hrand N hN with ⟨hR1, Ω, _, μ, _, X, K, m_res, diam, hKm, hm_res_bd, hdiam_nn, hdiam_mom, hX_meas, hX_valid, hExp_D⟩
-  -- For any valid `ω`, `logEnergy (X ω) + N * (N - 1) * log (D_M + 1) ≥ 0`!
-  -- Better: split `logEnergy_mellin` integral into `Ioc 0 1` (bounded uniformly in `ω`!) and `Ioi 1` (Tonelli on `(gaussH - 1)/t ≥ 0`!).
+  -- For any valid `ω`, `logEnergy (X ω) + N * (N - 1) * log (D_M + 1) ≥ 0`.
+  -- Split the integral of `logEnergy_mellin` into `Ioc 0 1` (bounded uniformly in `ω`) and `Ioi 1` (Tonelli, since `(gaussH - 1)/t ≥ 0`).
   let frac : ℝ := ((K * P.L ^ d : ℕ) : ℝ) / (N : ℝ)
   have hfrac_nn : 0 ≤ frac := by dsimp [frac]; positivity
   have hfrac_le1 : frac ≤ 1 := by
@@ -1355,13 +1357,13 @@ lemma optLog_upper {d m : ℕ} (Λ : UnitLattice d) (M : HomogeneousManifold d m
   have hH_sub1_nn : ∀ (ω : Ω) (t : ℝ), 0 ≤ gaussH M.vol d (X ω) t - 1 := fun ω t => by
     rw [gaussH_sub_one M.vol d (X ω) t (by omega)]
     exact mul_nonneg (by positivity) (Finset.sum_nonneg fun _ _ => Finset.sum_nonneg fun _ _ => by split_ifs <;> positivity)
-  -- `Ioc 0 1` part of `(gaussD(X ω, t) - 1 + exp(-π t)) / t`: bounded uniformly in `(ω, t) ∈ Ω × (0, 1]`!
+  -- `Ioc 0 1` part of `(gaussD(X ω, t) - 1 + exp(-π t)) / t`: bounded uniformly in `(ω, t) ∈ Ω × (0, 1]`.
   let f01 : Ω → ℝ → ℝ := fun ω t => (gaussD M.volMeasure M.basePoint M.vol d (X ω) t - 1 + Real.exp (-Real.pi * t)) / t
   have hf01_bd : ∀ ω : Ω, (∀ i : Fin N, X ω i ∈ M.carrier) → ∀ t ∈ Set.Ioc (0 : ℝ) 1,
       |f01 ω t| ≤ Real.pi * ((N : ℝ) * (R * D_M) ^ 2 + (N : ℝ) * (R * D_M) ^ 2 + 1) := by
     intro ω hmem t ht
     have ht0 : 0 < t := ht.1
-    -- Write `gaussD - 1 + exp(-π t) = (gaussH - N) + (N - gaussB) + (exp(-π t) - 1)`!
+    -- Write `gaussD - 1 + exp(-π t) = (gaussH - N) + (N - gaussB) + (exp(-π t) - 1)`.
     have hH_diff : |gaussH M.vol d (X ω) t - (N : ℝ)| ≤ (N : ℝ) * Real.pi * t * (R * D_M) ^ 2 := by
       rw [abs_sub_comm, abs_of_nonneg (by
         rw [sub_gaussH M.vol d (X ω) t (by omega)]
@@ -1466,7 +1468,7 @@ lemma optLog_upper {d m : ℕ} (Λ : UnitLattice d) (M : HomogeneousManifold d m
         Measure.quasiMeasurePreserving_snd.ae (ae_restrict_mem measurableSet_Ioc)
       filter_upwards [hae1, hae2] with p hmem ht
       rw [Real.norm_eq_abs]; exact hf01_bd p.1 hmem p.2 ht
-  -- Fubini on `Ioc 0 1`!
+  -- Fubini on `Ioc 0 1`.
   have hExp_01 : (∫ ω, (∫ t in Set.Ioc (0 : ℝ) 1, f01 ω t) ∂μ) ≤
       frac * (∫ t in Set.Ioc (0 : ℝ) 1, t ^ (-1 : ℝ) * U ε t) +
       (1 / (N : ℝ)) * (∑ j : Fin m_res, 2 * Real.sqrt Real.pi * (R * diam j)) +
@@ -1527,7 +1529,7 @@ lemma optLog_upper {d m : ℕ} (Λ : UnitLattice d) (M : HomogeneousManifold d m
             rw [add_div, hU_rw, hres_rw]
     rw [integral_add hU01_add hh01, integral_add hU01_mul hres01_int, integral_const_mul] at hmono
     linarith
-  -- `Ioi 1` part via Tonelli on `F ω t = ENNReal.ofReal ((gaussH(X ω, t) - 1) / t)`!
+  -- `Ioi 1` part via Tonelli on `F ω t = ENNReal.ofReal ((gaussH(X ω, t) - 1) / t)`.
   obtain ⟨C₀, hC₀, _, hB_le⟩ := (t01_charts_row_integral_and_bochner.2.2.1 d m M hd).2.1
   have hB1i_int : IntegrableOn (fun t : ℝ => gaussB M.volMeasure M.basePoint M.vol d N t / t) (Set.Ioi 1) volume := by
     have hdom : IntegrableOn (fun t : ℝ => C₀ * t ^ (-(d : ℝ) / 2 - 1)) (Set.Ioi 1) volume :=
@@ -1634,7 +1636,7 @@ lemma optLog_upper {d m : ℕ} (Λ : UnitLattice d) (M : HomogeneousManifold d m
     have h1 := div_le_div_of_nonneg_right (hED_sub1_le_1i t ht) ht0.le
     have hrew : frac * (t⁻¹ * (U ε t - 1)) = frac * (U ε t - 1) / t := by ring
     linarith
-  -- Deduce `Integrable (fun ω => ∫ t in Ioi 1, (gaussH - 1)/t) μ` and combine with `Ioc 0 1`!
+  -- Deduce `Integrable (fun ω => ∫ t in Ioi 1, (gaussH - 1)/t) μ` and combine with `Ioc 0 1`.
   let H1i : Ω → ℝ := fun ω => ∫ t in Set.Ioi (1 : ℝ), (gaussH M.vol d (X ω) t - 1) / t
   have hH1i_ae_eq : ∀ᵐ ω ∂μ, (∫⁻ t in Set.Ioi (1 : ℝ), F1i ω t) = ENNReal.ofReal (H1i ω) := by
     filter_upwards [hX_valid] with ω hω
@@ -1675,7 +1677,7 @@ lemma optLog_upper {d m : ℕ} (Λ : UnitLattice d) (M : HomogeneousManifold d m
     have h2 := ENNReal.toReal_mono ENNReal.ofReal_ne_top h1
     rw [ENNReal.toReal_ofReal (integral_nonneg hH1i_nn), ENNReal.toReal_ofReal hRHS1i_le.1] at h2
     exact h2
-  -- Combine `Ioc 0 1` and `Ioi 1` into the normalized log energy functional `Lfn ω`!
+  -- Combine `Ioc 0 1` and `Ioi 1` into the normalized log energy functional `Lfn ω`.
   let Lfn : Ω → ℝ := fun ω =>
     (1 / 2 : ℝ) * ((∫ t in Set.Ioc (0 : ℝ) 1, f01 ω t) +
       (H1i ω - (∫ t in Set.Ioi (1 : ℝ), gaussB M.volMeasure M.basePoint M.vol d N t / t) +
@@ -1728,7 +1730,7 @@ lemma optLog_upper {d m : ℕ} (Λ : UnitLattice d) (M : HomogeneousManifold d m
         integral_add hH1i_sub (integrable_const _),
         integral_sub hH1i_int (integrable_const _), integral_const, integral_const,
         probReal_univ, one_smul, one_smul]
-    -- Bound the `1 - frac` error and residual `a = 1` error by `η / 8` each!
+    -- Bound the `1 - frac` error and residual `a = 1` error by `η / 8` each.
     have h1mfrac : 1 - frac ≤ (C_res / M.vol) / R := by
       have h1' : 1 - frac = (m_res : ℝ) / (N : ℝ) := by
         dsimp [frac]; field_simp [hN_pos.ne']
@@ -1795,8 +1797,10 @@ lemma optLog_upper {d m : ℕ} (Λ : UnitLattice d) (M : HomogeneousManifold d m
     rw [hω_eq]; exact div_le_div_of_nonneg_right (by linarith) hN_pos.le
   exact hquot_le.trans hω_le
 
-/-! ### Part 4: Target 06 assembly (`t06_double_box_ibp_and_subcritical_log_asymptotics`) -/
+/-! ### The expansions of the optimal energy -/
 
+/-- The expansions of the optimal energy for `0 < s < d`, for `-2 < s < 0` and for the logarithm, given the universal
+optimality of `Λ`. -/
 theorem t06_double_box_ibp_and_subcritical_log_asymptotics :
     (∀ (a b : ℝ) (f f' : ℝ → ℝ) (P : Finset ℝ),
       a ≤ b → (∀ p ∈ P, p ∈ Set.Icc a b) →

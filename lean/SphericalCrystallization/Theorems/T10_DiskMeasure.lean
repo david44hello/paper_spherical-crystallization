@@ -6,6 +6,8 @@ public import SphericalCrystallization.Theorems.T01_RowIntegralBochner
 public import SphericalCrystallization.Theorems.T02_ScalarMellin
 import Mathlib.Analysis.SpecialFunctions.Sqrt
 
+/-! # The equilibrium measure of M. Riesz on the disk -/
+
 @[expose] public section
 
 namespace SphericalCrystallization
@@ -13,7 +15,7 @@ namespace SphericalCrystallization
 open scoped BigOperators Topology ENNReal Matrix Classical RealInnerProductSpace ComplexConjugate
 open MeasureTheory Filter
 
-/-! ### Helper 1: Polar coordinates on `Euc 2` via `Complex.orthonormalBasisOneI.repr` -/
+/-! ### Polar coordinates on `Euc 2` via `Complex.orthonormalBasisOneI.repr` -/
 
 /-- Canonical measure-preserving linear isometry `ℂ ≃ₗᵢ[ℝ] Euc 2`. -/
 noncomputable def complexToEuc2 : ℂ ≃ₗᵢ[ℝ] Euc 2 :=
@@ -44,7 +46,7 @@ lemma measurable_rieszDiskDensity : Measurable rieszDiskDensity := by
   · exact measurableSet_lt continuous_norm.measurable measurable_const
   · fun_prop
 
-/-! ### Helper 2: Exact radial integrals for `rieszDiskMeasure` -/
+/-! ### Exact radial integrals for `rieszDiskMeasure` -/
 
 lemma lintegral_Ioo_r_div_sqrt_one_sub_sq {a b : ℝ} (ha : 0 ≤ a) (hab : a ≤ b) (hb : b ≤ 1) :
     (∫⁻ r in Set.Ioo a b, ENNReal.ofReal (r / Real.sqrt (1 - r ^ 2)) ∂volume) =
@@ -371,7 +373,7 @@ lemma sqrt3_div_two_pi_lt_half : Real.sqrt 3 / (2 * Real.pi) < 1 / 2 := by
   rw [div_lt_div_iff₀ hpos (by norm_num : (0 : ℝ) < 2)]
   nlinarith
 
-/-! ### Helper 3: Constant Coulomb potential `∫ y, ‖x - y‖⁻¹ ∂rieszDiskMeasure = π / 2` -/
+/-! ### Constant Coulomb potential `∫ y, ‖x - y‖⁻¹ ∂rieszDiskMeasure = π / 2` -/
 
 lemma lintegral_Ioo_inv_sqrt_one_sub_sq :
     (∫⁻ v in Set.Ioo (-1 : ℝ) 1, ENNReal.ofReal (1 / Real.sqrt (1 - v ^ 2)) ∂volume) =
@@ -771,29 +773,7 @@ lemma lintegral_rieszDiskMeasure_potential {x : Euc 2} (hx : x ∈ closedUnitDis
     setLIntegral_const, Real.volume_Ioo, sub_zero, ← ENNReal.ofReal_mul (by norm_num)]
   congr 1; ring
 
-/-- Every point `x ∈ closedUnitDisk` has integrable Coulomb potential `‖x - ·‖⁻¹` against
-`rieszDiskMeasure`, with exact constant value `π / 2`. -/
-lemma integrable_rieszDiskMeasure_potential {x : Euc 2} (hx : x ∈ closedUnitDisk) :
-    Integrable (fun y : Euc 2 => ‖x - y‖⁻¹) rieszDiskMeasure := by
-  refine ⟨(by fun_prop : Measurable fun y : Euc 2 => ‖x - y‖⁻¹).aestronglyMeasurable, ?_⟩
-  rw [HasFiniteIntegral]
-  have heq : (fun y : Euc 2 => ‖‖x - y‖⁻¹‖ₑ) = fun y : Euc 2 => ENNReal.ofReal ‖x - y‖⁻¹ := by
-    ext y
-    rw [← ofReal_norm, Real.norm_of_nonneg (by positivity)]
-  rw [heq, lintegral_rieszDiskMeasure_potential hx]
-  exact ENNReal.ofReal_lt_top
-
-lemma rieszDiskMeasure_potential {x : Euc 2} (hx : x ∈ closedUnitDisk) :
-    (∫ y : Euc 2, ‖x - y‖⁻¹ ∂rieszDiskMeasure) = Real.pi / 2 := by
-  have h := ofReal_integral_eq_lintegral_ofReal (integrable_rieszDiskMeasure_potential hx)
-    (Eventually.of_forall fun y => by positivity)
-  rw [lintegral_rieszDiskMeasure_potential hx] at h
-  have htoReal := congrArg ENNReal.toReal h
-  rw [ENNReal.toReal_ofReal (integral_nonneg fun y => by positivity),
-    ENNReal.toReal_ofReal (by positivity)] at htoReal
-  exact htoReal
-
-/-! ### Helper 4: Strict uniqueness of `rieszDiskMeasure` minimizing `coulombEnergy2D` -/
+/-! ### Strict uniqueness of `rieszDiskMeasure` minimizing `coulombEnergy2D` -/
 
 lemma mellinK_one_half : mellinK (1 / 2 : ℝ) = 1 := by
   unfold mellinK

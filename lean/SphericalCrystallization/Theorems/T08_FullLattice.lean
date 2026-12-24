@@ -3,6 +3,8 @@ module
 
 public import SphericalCrystallization.Theorems.T08_LatticeRigidity
 
+/-! # The limits are full lattices (Lemmas 5.4 and 5.5) -/
+
 @[expose] public section
 
 namespace SphericalCrystallization
@@ -10,7 +12,7 @@ namespace SphericalCrystallization
 open scoped BigOperators Topology ENNReal Matrix Classical
 open MeasureTheory Filter
 
-/-! ### Part 2: Zero missing holes (`cloudSupp ω = u₀ + L.pointSet` `P`-a.s., Lemma 6.3(3)) -/
+/-! ### Zero missing holes (`cloudSupp ω = u₀ + L.pointSet` `P`-a.s.) -/
 
 private lemma extCont_radialBump_nonneg {d : ℕ} (r₁ r₂ : ℝ) (y : SpherePt d) :
     0 ≤ extCont (radialBump r₁ r₂) y := by
@@ -235,13 +237,6 @@ lemma hDet_bounds {d : ℕ} (η : ℝ) (a b c v : Euc d) (ω : Cfg d) :
 /-- Support radius `detRadius` covering all four shifted bumps in `hDet η a b c v`. -/
 noncomputable def detRadius {d : ℕ} (η : ℝ) (a b c v : Euc d) : ℝ :=
   max (‖v + a‖) (max (‖v + b‖) (max (‖v + c‖) (‖v + a + b - c‖))) + 7 * η + 1
-
-lemma locallyFinite_sortVec {d N : ℕ} (v : Fin N → SpherePt d) : LocallyFinite (sortVec v) := by
-  intro R
-  refine ⟨N, ?_⟩
-  have hnp : sortVec v N = northPole d := by unfold sortVec; simp
-  rw [hnp, sphereLast_northPole]
-  exact radThresh_lt_one (R : ℝ)
 
 lemma hDetK_eq_hDet_of_tail_northPole {d N : ℕ} {η : ℝ} {a b c v : Euc d} {ω : Cfg d}
     (htail : ∀ k : ℕ, N ≤ k → ω k = northPole d) :
@@ -851,7 +846,7 @@ lemma shift_invariance_hDet {d m : ℕ} (Λ : UnitLattice d) (M : HomogeneousMan
                   ≤ ‖R • M.invExp (T z) ((X N).1 i) - (R • M.invExp z ((X N).1 i) - v)‖ / η := hlip
                 _ ≤ (C / R) / η := div_le_div_of_nonneg_right hshift_i hη.le
                 _ = C / (η * R) := by rw [div_div, mul_comm]
-            · -- Outside `L₁`: BOTH shifted bumps vanish!
+            · -- Outside `L₁`: BOTH shifted bumps vanish.
               have hz0 : extCont (shiftedBump r₁ r₂ (v + w)) (rawPt M (X N).1 N z i) = 0 := by
                 unfold rawPt
                 split_ifs with h
@@ -869,7 +864,7 @@ lemma shift_invariance_hDet {d m : ℕ} (Λ : UnitLattice d) (M : HomogeneousMan
                 · rw [extCont_stereo]
                   apply radialBump_eq_zero hr
                   by_contra hlt; push Not at hlt
-                  -- Triangle inequality shows `i` would have been inside `L₁` around `z`, contradicting `hin`!
+                  -- Triangle inequality shows `i` would have been inside `L₁` around `z`, contradicting `hin`.
                   have hnorm_T : R * (M.geodDist (T z) ((X N).1 i)).toReal < ‖w‖ + r₂ := by
                     rw [show R * (M.geodDist (T z) ((X N).1 i)).toReal =
                         ‖R • M.invExp (T z) ((X N).1 i)‖ by
@@ -906,7 +901,7 @@ lemma shift_invariance_hDet {d m : ℕ} (Λ : UnitLattice d) (M : HomogeneousMan
         _ = (C / (η * R)) * cntL₁ z := by rw [← Finset.mul_sum]
         _ ≤ (C / (η * R)) * K_cap := mul_le_mul_of_nonneg_left hcnt_lt.le (by positivity)
         _ = K_cap * C / (η * R) := by ring
-    -- Apply `prod4_lip` to the 4 factors of `gv z` and `g0 (T z)`!
+    -- Apply `prod4_lip` to the 4 factors of `gv z` and `g0 (T z)`.
     have h1 := (min_one_lip _ _).trans (hsum_diff a η (2 * η) (by ring)
       (by unfold L0 detRadius; simp only [zero_add]; linarith [le_max_left ‖a‖ (max ‖b‖ (max ‖c‖ ‖a + b - c‖))])
       (by unfold Lv detRadius; linarith [le_max_left ‖v + a‖ (max ‖v + b‖ (max ‖v + c‖ ‖v + a + b - c‖))]))
@@ -1081,7 +1076,7 @@ private lemma exists_rat_approx {d : ℕ} (x : Euc d) {η : ℝ} (hη : 0 < η) 
     nlinarith [norm_nonneg (x - (EuclideanSpace.equiv (Fin d) ℝ).symm (fun i => (q i : ℝ)))]
   exact lt_of_le_of_lt hnorm_le hlt
 
-/-- Zero missing holes (Lemma 6.3(3)): `P`-a.s. `cloudSupp ω = u₀ + L.pointSet` with no holes! -/
+/-- Zero missing holes: `P`-a.s. `cloudSupp ω = u₀ + L.pointSet` with no holes. -/
 lemma weak_limit_hasFullLattice {d m : ℕ} (Λ : UnitLattice d) (M : HomogeneousManifold d m)
     (hmag : IsMagicLattice d Λ) (X : ∀ N : ℕ, Config M.carrier N)
     (hsat : ∀ t : ℝ, 0 < t → Tendsto (fun N : ℕ => gaussH M.vol d (X N).1 t) atTop (nhds (Λ.thetaSeries t)))
@@ -1106,7 +1101,7 @@ lemma weak_limit_hasFullLattice {d m : ℕ} (Λ : UnitLattice d) (M : Homogeneou
   have hhull := weak_limit_hasUnimodularHull Λ M hmag X hsat hφ htend
   have hord_P := weak_limit_isNormOrdered M X htend
   have hfin_P := weak_limit_locally_finite Λ M hd X (hsat 1 zero_lt_one) hφ htend
-  -- Show `P { ω | HasUnimodularHull Λ ω ∧ ¬HasFullLattice Λ ω } = 0` by contradiction!
+  -- Show `P { ω | HasUnimodularHull Λ ω ∧ ¬HasFullLattice Λ ω } = 0` by contradiction.
   suffices hnull : (P : Measure (Cfg d)) { ω : Cfg d | HasUnimodularHull Λ ω ∧ ¬HasFullLattice Λ ω } = 0 by
     have hnot : ∀ᵐ ω ∂(P : Measure (Cfg d)), ¬(HasUnimodularHull Λ ω ∧ ¬HasFullLattice Λ ω) := by
       rw [ae_iff]; simpa using hnull
@@ -1128,7 +1123,7 @@ lemma weak_limit_hasFullLattice {d m : ℕ} (Λ : UnitLattice d) (M : Homogeneou
     obtain ⟨q₃, hq₃⟩ := exists_rat_approx z hη_pos
     refine Set.mem_iUnion.mpr ⟨(q₁, q₂, q₃), ⟨hsh, u₀, L, hu₀, hsub, hgen, heven⟩, ?_⟩
     set a := ratVec q₁; set b := ratVec q₂; set c := ratVec q₃
-    -- Check `hDet η a b c 0 ω = 1`!
+    -- Check `hDet η a b c 0 ω = 1`.
     have hsum_ge1 : ∀ w u : Euc d, u ∈ cloudSupp ω → ‖u - w‖ < η →
         1 ≤ ∑' k : ℕ, extCont (shiftedBump η (2 * η) w) (ω k) := fun w u hu hlt => by
       rcases hu with ⟨k₀, hk₀_np, rfl⟩
@@ -1198,7 +1193,7 @@ lemma weak_limit_hasFullLattice {d m : ℕ} (Λ : UnitLattice d) (M : Homogeneou
       min_eq_left (hsum_ge1 b y hy hq₂), min_eq_left (hsum_ge1 c z hz hq₃),
       hsum4_eq0, sub_zero, max_eq_right zero_le_one]
     ring
-  -- By countable subadditivity, some rational triple `(q₁, q₂, q₃)` has `P (E_rat t) > 0`!
+  -- By countable subadditivity, some rational triple `(q₁, q₂, q₃)` has `P (E_rat t) > 0`.
   have hex_t : ∃ t : (Fin d → ℚ) × (Fin d → ℚ) × (Fin d → ℚ), (P : Measure (Cfg d)) (E_rat t) ≠ 0 := by
     by_contra hall; push Not at hall
     have h0 : (P : Measure (Cfg d)) (⋃ t, E_rat t) = 0 := measure_iUnion_null hall
@@ -1207,7 +1202,7 @@ lemma weak_limit_hasFullLattice {d m : ℕ} (Λ : UnitLattice d) (M : Homogeneou
   set a : Euc d := ratVec q₁
   set b : Euc d := ratVec q₂
   set c : Euc d := ratVec q₃
-  -- Therefore `p₀ := ∫ hDet η a b c 0 ∂P > 0`!
+  -- Therefore `p₀ := ∫ hDet η a b c 0 ∂P > 0`.
   obtain ⟨hint0, _⟩ := hDet_integrable_and_tendstoK hη_pos a b c 0 P hord_P hfin_P
   have hp0_pos : 0 < ∫ ω, hDet η a b c 0 ω ∂(P : Measure (Cfg d)) := by
     have hnn : 0 ≤ᵐ[(P : Measure (Cfg d))] hDet η a b c 0 :=
@@ -1234,7 +1229,7 @@ lemma weak_limit_hasFullLattice {d m : ℕ} (Λ : UnitLattice d) (M : Homogeneou
     have hnn : 0 ≤ s_step * Real.sqrt (d : ℝ) * ((m : ℝ) + 1) := by positivity
     linarith
   -- On every `ω` with `HasUnimodularHull Λ ω` (`u₀, L`), `hDet η a b c (shiftVec z) ω > 0`
-  -- produces a missing lattice point `p ∈ ((u₀ + L) \ cloudSupp ω) ∩ ball (s_step • z) (6 η)`!
+  -- produces a missing lattice point `p ∈ ((u₀ + L) \ cloudSupp ω) ∩ ball (s_step • z) (6 η)`.
   have hgrid_bound : ∀ (ω : Cfg d), HasUnimodularHull Λ ω → ∀ (m : ℕ),
       ∀ (u₀ : Euc d) (L : UnitLattice d),
         u₀ ∈ cloudSupp ω →
@@ -1245,7 +1240,7 @@ lemma weak_limit_hasFullLattice {d m : ℕ} (Λ : UnitLattice d) (M : Homogeneou
         (({ x : Euc d | ∃ n : Fin d → ℤ, x = u₀ + L.point n } ∩ Metric.closedBall (0 : Euc d) (Rm m)).ncard : ℝ) := by
     intro ω hω m u₀ L _hu₀ hsub heven
     let Lat : Set (Euc d) := { x : Euc d | ∃ n : Fin d → ℤ, x = u₀ + L.point n }
-    -- Finiteness of `Lat ∩ closedBall 0 (Rm m)` (from `r_even`-separation!)
+    -- Finiteness of `Lat ∩ closedBall 0 (Rm m)` (from the `r_even`-separation)
     have hLat_sep : ∀ x ∈ Lat, ∀ y ∈ Lat, x ≠ y → r_even ≤ ‖x - y‖ := by
       rintro _ ⟨n₁, rfl⟩ _ ⟨n₂, rfl⟩ hne
       have hn : n₁ - n₂ ≠ 0 := fun h0 => hne (by rw [sub_eq_zero.mp h0])
@@ -1264,7 +1259,7 @@ lemma weak_limit_hasFullLattice {d m : ℕ} (Λ : UnitLattice d) (M : Homogeneou
       have hc : (((Rm m + r_even / 2) / (r_even / 2)) ^ d) < (C_cap : ℝ) := by
         dsimp [C_cap]; push_cast; linarith [Nat.le_ceil (((Rm m + r_even / 2) / (r_even / 2)) ^ d)]
       linarith
-    -- Partition `Lat ∩ closedBall` into `(cloudSupp ω ∩ closedBall)` and `((Lat \ cloudSupp ω) ∩ closedBall)`!
+    -- Partition `Lat ∩ closedBall` into `(cloudSupp ω ∩ closedBall)` and `((Lat \ cloudSupp ω) ∩ closedBall)`.
     let S_all : Finset (Euc d) := hLat_fin.toFinset
     let S_occ : Finset (Euc d) := S_all.filter (fun x => x ∈ cloudSupp ω)
     let S_hol : Finset (Euc d) := S_all.filter (fun x => x ∉ cloudSupp ω)
@@ -1282,7 +1277,7 @@ lemma weak_limit_hasFullLattice {d m : ℕ} (Λ : UnitLattice d) (M : Homogeneou
       have hle_c : (cloudSupp ω ∩ Metric.closedBall (0 : Euc d) (Rm m)).ncard ≤ S_occ.card := by
         rw [Set.ncard_eq_toFinset_card _ hF]; exact Finset.card_le_card hsub_occ
       exact hsand.trans (Nat.cast_le.mpr hle_c)
-    -- Bound the grid sum by `S_hol.card` via an injection from active grid indices into `S_hol`!
+    -- Bound the grid sum by `S_hol.card` via an injection from active grid indices into `S_hol`.
     let Active : Finset (Fin d → Fin (m + 1)) :=
       Finset.univ.filter fun z => 0 < hDet η a b c (shiftVec (fun i => (z i).1)) ω
     have hsum_le_act : (∑ z : Fin d → Fin (m + 1), hDet η a b c (shiftVec (fun i => (z i).1)) ω) ≤
@@ -1293,7 +1288,7 @@ lemma weak_limit_hasFullLattice {d m : ℕ} (Λ : UnitLattice d) (M : Homogeneou
             exact le_antisymm hz (hDet_bounds η a b c _ ω).1
         _ ≤ ∑ _z ∈ Active, (1 : ℝ) := Finset.sum_le_sum fun z _ => (hDet_bounds η a b c _ ω).2
         _ = (Active.card : ℝ) := by simp
-    -- Every `z ∈ Active` yields a missing lattice point `p_z ∈ S_hol` inside `ball (s_step • z) (6 η)`!
+    -- Every `z ∈ Active` yields a missing lattice point `p_z ∈ S_hol` inside `ball (s_step • z) (6 η)`.
     have hex_hole : ∀ z ∈ Active, ∃ p ∈ S_hol,
         ‖p - s_step • (EuclideanSpace.equiv (Fin d) ℝ).symm (fun i => ((z i).1 : ℝ))‖ < 6 * η := by
       intro z hz
@@ -1457,7 +1452,7 @@ lemma weak_limit_hasFullLattice {d m : ℕ} (Λ : UnitLattice d) (M : Homogeneou
       have : Active.card + S_occ.card ≤ S_all.card := by omega
       exact_mod_cast this
     rw [← hS_all_eq]; linarith
-  -- Now apply Reverse Fatou to `f_m(ω) := (grid_sum + radialBump(Rm - 1, Rm)) / Vol(B(0, Rm))`!
+  -- Now apply Reverse Fatou to `f_m(ω) := (grid_sum + radialBump(Rm - 1, Rm)) / Vol(B(0, Rm))`.
   let fm : ℕ → Cfg d → ℝ := fun m ω =>
     ((∑ z : Fin d → Fin (m + 1), hDet η a b c (shiftVec (fun i => (z i).1)) ω) +
       (∑' k : ℕ, extCont (radialBump (Rm m - 1) (Rm m)) (ω k))) /
@@ -1484,7 +1479,7 @@ lemma weak_limit_hasFullLattice {d m : ℕ} (Λ : UnitLattice d) (M : Homogeneou
       shift_invariance_hDet Λ M hd X (hsat 1 zero_lt_one) hφ htend hη_pos a b c _
     simp_rw [hsh_eq]
     simp [Finset.sum_const, Fintype.card_fin]
-  -- Compute lower limit `1 + c₀` (`c₀ > 0`) of `∫ fm m ∂P`!
+  -- Compute lower limit `1 + c₀` (`c₀ > 0`) of `∫ fm m ∂P`.
   let c₀ : ℝ := p₀ / ((volume (Metric.ball (0 : Euc d) 1)).toReal * (s_step * Real.sqrt (d : ℝ)) ^ d)
   have hc0_pos : 0 < c₀ := by
     have hd_pos : (0 : ℝ) < (d : ℝ) := by exact_mod_cast (by omega : 0 < d)
@@ -1555,7 +1550,7 @@ lemma weak_limit_hasFullLattice {d m : ℕ} (Λ : UnitLattice d) (M : Homogeneou
     filter_upwards [hsum_tend.eventually (lt_mem_nhds (by linarith : 1 + c₀ / 2 < c₀ + 1))] with m hm
     rw [(hfm_int m).2, add_div]
     linarith [hrad_term_ge m]
-  -- Uniform upper bound `M_bd` and pointwise `limsup ≤ 1` for `fm m ω` on `HasUnimodularHull Λ ω`!
+  -- Uniform upper bound `M_bd` and pointwise `limsup ≤ 1` for `fm m ω` on `HasUnimodularHull Λ ω`.
   let M_bd : ℝ := ((1 + r_even / 2) / (r_even / 2)) ^ d / (volume (Metric.ball (0 : Euc d) 1)).toReal + 2
   have hM_gt2 : 2 < M_bd := by
     dsimp [M_bd]
@@ -1611,7 +1606,7 @@ lemma weak_limit_hasFullLattice {d m : ℕ} (Λ : UnitLattice d) (M : Homogeneou
             field_simp [hV₁_pos.ne', (pow_ne_zero d hRm_pos.ne')]
         _ ≤ M_bd := hle_M
     exact (div_le_div_of_nonneg_right hgb hvol_pos.le).trans hcard_div
-  -- Reverse Fatou on `F m ω := ENNReal.ofReal (M_bd - fm m ω)`!
+  -- Reverse Fatou on `F m ω := ENNReal.ofReal (M_bd - fm m ω)`.
   let F : ℕ → Cfg d → ℝ≥0∞ := fun m ω => ENNReal.ofReal (M_bd - fm m ω)
   have hF_meas : ∀ m : ℕ, AEMeasurable (F m) (P : Measure (Cfg d)) := fun m =>
     ((integrable_const M_bd).sub (hfm_int m).1).aestronglyMeasurable.aemeasurable.ennreal_ofReal
@@ -1666,7 +1661,7 @@ lemma weak_limit_hasFullLattice {d m : ℕ} (Λ : UnitLattice d) (M : Homogeneou
     rw [ENNReal.toReal_ofReal (by linarith), ENNReal.toReal_ofReal hneg.le] at hto
     linarith
 
-/-! ### Part 3: Uniqueness `L.IsIsometric Λ` `P`-a.s. (Lemma 6.4) -/
+/-! ### Uniqueness `L.IsIsometric Λ` `P`-a.s. -/
 
 /-- General uniqueness step for `d ∈ {8, 24}` given `GaussianPeriodicUniqueness Λ`. -/
 private lemma weak_limit_theta_eq_of_uniq {d m : ℕ} (Λ : UnitLattice d) (M : HomogeneousManifold d m)
@@ -1831,7 +1826,7 @@ private lemma weak_limit_theta_eq_of_uniq {d m : ℕ} (Λ : UnitLattice d) (M : 
     refine hfatou_M.trans (liminf_le_of_le (by isBoundedDefault) fun b hb => ?_)
     obtain ⟨M_r, hM_r⟩ := hb.exists
     exact hM_r.trans (hΨ_int_le M_r)
-  -- Pointwise lower bound on `HasFullLattice Λ ω`: `ENNReal.ofReal (∑'_{n ≠ 0} gR R ‖L.point n‖) ≤ ψ R ω`!
+  -- Pointwise lower bound on `HasFullLattice Λ ω`: `ENNReal.ofReal (∑'_{n ≠ 0} gR R ‖L.point n‖) ≤ ψ R ω`.
   have hψ_ge : ∀ (ω : Cfg d) (hsh : IsShellCloud Λ ω) (u₀ : Euc d) (L : UnitLattice d),
       cloudSupp ω = { x : Euc d | ∃ n : Fin d → ℤ, x = u₀ + L.point n } →
       ∀ R : ℕ, ENNReal.ofReal (∑' n : Fin d → ℤ, if n = 0 then 0 else gR R ‖L.point n‖) ≤ ψ R ω := by
@@ -2118,7 +2113,7 @@ private lemma weak_limit_theta_eq_of_uniq {d m : ℕ} (Λ : UnitLattice d) (M : 
       split_ifs
       · exact le_rfl
       · exact hgR_le_exp R _
-  -- Fatou in `R → ∞` on measurable `Θ ω := liminf_R ψ R ω`!
+  -- Fatou in `R → ∞` on measurable `Θ ω := liminf_R ψ R ω`.
   let Θ : Cfg d → ℝ≥0∞ := fun ω => liminf (fun R => ψ R ω) atTop
   have hΘ_int_le : (∫⁻ ω, Θ ω ∂(P : Measure (Cfg d))) ≤ ENNReal.ofReal (Λ.thetaSeries 1 - 1) := by
     have hfatou_R := lintegral_liminf_le' (μ := (P : Measure (Cfg d))) (u := (atTop : Filter ℕ)) hψ_meas
@@ -2205,7 +2200,7 @@ lemma weak_limit_isIsometricLattice {d m : ℕ} (Λ : UnitLattice d) (M : Homoge
   · have hΛ_eq : Λ = triangularLattice := hmag
     subst hΛ_eq
     filter_upwards [hfull] with ω ⟨hsh, u₀, L, _hu₀, hsupp, heven⟩
-    exact hmk ω hsh u₀ L hsupp (t07_macroscopic_equidistribution_and_even_lattice_rigidity.2.2.1 L heven)
+    exact hmk ω hsh u₀ L hsupp (t07_part3_dim2_uniqueness L heven)
   · have hU := huniq (by omega)
     filter_upwards [weak_limit_theta_eq_of_uniq Λ M (by omega) hU X hsat hφ htend hfull] with
       ω ⟨hsh, u₀, L, hsupp, hθeq⟩

@@ -1,73 +1,45 @@
 # Gruber's Hexagonal Conjecture Holds on Spheres and Fails on Disks
 
 **Author:** Dave Goel ([ORCID 0009-0008-7568-1943](https://orcid.org/0009-0008-7568-1943))  
-**Version:** v2  
+**Version:** `v3` (2026-12-24)  
 **Permanent record:** https://mathpreprints.org/DWBPH.KPUGR  
-**Preprint (Zenodo, v2):** https://doi.org/10.5281/zenodo.25542443  
-**Preprint (Hexagon):** [hexagon:2612.02883](https://hexagonmath.org/2612.02883)  
-**Archive (Zenodo, all versions):** [doi:10.5281/zenodo.25290764](https://doi.org/10.5281/zenodo.25290764)
+**Preprint (Zenodo, v3):** https://doi.org/10.5281/zenodo.25586793  
+**All versions (Zenodo):** https://doi.org/10.5281/zenodo.25290764  
+**Hexagon Math:** https://hexagonmath.org/2612.02883
 
-This repository contains the frozen manuscript (`v2`), public LaTeX source, figures, and shared Lean 4 / Mathlib formalization (`lean/`) for *Gruber's Hexagonal Conjecture Holds on Spheres and Fails on Disks*.
+## Abstract
 
-**Companion paper:** *Repelling Points' Energy Correction Solved Beyond Spheres in Dimensions 2, 8 and 24*, [`david44hello/paper_riesz-energy-homogeneous-manifolds`](https://github.com/david44hello/paper_riesz-energy-homogeneous-manifolds), Hexagon [2612.02884](https://hexagonmath.org/2612.02884), Zenodo [doi:10.5281/zenodo.25290783](https://doi.org/10.5281/zenodo.25290783). Both repositories carry the same byte-identical shared `lean/` formalization.
-
-## Summary
-
-Thomson's problem asks how $N$ repelling charges arrange themselves on the sphere `S^2`. In 2000 Gruber conjectured that, as `N -> ∞`, the minimizers form an asymptotically regular hexagonal pattern. We prove this conjecture and its analogues in dimensions `2`, `8`, and `24`:
-
-- **Theorem 1.1 & Corollary 1.2** (`thm:cryst`, `cor:gruber`): Universal local lattice crystallization into `A_2`, `E_8`, or the Leech lattice `Λ_24` for nearly optimal `N`-point configurations of the Riesz `s`-energy (`s > -2`) or logarithmic energy on `S^d` (`d ∈ {2, 8, 24}`), and for the Riesz `s`-energy with `s >= d` on every compact smooth extrinsically homogeneous `d`-dimensional submanifold `M ⊂ R^m`; resolution of Gruber's hexagonal conjecture on `S^2` and crystallization of optimal `L^2` spherical-cap discrepancy configurations via Stolarsky's invariance principle.
-- **Theorem 1.4** (`thm:crit`): Exact `N^2` constant of the critical Riesz energy at `s = d` (Brauchart–Hardin–Saff Conjecture 5, remainder `o(N^2)`) and sharp hypersingular leading asymptotic (`s > d`) on every compact smooth extrinsically homogeneous `d`-manifold (`d ∈ {2, 8, 24}`).
-- **Proposition 1.5** (`prop:disk`): Refutation of Gruber's analogous conjecture for planar domains on the closed unit disk for both logarithmic and Coulomb equilibrium configurations.
-
-## Repository Contents
-
-| Path | Description |
-| --- | --- |
-| `paper/spherical_crystallization_v2.pdf` | Frozen `v2` manuscript PDF (29 pages) |
-| `paper/spherical_crystallization_v2.tex` | Public LaTeX source for `v2` (with `paper/fig1_landscape_A.pdf` and `paper/fig2_mechanism_A.pdf`) |
-| `lean/` | Shared pure-Mathlib Lean 4 (`v4.35.0`, `module` mode) formalization (10 frozen comparator targets `T01`–`T10` + non-vacuity witnesses `NV`, checked with `lake comparator` using `nanoda 0.4.32`) |
-| `SHA256SUMS` | SHA-256 checksums for the manuscript, source, figures, metadata, and frozen Lean statement files |
+Thomson's problem asks how N repelling charges arrange themselves on the sphere S². In 2000 Gruber conjectured that, as N → ∞, the minimizers form an asymptotically regular hexagonal pattern. We prove this conjecture and its analogues in dimensions 8 and 24. Let d ∈ {2, 8, 24} and let M be a nonempty compact smooth d-dimensional submanifold of Euclidean space whose Euclidean symmetries act transitively on it. Nearly optimal N-point configurations for the Riesz s-energy (s > −2, s ≠ 0) or the logarithmic energy on S^d, and for the Riesz s-energy with s ≥ d on every such M, are uniformly distributed and, around all but o(N) points, close to a copy of the triangular, E₈ or Leech lattice, respectively. We also find the N² term of the energy at s = d, conjectured on S^d by Brauchart, Hardin and Saff. Finally, Gruber's analogous conjecture for planar domains fails on the disk.
 
 ## Lean 4 Verification
 
-Lean 4 source: https://github.com/david44hello/paper_spherical-crystallization/tree/v1.17/lean (checked with `lake comparator` using `nanoda` 0.4.32). 2 of 10 checked statements are proved unconditionally (Proposition 1.5 on the disk, and Lemmas 3.1 and 3.2 of the companion paper, which shares this Lean code), and 8 (including Theorem 1.1, Corollary 1.2, Theorem 1.4, and Propositions 3.1 and 3.3) are proved from the geometric estimates for the manifold that this paper proves by hand, for spherical caps from rotation invariance, and in part from the Gaussian universal optimality and periodic uniqueness theorems and the defining properties of the Leech lattice, passed as theorem inputs (not formalized in Lean, and not custom Lean axioms). Theorem 1.1, Corollary 1.2, and Theorem 1.4 with the value (1.12) are not formalized as stated.
+Lean 4 source: https://github.com/david44hello/paper_spherical-crystallization/tree/main/lean (the main theorems are checked with lake comparator using nanoda 0.4.32). Theorem 1.1, Corollary 1.2, Theorem 1.4 with the value (1.12), and Proposition 1.5 are proved in Lean, with no step of this paper assumed. For d = 2, and so for Corollary 1.2, nothing is assumed: the universal optimality of the triangular lattice for Gaussians (OpenAI, "An atomic certificate for triangular-lattice universal optimality", 2026, Theorem 1.1) is proved as well, with public Lean files of that work, which are part of our source. For d = 8 and d = 24, Theorems 1.1 and 1.4 are proved from published theorems, passed as theorem inputs (not formalized in Lean, and not custom Lean axioms): the universal optimality of Λ_d for Gaussians among periodic sets (Cohn, Kumar, Miller, Radchenko and Viazovska, Ann. of Math. 196, 2022, Theorem 1.4) and, only for Theorem 1.1(2), the uniqueness of the lattice (Corollary 1.5 there). In Lean, Theorem 1.1 holds for every s > -2, s ≠ 0, and for the logarithmic energy on every M. The continuation of Z_Λ and the existence of the Leech lattice are proved as well. The decimal value in (1.12) is proved to ten places. Not formalized: that shortest paths below the injectivity radius are unique, the residue of Z_Λ, Theorem 5.1 as a separate statement, the last remark of Theorem 5.7, the bound 77.6% in Figure 1, the point sets of Figure 3, and Section 7.
 
-Statement by statement:
+Theorem numbers as in version 3 of the paper.
 
-| Target | Lean Declaration (`SphericalCrystallization.*`) | Place in this paper | Status |
-| --- | --- | --- | --- |
-| `T01` | `t01_charts_row_integral_and_bochner` | Lemmas A.1 (core), A.3; eq. (3.2) | `PROVED GIVEN` (`HomogeneousManifold` data; Jacobian & segment bound unconditional) |
-| `T02` | `t02_exact_mellin_identities_and_pole_cancellation` | Lemma B.1 | `PROVED GIVEN` (`HomogeneousManifold` data; lattice Poisson & Epstein formulas unconditional) |
-| `T03` | `t03_universal_gaussian_lower_bound_and_shell_saturation` | Propositions 3.1, 3.3 | `PROVED GIVEN` (`HomogeneousManifold` data + `GaussianUniversalOptimality`) |
-| `T04` | `t04_critical_and_hypersingular_asymptotics` | Theorem 1.4, Lemmas 4.1, C.1 | `PROVED GIVEN` (`HomogeneousManifold` data + `GaussianUniversalOptimality`; mixed-Hessian & scalar `S^2` checks unconditional) |
-| `T05` | `t05_dual_lattice_floor_and_box_discrepancy` | Companion Paper B Lemmas 3.1–3.2 | `PROVED` (unconditional) |
-| `T06` | `t06_double_box_ibp_and_subcritical_log_asymptotics` | Companion Paper B Theorem 1.2 (and Thm. 1.1 internal lemmas) | `PROVED GIVEN` (`HomogeneousManifold` data + `GaussianUniversalOptimality`; 1D IBP unconditional) |
-| `T07` | `t07_macroscopic_equidistribution_and_even_lattice_rigidity` | Theorem 1.1(1), Lemmas 5.2, 5.4, 5.5 | `PROVED GIVEN` (parts 2–4 incl. `d = 2` uniqueness `PROVED`; `GaussianPeriodicUniqueness` in `d ∈ {8, 24}` only) |
-| `T08` | `t08_universal_local_lattice_crystallization` | Theorem 1.1(2), Lemmas 5.3, 5.4, 5.6, Theorem 5.7 | `PROVED GIVEN` (`HomogeneousManifold` data + `GaussianUniversalOptimality` + `GaussianPeriodicUniqueness` in `d ∈ {8, 24}` only) |
-| `T09` | `t09_gruber_hexagonal_conjecture_and_stolarsky_discrepancy` | Theorem 1.1(3)–(4), Corollaries 1.2, 5.8, Lemma D.1 | `PROVED GIVEN` (parts 2–4 `PROVED`; part 5 uses sphere carrier/rotation invariance + Gaussian hypotheses) |
-| `T10` | `t10_disk_counterexamples_gruber_refutation` | Proposition 1.5 (Section 6) | `PROVED` (zero external Gaussian hypotheses) |
-| `NV` | `nv_lattice_and_manifold_witnesses` | Shared non-vacuity witnesses (`A_2`, `E_8`, Clifford torus `T^2`, selected `S^2` checks) | `PROVED` (unconditional) |
+Blog and proof news: https://mathpreprints.org/u/davegoel/lean/repo/paper_spherical-crystallization/
 
-## How to Verify
+## Contents
 
-```bash
-cd lean
-./scripts/check.sh
-```
+- `paper/spherical_crystallization_v3.pdf`: the paper (v3, 29 pages).
+- `paper/spherical_crystallization_v3.tex`: its LaTeX source.
+- `paper/fig1_before_after_A.pdf, paper/fig2_mechanism_A.pdf, paper/fig3_point_sets_A.pdf`: the figures.
+- `lean/`: the Lean 4 formalization.
+- `SHA256SUMS`: checksums of the files.
 
-See [`lean/README.md`](lean/README.md) and [`lean/CLAIM_MAP.tsv`](lean/CLAIM_MAP.tsv) for full architecture, scope details, and `lake comparator` (`nanoda 0.4.32`) verification instructions.
+Earlier versions remain available at their tags.
 
 ## License
 
-- Manuscript and figures (`paper/`): Copyright (C) Dave Goel 2026–now. All rights reserved.
-- Lean 4 formalization, comparator configuration, and repository documentation (`lean/` and root documentation): Copyright (C) Dave Goel 2026–now. Licensed under the Apache License, Version 2.0; see [`LICENSE`](LICENSE), [`LICENSE-APACHE`](LICENSE-APACHE), and [`lean/LICENSE`](lean/LICENSE).
+- The paper (`paper/`): Copyright (C) Dave Goel 2026–now. All rights reserved.
+- The Lean 4 files and the documentation of this repository: Copyright (C) Dave Goel 2026–now, and for the files of other public libraries in `lean/` their authors, see `NOTICE`. Apache License, Version 2.0.
 
 <!-- TIMESTAMP_PROOFS_START -->
 ## Cryptographic Timestamp Proofs
 
 Independent RFC 3161 and OpenTimestamps (Bitcoin blockchain) cryptographic timestamp proofs for each public release:
 
-- **`v2`** — [`timestamps/v2/TIMESTAMP_PROOF.md`](timestamps/v2/TIMESTAMP_PROOF.md) | signed manifest [`timestamps/v2/SHA256SUMS.txt`](timestamps/v2/SHA256SUMS.txt) (3 files: PDF, TeX source, source archive) | RFC 3161 (DigiCert): `2026-12-22 20:50:15 UTC` (verified) | Bitcoin (OpenTimestamps): **Confirmed in Bitcoin block #981229** (`2026-12-22 21:34:03 UTC`)
+- **`v2`** — [`timestamps/v2/TIMESTAMP_PROOF.md`](https://github.com/david44hello/paper_spherical-crystallization/blob/main/timestamps/v2/TIMESTAMP_PROOF.md) | signed manifest [`timestamps/v2/SHA256SUMS.txt`](https://github.com/david44hello/paper_spherical-crystallization/blob/main/timestamps/v2/SHA256SUMS.txt) (3 files: PDF, TeX source, source archive) | RFC 3161 (DigiCert): `2026-12-22 20:50:15 UTC` (verified) | Bitcoin (OpenTimestamps): **Confirmed in Bitcoin block #981229** (`2026-12-22 21:34:03 UTC`)
 
 Each proof certifies its own signed `timestamps/<version>/SHA256SUMS.txt` manifest (distinct from any repository root `SHA256SUMS` file), listing the exact files covered by that release timestamp.
 

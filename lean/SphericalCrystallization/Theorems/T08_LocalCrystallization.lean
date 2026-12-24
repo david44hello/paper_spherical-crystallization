@@ -3,6 +3,8 @@ module
 
 public import SphericalCrystallization.Theorems.T08_FullLattice
 
+/-! # Local crystallization (Lemma 5.6 and Theorem 5.7) -/
+
 @[expose] public section
 
 namespace SphericalCrystallization
@@ -10,7 +12,7 @@ namespace SphericalCrystallization
 open scoped BigOperators Topology ENNReal Matrix Classical
 open MeasureTheory Filter
 
-/-! ### Part 1: Lattice geometry and non-shell radii helpers -/
+/-! ### Lattice geometry and non-shell radii helpers -/
 
 private lemma euc_symm_apply {n : ℕ} (f : Fin n → ℝ) (i : Fin n) :
     ((EuclideanSpace.equiv (Fin n) ℝ).symm f).ofLp i = f i := rfl
@@ -178,7 +180,7 @@ lemma microScale_tendsto_atTop {A : ℝ} {d : ℕ} (hA : 0 < A) (hd : 1 ≤ d) :
   have hexp : 0 < (1 : ℝ) / (d : ℝ) := div_pos zero_lt_one (Nat.cast_pos.mpr hd)
   exact (tendsto_rpow_atTop hexp).comp (tendsto_natCast_atTop_atTop.atTop_div_const hA)
 
-/-! ### Part 2: Open crystallization set `W_good` / `W_all` in `Cfg d` -/
+/-! ### Open crystallization set `W_good` / `W_all` in `Cfg d` -/
 
 /-- The pair condition "`y₁ ≠ ∞` and (`y₂ = ∞` or `R < ‖stereoInv y₂ - stereoInv y₁‖`)" is open
 in `SpherePt d × SpherePt d`. -/
@@ -472,7 +474,7 @@ lemma isIsometricLattice_mem_W_all {d : ℕ} (Λ : UnitLattice d) {b T_big η : 
       rw [hdiff, O.norm_map]
       linarith
 
-/-! ### Part 3: Good particle predicate and recentering transfer from `W_all` -/
+/-! ### Good particle predicate and recentering transfer from `W_all` -/
 
 /-- The local lattice crystallization condition at particle `i` for radius `T` and tolerance `δ`. -/
 def IsGoodParticle {d m N : ℕ} (M : HomogeneousManifold d m) (Λ : UnitLattice d)
@@ -628,7 +630,7 @@ lemma good_of_localCloud_mem_W_all {d m : ℕ} (Λ : UnitLattice d) (M : Homogen
   have hzi_norm : ‖R • M.invExp z (x i)‖ < 1 := by
     rw [norm_smul, Real.norm_of_nonneg hR_pos.le, M.invExp_norm z hz (x i) (hx i) hzi_ne_top hzi_inj.le]
     exact (lt_div_iff₀' hR_pos).mp hzi_geod_lt
-  -- Step 2: Unpack `localCloud M x z ∈ W_good ... K` and sorting bijection `e : Fin N ≃ Fin N`.
+  -- Step 2: Unpack `localCloud M x z ∈ W_good .. K` and sorting bijection `e : Fin N ≃ Fin N`.
   rcases Set.mem_iUnion.mp hW with ⟨K, hK_rad, k₀, O, ψ, hψ_inj, _, hk₀_np, hk₀_norm, hψ_match, hfar⟩
   let v : Fin N → SpherePt d := rawPt M x N z
   let ω : Cfg d := localCloud M x z
@@ -834,8 +836,8 @@ lemma good_of_localCloud_mem_W_all {d m : ℕ} (Λ : UnitLattice d) (M : Homogen
       rw [heq]
       exact (norm_add_le _ _).trans (by linarith)
     exact ⟨hknN, h0_eq, hij_ne, hgeod_lt, hchord_lt, by linarith, htan_approx⟩
-  -- Step 4: Conversely, EVERY particle `j` in either `intrinsicWindowIdx` or `chordalWindowIdx`
-  -- must arise from some `n` with `‖Λ.point n‖ ≤ T`!
+  -- Step 4: Conversely, every particle `j` in either `intrinsicWindowIdx` or `chordalWindowIdx`
+  -- must arise from some `n` with `‖Λ.point n‖ ≤ T`.
   have hmem_of_window : ∀ j : Fin N,
       (j ∈ M.intrinsicWindowIdx x T i ∨ j ∈ M.chordalWindowIdx x T i) →
       ∃ (n : Fin d → ℤ) (hn : ‖Λ.point n‖ ≤ T),
@@ -960,8 +962,8 @@ lemma good_of_localCloud_mem_W_all {d m : ℕ} (Λ : UnitLattice d) (M : Homogen
     have hsub : (⟨n_i.1 + n, hn_add_mem n hn_le⟩ : S_big) = m :=
       Subtype.ext (by dsimp [n]; abel)
     rw [hsub, hm_eq]
-  -- Step 5: Assemble `IsGoodParticle M Λ x T δ i`!
-  -- Define `φ : Fin N → (Fin d → ℤ)` cleanly by classical choice from `hmem_of_window`.
+  -- Step 5: Assemble `IsGoodParticle M Λ x T δ i`.
+  -- Define `φ : Fin N → (Fin d → ℤ)` by classical choice from `hmem_of_window`.
   let φ : Fin N → (Fin d → ℤ) := fun j =>
     if h : ∃ (n : Fin d → ℤ) (hn : ‖Λ.point n‖ ≤ T),
         (e.symm j).1 = (ψ ⟨n_i.1 + n, hn_add_mem n hn⟩).1
@@ -986,7 +988,7 @@ lemma good_of_localCloud_mem_W_all {d m : ℕ} (Λ : UnitLattice d) (M : Homogen
     simp only [hex, ↓reduceDIte]
     rcases Classical.choose_spec hex with ⟨hn', heq'⟩
     exact hφ_unique hn' hn heq' heq
-  -- Both windows coincide!
+  -- Both windows coincide.
   have hwin_eq : M.intrinsicWindowIdx x T i = M.chordalWindowIdx x T i := by
     ext j
     constructor
@@ -1055,7 +1057,7 @@ lemma good_of_localCloud_mem_W_all {d m : ℕ} (Λ : UnitLattice d) (M : Homogen
     rw [hφ_spec hn heq, hjeq]
     exact ⟨hinv, htan⟩
 
-/-! ### Part 4: Cauchy--Schwarz + Portmanteau ⇒ `(badIdx.card : ℝ) / N → 0` -/
+/-! ### Cauchy--Schwarz + Portmanteau ⇒ `(badIdx.card : ℝ) / N → 0` -/
 
 /-- Elementary Cauchy--Schwarz inequality `(∫ g)^2 ≤ μ(S) * ∫ g^2` for a function supported on `S`. -/
 lemma cauchy_schwarz_support {α : Type*} [MeasurableSpace α] {μ : Measure α} [IsFiniteMeasure μ]
@@ -1282,7 +1284,7 @@ lemma fixed_T_delta_bad_fraction_tendsto_zero {d m : ℕ} (Λ : UnitLattice d)
   have hev_ge : ∀ᶠ j in atTop, N_start ≤ φ' j :=
     hφ'_strict.tendsto_atTop.eventually (eventually_ge_atTop N_start)
   rcases (hev_small.and hev_ge).exists with ⟨j, hj_small, hj_ge⟩
-  -- Now derive `c_lb ^ 2 ≤ τ * C₂ = c_lb ^ 2 / 2` at `N := φ' j`, contradiction!
+  -- Now derive `c_lb ^ 2 ≤ τ * C₂ = c_lb ^ 2 / 2` at `N := φ' j`, contradiction.
   set N : ℕ := φ' j
   have hN_good : N_good ≤ N := (le_trans (le_max_left _ _) (le_max_left _ _)).trans hj_ge
   have hN_sm : N_sm ≤ N := (le_trans (le_max_right _ _) (le_max_left _ _)).trans hj_ge
@@ -1514,7 +1516,7 @@ lemma fixed_T_delta_bad_fraction_tendsto_zero {d m : ℕ} (Λ : UnitLattice d)
               · exact le_rfl
               · exact radialBump_nonneg 1 (1 + 1) _
     exact (integral_mono hg2_int hint_rhs hpt).trans hsm_N
-  -- Combine by Cauchy--Schwarz!
+  -- Combine by Cauchy--Schwarz.
   have hcs := cauchy_schwarz_support hS_meas hg_int hg2_int hg_supp
   have hsq_lb : c_lb ^ 2 ≤ (∫ z, g z ∂M.probMeasure) ^ 2 :=
     pow_le_pow_left₀ hc_lb_pos.le h1st 2
@@ -1523,7 +1525,7 @@ lemma fixed_T_delta_bad_fraction_tendsto_zero {d m : ℕ} (Λ : UnitLattice d)
   have hτC : τ * C₂ = c_lb ^ 2 / 2 := by dsimp [τ]; field_simp [hC₂_pos.ne']
   linarith [hsq_lb.trans (hcs.trans hmul_ub), sq_pos_of_pos hc_lb_pos]
 
-/-! ### Part 5: Diagonal extraction assembling `T08` -/
+/-! ### The diagonal argument -/
 
 /-- Full local lattice crystallization theorem parameterized by the weak-limit crystalline
 rigidity input `hweak` (supplied by `T08_FullLattice.weak_limit_isIsometricLattice`). -/
@@ -1649,7 +1651,8 @@ theorem t08_local_crystallization_of_weak_limit
     simp only [E, badIdx, Finset.mem_filter, Finset.mem_univ, true_and, not_not] at hi
     exact hi
 
-/-- Target 08 (Theorem 1.1(2), Lemmas 6.2, 6.3, 6.5, and Theorem 6.7, eqs. (1.7)--(1.8), (6.16)). -/
+/-- Theorem 5.7 for near-optimal sequences, given the universal optimality of `Λ` (`huo`) and, for `d = 8` and `d = 24`,
+the uniqueness among lattices (`huniq`). -/
 theorem t08_universal_local_lattice_crystallization
     (d m : ℕ) (Λ : UnitLattice d) (M : HomogeneousManifold d m)
     (X : ∀ N : ℕ, Config M.carrier N)

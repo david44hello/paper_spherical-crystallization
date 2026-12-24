@@ -10,6 +10,8 @@ public import SphericalCrystallization.Theorems.T04_PatchRecovery
 public import SphericalCrystallization.Theorems.T04_PatchConfig
 import Mathlib.Analysis.SpecialFunctions.Gamma.BohrMollerup
 
+/-! # The optimal energy for `s = d` and for `s > d` (Theorem 1.4) -/
+
 @[expose] public section
 
 namespace SphericalCrystallization
@@ -17,7 +19,7 @@ namespace SphericalCrystallization
 open scoped BigOperators Topology ENNReal Matrix Classical
 open MeasureTheory Filter
 
-/-! ### Section 1: General Reverse Fatou & Helper Lemmas -/
+/-! ### General Reverse Fatou & Helper Lemmas -/
 
 /-- Reverse Fatou upper bound on any measurable set `S ⊆ ℝ`: if `f N t ≤ g t` uniformly for `N ≥ N₀`
 (`g` integrable on `S`) and `limsup_{N → ∞} f N t ≤ f_lim t` pointwise on `S`, then
@@ -45,7 +47,7 @@ lemma limsup_integral_le_of_upper_bound {S : Set ℝ} (hS : MeasurableSet S)
   have hsub_N : ∀ N : ℕ, N₀ ≤ N →
       ∫ t in S, (g' t - f N t) = (∫ t in S, g' t) - (∫ t in S, f N t) := fun N hN =>
     integral_sub hg'_int (hf_int N hN)
-  -- If `∫ (g' - f_lim) ≤ ε`, then since `∫ (g' - f N) ≥ 0` we are immediately done!
+  -- If `∫ (g' - f_lim) ≤ ε`, then since `∫ (g' - f N) ≥ 0` we are immediately done.
   by_cases hsmall : ∫ t in S, (g' t - f_lim t) ≤ ε
   · filter_upwards [Filter.eventually_ge_atTop N₀] with N hN
     have hnn : 0 ≤ ∫ t in S, (g' t - f N t) := setIntegral_nonneg hS (hf_nn N hN)
@@ -429,9 +431,9 @@ private lemma critical_cutoff_and_eps {d : ℕ} (Λ : UnitLattice d) (hd : 2 ≤
   exact ⟨δ, ε_seq k, hδ0, hδ2, hε_pos k, hε_lt4 k, hC3δ,
     by linarith [(abs_lt.mp h1).2, hδ_int], by linarith [(abs_lt.mp h2).2]⟩
 
-/-! ### Section 2: Sharp Hypersingular (`s > d`) and Critical (`s = d`) Asymptotics (Proposition 4.3) -/
+/-! ### Sharp Hypersingular (`s > d`) and Critical (`s = d`) Asymptotics -/
 
-/-- Proposition 4.3 (Hypersingular case `s > d`, eq. 1.12):
+/-- Given the universal optimality of `Λ` (`huo`), the case `s > d`, (1.13):
 `E_s(M; N) / (A^(-s/d) N^(1 + s/d)) → Z_{Λ_d}(s)` as `N → ∞`. -/
 lemma hypersingular_asymptotic {d m : ℕ} (Λ : UnitLattice d) (M : HomogeneousManifold d m)
     (hmag : IsMagicLattice d Λ) (huo : GaussianUniversalOptimality Λ)
@@ -610,7 +612,7 @@ lemma hypersingular_asymptotic {d m : ℕ} (Λ : UnitLattice d) (M : Homogeneous
     have hden_pos : 0 < M.vol ^ (-s / (d : ℝ)) * (N : ℝ) ^ (1 + s / (d : ℝ)) := by
       have hNpos : (0 : ℝ) < (N : ℝ) := by exact_mod_cast (by omega : 0 < N)
       exact mul_pos (Real.rpow_pos_of_pos M.vol_pos _) (Real.rpow_pos_of_pos hNpos _)
-    have hmellin := (t02_exact_mellin_identities_and_pole_cancellation.1 d m N M (X N) hd hN2).1 s hs
+    have hmellin := (rieszEnergy_mellin_pos M (X N) hN2 (lt_trans (Nat.cast_pos.mpr (by omega)) hs)).2
     have hopt_le : optRieszEnergy M.carrier s N / (M.vol ^ (-s / (d : ℝ)) * (N : ℝ) ^ (1 + s / (d : ℝ))) ≤
         mellinK q * ∫ t in Set.Ioi (0 : ℝ), f N t := by
       rw [div_le_iff₀ hden_pos]
@@ -636,7 +638,7 @@ lemma hypersingular_asymptotic {d m : ℕ} (Λ : UnitLattice d) (M : Homogeneous
   obtain ⟨N₂, hN₂⟩ := Filter.eventually_atTop.mp hev_all
   exact ⟨N₂, fun N hN => by simpa [Real.dist_eq] using hN₂ N hN⟩
 
-/-- Proposition 4.3 (Critical case `s = d`, eqs. 1.10--1.11, Brauchart--Hardin--Saff Conjecture 5):
+/-- Given the universal optimality of `Λ` (`huo`), the case `s = d`, (1.11):
 `(E_d(M; N) - (ω_d / A) N^2 log N) / N^2 → C_{d,d}(M)` as `N → ∞`. -/
 lemma critical_asymptotic {d m : ℕ} (Λ : UnitLattice d) (M : HomogeneousManifold d m)
     (hmag : IsMagicLattice d Λ) (huo : GaussianUniversalOptimality Λ) :
@@ -657,7 +659,7 @@ lemma critical_asymptotic {d m : ℕ} (Λ : UnitLattice d) (M : HomogeneousManif
   have hK_pos : 0 < mellinK p := div_pos (Real.rpow_pos_of_pos Real.pi_pos _) (Real.Gamma_pos_of_pos hp_pos)
   let K_fac : ℝ := mellinK p / M.vol
   have hKfac_pos : 0 < K_fac := div_pos hK_pos M.vol_pos
-  obtain ⟨rem, hrem_tendsto, hmellin_crit⟩ := t02_exact_mellin_identities_and_pole_cancellation.2.1 d m M hd
+  obtain ⟨rem, hrem_tendsto, hmellin_crit⟩ := rieszEnergy_mellin_crit M hd
   obtain ⟨c₀, C₃, hc₀_pos, hC₃_pos, hpatch⟩ := patch_recovery_exists M Λ hd
   have hlow := (t03_universal_gaussian_lower_bound_and_shell_saturation d m Λ M hmag huo).2.2.2.2.1
   rw [Metric.tendsto_atTop]
@@ -949,7 +951,7 @@ lemma critical_asymptotic {d m : ℕ} (Λ : UnitLattice d) (M : HomogeneousManif
     exact h1
   have hrf2 := limsup_integral_le_of_upper_bound measurableSet_Ioi hf2_int hf2_lim_int hg2_int
     hf2_upper hf2_limsup (η' / 2) (by linarith)
-  -- Step 4: Combine everything with T02 critical Mellin identity + T03 lower bound!
+  -- Step 4: Combine this with the Mellin identity for `s = d` and the lower bound.
   have hev_rem : ∀ᶠ N : ℕ in atTop, rem N ≤ η' := by
     filter_upwards [(tendsto_order.mp hrem_tendsto).2 η' hη'_pos] with N hN
     exact hN.le
@@ -1027,103 +1029,5 @@ lemma critical_asymptotic {d m : ℕ} (Λ : UnitLattice d) (M : HomogeneousManif
     exact ⟨by linarith, by linarith⟩
   obtain ⟨N₂, hN₂⟩ := Filter.eventually_atTop.mp hev_all
   exact ⟨N₂, fun N hN => by simpa [Real.dist_eq] using hN₂ N hN⟩
-
-/-! ### Section 3: Exact `S^2` Specialization (Conjunct 4 of Target 04) -/
-
-/-- Exact `S^2` specialization: `ω_2 = π`, `ω_2 / (4π) = 1/4`, and
-`I_s(S^2) = (1/2) ∫_{-1}^1 (√(2(1 - t)))^(-s) dt = 2^(1 - s) / (2 - s)` for `0 < s < 2`. -/
-lemma s2_specialization :
-    unitBallVol 2 = Real.pi ∧
-    unitBallVol 2 / (4 * Real.pi) = 1 / 4 ∧
-    ∀ s : ℝ, 0 < s → s < 2 →
-      (1 / 2 : ℝ) * ∫ t in Set.Icc (-1 : ℝ) 1, (Real.sqrt (2 * (1 - t))) ^ (-s) =
-        (2 : ℝ) ^ (1 - s) / (2 - s) := by
-  have hvol2 : unitBallVol 2 = Real.pi := by
-    dsimp only [unitBallVol]
-    norm_num [Real.Gamma_two]
-  refine ⟨hvol2, ?_, ?_⟩
-  · rw [hvol2]; field_simp [Real.pi_pos.ne']
-  · intro s hs0 hs2
-    rw [MeasureTheory.integral_Icc_eq_integral_Ioc,
-      ← intervalIntegral.integral_of_le (by norm_num : (-1 : ℝ) ≤ 1)]
-    -- Substitute `u = 1 - t` (`t = 1 - u`), mapping `t ∈ [-1, 1]` to `u ∈ [0, 2]`
-    have hsub : (∫ t in (-1 : ℝ)..1, (Real.sqrt (2 * (1 - t))) ^ (-s)) =
-        ∫ u in (0 : ℝ)..2, (Real.sqrt (2 * u)) ^ (-s) := by
-      have h := intervalIntegral.integral_comp_sub_left (fun u : ℝ => (Real.sqrt (2 * u)) ^ (-s)) (1 : ℝ)
-        (a := (-1 : ℝ)) (b := 1)
-      rw [show (1 : ℝ) - (-1) = 2 by norm_num, sub_self] at h
-      exact h
-    rw [hsub]
-    have hsimp : ∀ u ∈ Set.Ioo (0 : ℝ) 2,
-        (Real.sqrt (2 * u)) ^ (-s) = (2 : ℝ) ^ (-s / 2) * u ^ (-s / 2) := by
-      intro u hu
-      rw [Real.sqrt_eq_rpow, ← Real.rpow_mul (by linarith [hu.1]),
-        Real.mul_rpow (by norm_num) hu.1.le]
-      congr 1 <;> congr 1 <;> ring
-    have hcongr : (∫ u in (0 : ℝ)..2, (Real.sqrt (2 * u)) ^ (-s)) =
-        ∫ u in (0 : ℝ)..2, (2 : ℝ) ^ (-s / 2) * u ^ (-s / 2) := by
-      rw [intervalIntegral.integral_of_le (by norm_num : (0 : ℝ) ≤ 2),
-          intervalIntegral.integral_of_le (by norm_num : (0 : ℝ) ≤ 2),
-          MeasureTheory.integral_Ioc_eq_integral_Ioo,
-          MeasureTheory.integral_Ioc_eq_integral_Ioo]
-      exact setIntegral_congr_fun measurableSet_Ioo hsimp
-    rw [hcongr, intervalIntegral.integral_const_mul,
-      integral_rpow (Or.inl (by linarith : (-1 : ℝ) < -s / 2))]
-    rw [Real.zero_rpow (by linarith : -s / 2 + 1 ≠ 0), sub_zero]
-    have h2 : (2 : ℝ) ^ (-s / 2) * (2 : ℝ) ^ (-s / 2 + 1) = (2 : ℝ) ^ (1 - s) := by
-      rw [← Real.rpow_add (by norm_num : (0 : ℝ) < 2)]
-      congr 1; ring
-    have hden : (2 - s : ℝ) ≠ 0 := by linarith
-    have hc : (-s / 2 + 1 : ℝ) ≠ 0 := by linarith
-    calc (1 / 2 : ℝ) * ((2 : ℝ) ^ (-s / 2) * ((2 : ℝ) ^ (-s / 2 + 1) / (-s / 2 + 1)))
-        = ((2 : ℝ) ^ (-s / 2) * (2 : ℝ) ^ (-s / 2 + 1)) / (2 * (-s / 2 + 1)) := by
-          field_simp [hc]
-      _ = (2 : ℝ) ^ (1 - s) / (2 - s) := by rw [h2, show 2 * (-s / 2 + 1) = 2 - s by ring]
-
-/-! ### Section 4: Target 04 Master Theorem -/
-
-/-- Target 04 (Theorem 1.2, Lemmas 4.1--4.2, and Proposition 4.3, eqs. (1.10)--(1.12)):
-(1) Exact mixed-Hessian double-difference integral formula for `G_t(x, y) = exp(-π t ‖x - y‖^2)`
-    (eqs. 4.11--4.12);
-(2) Sharp critical Riesz energy asymptotic (`s = d`, Brauchart--Hardin--Saff Conjecture 5 with
-    remainder `o(N^2)`): `E_d(M; N) = (ω_d / A) N^2 log N + C_{d,d}(M) N^2 + o(N^2)`;
-(3) Sharp hypersingular Riesz energy asymptotic (`s > d`):
-    `E_s(M; N) = A^(-s/d) Z_{Λ_d}(s) N^(1 + s/d) + o(N^(1 + s/d))`;
-(4) Exact `S^2` specialization: `ω_2 = π`, `ω_2 / (4π) = 1/4`, and `I_s(S^2) = 2^(1 - s) / (2 - s)`
-    for `0 < s < 2`. -/
-theorem t04_critical_and_hypersingular_asymptotics :
-    (∀ (m : ℕ) (t : ℝ) (y₁ y₂ w z : Euc m), 0 < t →
-      Real.exp (-Real.pi * t * ‖y₁ - y₂‖ ^ 2) - Real.exp (-Real.pi * t * ‖y₁ - z‖ ^ 2) -
-        Real.exp (-Real.pi * t * ‖w - y₂‖ ^ 2) + Real.exp (-Real.pi * t * ‖w - z‖ ^ 2) =
-      ∫ u in Set.Icc (0 : ℝ) 1, ∫ v in Set.Icc (0 : ℝ) 1,
-        (2 * Real.pi * t * @inner ℝ _ _ (w - y₁) (z - y₂) -
-          4 * Real.pi ^ 2 * t ^ 2 *
-            @inner ℝ _ _ (w - y₁) ((y₁ + u • (w - y₁)) - (y₂ + v • (z - y₂))) *
-            @inner ℝ _ _ (z - y₂) ((y₁ + u • (w - y₁)) - (y₂ + v • (z - y₂)))) *
-          Real.exp (-Real.pi * t * ‖(y₁ + u • (w - y₁)) - (y₂ + v • (z - y₂))‖ ^ 2)) ∧
-    (∀ (d m : ℕ) (Λ : UnitLattice d) (M : HomogeneousManifold d m),
-      IsMagicLattice d Λ → GaussianUniversalOptimality Λ →
-      Tendsto
-        (fun N : ℕ =>
-          (optRieszEnergy M.carrier (d : ℝ) N -
-            (unitBallVol d / M.vol) * (N : ℝ) ^ 2 * Real.log (N : ℝ)) / (N : ℝ) ^ 2)
-        atTop
-        (nhds (criticalEnergyConst M.volMeasure M.basePoint M.vol Λ)) ∧
-      (∀ s : ℝ, (d : ℝ) < s →
-        Tendsto
-          (fun N : ℕ =>
-            optRieszEnergy M.carrier s N /
-              (M.vol ^ (-s / (d : ℝ)) * (N : ℝ) ^ (1 + s / (d : ℝ))))
-          atTop
-          (nhds (Λ.epsteinZeta s)))) ∧
-    (unitBallVol 2 = Real.pi ∧
-      unitBallVol 2 / (4 * Real.pi) = 1 / 4 ∧
-      ∀ s : ℝ, 0 < s → s < 2 →
-        (1 / 2 : ℝ) * ∫ t in Set.Icc (-1 : ℝ) 1, (Real.sqrt (2 * (1 - t))) ^ (-s) =
-          (2 : ℝ) ^ (1 - s) / (2 - s)) :=
-  ⟨fun _ _ y₁ y₂ w z _ => mixed_hessian_double_diff y₁ y₂ w z,
-   fun _ _ Λ M hmag huo =>
-     ⟨critical_asymptotic Λ M hmag huo, fun _ hs => hypersingular_asymptotic Λ M hmag huo hs⟩,
-   s2_specialization⟩
 
 end SphericalCrystallization

@@ -7,6 +7,8 @@ public import SphericalCrystallization.Theorems.T06_RandomCube
 public import SphericalCrystallization.Theorems.T06_FlatCubeBounds
 public import SphericalCrystallization.Theorems.T06_ManifoldTiling
 
+/-! # Random sets of points on `M` -/
+
 @[expose] public section
 
 namespace SphericalCrystallization
@@ -14,7 +16,7 @@ namespace SphericalCrystallization
 open scoped BigOperators Topology ENNReal Matrix Classical Pointwise
 open MeasureTheory Filter
 
-/-! ### Part 1: Measurable enumeration of `P.flatPts ω` as a `Fin (P.L ^ d)` vector -/
+/-! ### Measurable enumeration of `P.flatPts ω` as a `Fin (P.L ^ d)` vector -/
 
 namespace FlatCubeParams
 
@@ -192,7 +194,7 @@ lemma flatPtsVec_ae_bijective :
       · dsimp only [candVal, a]
         have hnot : ¬(P.latIdxBox.card + k.1 < P.latIdxBox.card) := by omega
         simp only [hnot, ↓reduceDIte, Nat.add_sub_cancel_left]
-  -- Hence `actList.length = (P.flatPts ω).card = P.L ^ d`!
+  -- Hence `actList.length = (P.flatPts ω).card = P.L ^ d`.
   have hact_len : actList.length = P.L ^ d := by
     have hmap_nodup : (actList.map (P.candVal ω)).Nodup :=
       hact_nodup.map_on hcand_inj
@@ -200,7 +202,7 @@ lemma flatPtsVec_ae_bijective :
       ext p; simp only [List.mem_toFinset, List.mem_map]
       exact ⟨by rintro ⟨a, ha, rfl⟩; exact hcand_mem a ha, fun hp => hcand_surj p hp⟩
     rw [← hcard, ← htoFinset, List.toFinset_card_of_nodup hmap_nodup, List.length_map]
-  -- So `pickActiveIdx (activeMask ω) r = some actList[r.1]`!
+  -- So `pickActiveIdx (activeMask ω) r = some actList[r.1]`.
   have hvec_eq : ∀ r : Fin (P.L ^ d),
       P.flatPtsVec ω r = P.candVal ω (actList[r.1]'(by omega)) := fun r => by
     unfold flatPtsVec pickActiveIdx
@@ -237,7 +239,7 @@ lemma flatPtsVec_ae_bijective :
 
 end FlatCubeParams
 
-/-! ### Part 2: Chart-cube pushforward measure identity -/
+/-! ### Chart-cube pushforward measure identity -/
 
 /-- Pushforward of `volume.restrict [0, L]^d` under the affine chart map
 `x ↦ A.chart k (R⁻¹ (L z + x))` equals `R^d • M.volMeasure.restrict Q`. -/
@@ -330,7 +332,7 @@ lemma map_chartAff_volume_boxL {d m : ℕ} (M : HomogeneousManifold d m) (hd : 2
             mul_le_mul_of_nonneg_left hbi.2 hR_pos.le
         _ = (1 + ε) * ‖(EuclideanSpace.equiv (Fin d) ℝ).symm x - (EuclideanSpace.equiv (Fin d) ℝ).symm y‖ := by
             field_simp [hR_pos.ne']
-  -- Measure pushforward identity!
+  -- Measure pushforward identity.
   have hmap : Measure.map Φ (volume.restrict boxL) = ENNReal.ofReal ((N : ℝ) / M.vol) • (M.volMeasure.restrict Q) := by
     let boxHO : Set (Fin d → ℝ) := Set.univ.pi fun _ : Fin d => Set.Ico (0 : ℝ) (L : ℝ)
     have hboxHO_meas : MeasurableSet boxHO := MeasurableSet.univ_pi fun _ => measurableSet_Ico
@@ -414,7 +416,7 @@ lemma map_chartAff_volume_boxL {d m : ℕ} (M : HomogeneousManifold d m) (hd : 2
           dsimp only [Φ]; rw [Set.indicator_of_mem (hboxHO_sub hxHO)]
           change A.chart k (aff x) ∈ U; rw [haffx]; exact hyU
         exact ⟨w, ⟨x, ⟨hxU, hxHO⟩, haffx⟩, rfl⟩
-    -- Compute `volume E = R^(-d) * volume (Φ ⁻¹' U ∩ boxHO)` via scaling + translation!
+    -- Compute `volume E = R^(-d) * volume (Φ ⁻¹' U ∩ boxHO)` via scaling + translation.
     have hvol_E : volume E = ENNReal.ofReal (R ^ (-(d : ℝ))) * volume (Φ ⁻¹' U ∩ boxHO) := by
       have hmp := PiLp.volume_preserving_toLp (Fin d)
       rw [← hmp.measure_preimage hE_meas.nullMeasurableSet]
@@ -460,9 +462,9 @@ lemma map_chartAff_volume_boxL {d m : ℕ} (M : HomogeneousManifold d m) (hd : 2
     rw [hcancel, ENNReal.ofReal_one, one_mul]
   exact ⟨hΦ_meas, hmap, hΦ_open, hΦ_inj, hbiLip⟩
 
-/-! ### Part 3: Combined random `N`-point configuration and expected Gaussian discrepancy (eqs. 5.14--5.15) -/
+/-! ### Combined random `N`-point configuration and expected Gaussian discrepancy -/
 
-/-- Exact residual-cell Gaussian discrepancy bound (eq. 5.15):
+/-- Exact residual-cell Gaussian discrepancy bound:
 for any probability measure `ν` supported on a cell `S` of diameter `≤ D`,
 `0 ≤ 1 - ∬ exp(-π t R^2 ‖x - y‖^2) dν dν ≤ min 1 (π t (R * D)^2)`. -/
 lemma residual_cell_discrepancy_bounds {m : ℕ} (ν : Measure (Euc m)) [IsProbabilityMeasure ν]
@@ -520,7 +522,7 @@ lemma residual_cell_discrepancy_bounds {m : ℕ} (ν : Measure (Euc m)) [IsProba
                   nlinarith
   exact ⟨by linarith, le_min (by linarith) (by linarith)⟩
 
-/-- Lemma 5.3 + Lemma 5.5(1) assembled on `M`:
+/-- The random sets of points on `M`:
 for fixed `M`, `ε ∈ (0, 1/2)`, `P : FlatCubeParams d` (`P.L = L`), there exist `N₀ ≥ 1`, `C_res > 0`,
 and `C_fn : ℝ → ℝ` (positive on `(0, 2)`) such that for every `N ≥ N₀`, there is a probability space
 `(Ω, μ)` and a measurable `N`-point random configuration `X : Ω → (Fin N → Euc m)` which is a.s.
@@ -626,7 +628,7 @@ theorem exists_tiling_random_config {d m : ℕ} (M : HomogeneousManifold d m) (h
         exact (hΦ_props qr.1).1.comp
           ((P.measurable_flatPtsVec qr.2).comp ((measurable_pi_apply qr.1).comp measurable_fst))
     | inr j => exact (measurable_pi_apply j).comp measurable_snd
-  -- Almost sure validity: all points lie in their disjoint blocks (`Q q` or `S j`) and are pairwise distinct!
+  -- Almost sure validity: all points lie in their disjoint blocks (`Q q` or `S j`) and are pairwise distinct.
   have hQ_ae : ∀ᵐ ω : Ω ∂μ, ∀ q : Fin K,
       Function.Injective (P.flatPtsVec (ω.1 q)) ∧
       Finset.univ.image (P.flatPtsVec (ω.1 q)) = P.flatPts (ω.1 q) ∧
@@ -773,7 +775,7 @@ theorem exists_tiling_random_config {d m : ℕ} (M : HomogeneousManifold d m) (h
       exact (integrable_const (1 : ℝ)).mono' hcomp_meas.aestronglyMeasurable
         (Filter.Eventually.of_forall fun x => hgb _)
     exact P.flatPts_unbiased_sum (fun x => g (Φ q x)) hcomp_int
-  -- Now prove the expected Gaussian discrepancy bounds for any `t > 0`!
+  -- Now prove the expected Gaussian discrepancy bounds for any `t > 0`.
   refine ⟨Ω, inferInstance, μ, inferInstance, X, K, m_res, diam, hKm, hm_res_bd, hdiam_nn,
     fun a ha0 ha2 => ?_, hX_meas, hX_ae_valid, fun t ht => ?_⟩
   · have h1 := hdiam_mom a ha0 ha2
@@ -897,7 +899,7 @@ theorem exists_tiling_random_config {d m : ℕ} (M : HomogeneousManifold d m) (h
             have h := norm_integral_le_of_norm_le_const (μ := ν j₂) (C := (1 : ℝ))
               (Filter.Eventually.of_forall fun y => hG_bd x y)
             simpa [probReal_univ] using h)
-      -- Symmetry `∫ y, intQ q y ∂(ν j) = ∫ x in boxL, intS j (Φ q x)` by Fubini!
+      -- Symmetry `∫ y, intQ q y ∂(ν j) = ∫ x in boxL, intS j (Φ q x)` by Fubini.
       have hsymm_QS : ∀ (q : Fin K) (j : Fin m_res),
           (∫ y, intQ q y ∂(ν j)) = ∫ x : Fin d → ℝ in boxL, intS j (Φ q x) := fun q j => by
         dsimp [intQ, intS]
@@ -926,7 +928,7 @@ theorem exists_tiling_random_config {d m : ℕ} (M : HomogeneousManifold d m) (h
       simp_rw [hsum1, hsum2, Finset.sum_add_distrib, hsymm_QS]
       rw [Finset.sum_comm (s := (Finset.univ : Finset (Fin m_res))) (t := (Finset.univ : Finset (Fin K)))]
       ring
-    -- Compute `∫ ω, (N * gaussD(X ω, t)) ∂μ` by splitting `∑_{i, j} G(X ω i, X ω j)` into QQ, QS, SQ, SS!
+    -- Compute `∫ ω, (N * gaussD(X ω, t)) ∂μ` by splitting `∑_{i, j} G(X ω i, X ω j)` into QQ, QS, SQ, SS.
     have hExp_D : (N : ℝ) * (∫ ω, gaussD M.volMeasure M.basePoint M.vol d (X ω) t ∂μ) =
         (∑ q : Fin K, ∫ ω_q, P.curvedCubeEnergy (fun x => R • Φ q x) (P.flatPts ω_q) t ∂P.muFlat) +
         (∑ j : Fin m_res, (1 - ∫ x, intS j x ∂(ν j))) := by
@@ -1012,7 +1014,7 @@ theorem exists_tiling_random_config {d m : ℕ} (M : HomogeneousManifold d m) (h
             ((measurable_pi_apply j₁).comp measurable_snd)
             ((measurable_pi_apply j₂).comp measurable_snd)).aestronglyMeasurable
           (Filter.Eventually.of_forall fun _ => hG_bd _ _)
-      -- Evaluate each expectation by independence + unbiasedness!
+      -- Evaluate each expectation by independence + unbiasedness.
       -- (1) Off-diagonal QQ (`q₁ ≠ q₂`):
       have hExp_QQ_ne : ∀ q₁ q₂ : Fin K, q₁ ≠ q₂ →
           (∫ ω : Ω, (∑ r₁ : Fin (P.L ^ d), ∑ r₂ : Fin (P.L ^ d),
@@ -1217,7 +1219,7 @@ theorem exists_tiling_random_config {d m : ℕ} (M : HomogeneousManifold d m) (h
         have h1 : (fun ω : Ω => G (ω.2 j) (ω.2 j)) = fun _ => (1 : ℝ) := by
           ext ω; simp [G]
         rw [h1, integral_const, probReal_univ, one_smul]
-      -- (5) Diagonal QQ (`q₁ = q₂`): equals `∫ curvedCubeEnergy + ∫ x in boxL, intQ q (Φ q x)`!
+      -- (5) Diagonal QQ (`q₁ = q₂`): equals `∫ curvedCubeEnergy + ∫ x in boxL, intQ q (Φ q x)`.
       have hExp_QQ_eq : ∀ q : Fin K,
           (∫ ω : Ω, (∑ r₁ : Fin (P.L ^ d), ∑ r₂ : Fin (P.L ^ d),
             G (Φ q (P.flatPtsVec (ω.1 q) r₁)) (Φ q (P.flatPtsVec (ω.1 q) r₂))) ∂μ) -
@@ -1327,7 +1329,7 @@ theorem exists_tiling_random_config {d m : ℕ} (M : HomogeneousManifold d m) (h
           integral_sub hpair_int (hrow_int.const_mul 2), integral_const_mul,
           integral_const, probReal_univ, one_smul, hrow_unb]
         ring
-      -- Put everything together!
+      -- Put everything together.
       have hQQ_all : Integrable (fun ω : Ω =>
           ∑ q₁ : Fin K, ∑ q₂ : Fin K, ∑ r₁ : Fin (P.L ^ d), ∑ r₂ : Fin (P.L ^ d),
             G (Φ q₁ (P.flatPtsVec (ω.1 q₁) r₁)) (Φ q₂ (P.flatPtsVec (ω.1 q₂) r₂))) μ :=
@@ -1352,7 +1354,7 @@ theorem exists_tiling_random_config {d m : ℕ} (M : HomogeneousManifold d m) (h
       simp_rw [integral_finsetSum _ fun q₂ _ => hint_QQ _ q₂,
         integral_finsetSum _ fun j _ => hint_QS _ j,
         integral_finsetSum _ fun j₂ _ => hint_SS _ j₂, hExp_QS, hB_decomp]
-      -- Cancel the `2 * QS` terms, and split `QQ` and `SS` into diagonal + off-diagonal!
+      -- Cancel the `2 * QS` terms, and split `QQ` and `SS` into diagonal + off-diagonal.
       have hQQ_diff : (∑ q₁ : Fin K, ∑ q₂ : Fin K,
             ∫ ω : Ω, (∑ r₁ : Fin (P.L ^ d), ∑ r₂ : Fin (P.L ^ d),
               G (Φ q₁ (P.flatPtsVec (ω.1 q₁) r₁)) (Φ q₂ (P.flatPtsVec (ω.1 q₂) r₂))) ∂μ) -
@@ -1380,7 +1382,7 @@ theorem exists_tiling_random_config {d m : ℕ} (M : HomogeneousManifold d m) (h
             rw [hExp_SS_ne j₁ j₂ (Finset.mem_erase.mp hj₂).1.symm, sub_self]
         rw [hoff, add_zero, hExp_SS_eq j₁]
       linarith
-    -- Now apply `curvedCubeEnergy_unbiased_bounds` to each `q : Fin K` and `residual_cell_discrepancy_bounds` to each `j : Fin m_res`!
+    -- Now apply `curvedCubeEnergy_unbiased_bounds` to each `q : Fin K` and `residual_cell_discrepancy_bounds` to each `j : Fin m_res`.
     have hLpow_pos : 0 < (P.L : ℝ) ^ d := pow_pos P.L_pos d
     have hQ_bds : ∀ q : Fin K,
         0 ≤ ∫ ω_q, P.curvedCubeEnergy (fun x => R • Φ q x) (P.flatPts ω_q) t ∂P.muFlat ∧

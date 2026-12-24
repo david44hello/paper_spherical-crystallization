@@ -4,6 +4,8 @@ module
 public import SphericalCrystallization.Core.Basic
 public import SphericalCrystallization.Theorems.Prelude
 
+/-! # Lattices whose points are very evenly distributed in boxes -/
+
 @[expose] public section
 
 namespace SphericalCrystallization
@@ -11,7 +13,7 @@ namespace SphericalCrystallization
 open scoped BigOperators Topology ENNReal Matrix Classical FourierTransform
 open MeasureTheory Filter
 
-/-! ### Part 1: Eisenstein irreducibility and `d` distinct real roots (Lemma 5.1, eq. 5.3) -/
+/-! ### Eisenstein irreducibility and `d` distinct real roots -/
 
 private noncomputable def eisensteinProd (d m₀ : ℕ) : Polynomial ℤ :=
   ∏ j : Fin d, (Polynomial.X - Polynomial.C (2 * (m₀ : ℤ) * ((j.1 : ℤ) + 1)))
@@ -246,7 +248,7 @@ private lemma eisensteinPoly_real_roots (d m₀ : ℕ) (hd : 2 ≤ d) (hm : 2 �
   have h3 : pt j.1 < r j := (hr_mem j).1
   linarith
 
-/-! ### Part 2: Companion matrix norm floor and density of dual-floor lattices (Lemma 5.1) -/
+/-! ### Companion matrix norm floor and density of dual-floor lattices -/
 
 private noncomputable def companionMatrix (d : ℕ) (P : Polynomial ℤ) : Matrix (Fin d) (Fin d) ℤ :=
   Matrix.of fun i j =>
@@ -686,7 +688,7 @@ private lemma t05_part2 (d : ℕ) (B : Matrix (Fin d) (Fin d) ℝ) (ε : ℝ)
     _ = ∏ i : Fin d, |(Γ.dual.point n) i| := by
         refine Finset.prod_congr rfl fun i _ => by rw [hcoord i]
 
-/-! ### Part 3: Mollifier, `d`-dimensional Poisson summation, and polylog box discrepancy (Lemma 5.2) -/
+/-! ### Mollifier, `d`-dimensional Poisson summation, and polylog box discrepancy -/
 
 private lemma summable_of_finite_support {ι α : Type*} [AddCommMonoid α] [TopologicalSpace α]
     {f : ι → α} (hf : (Function.support f).Finite) : Summable f :=
@@ -1834,7 +1836,7 @@ private lemma summable_eighth_mul_pow (k : ℕ) :
   simp only [Function.comp_apply, Nat.cast_succ, mul_comm]
 
 set_option maxHeartbeats 600000 in
-/-- Core smoothed-box discrepancy estimate (eqs. 5.7--5.10) for any box with sides in `[0, 2T]`. -/
+/-- Core smoothed-box discrepancy estimate for any box with sides in `[0, 2T]`. -/
 private lemma smooth_box_discrepancy_bound (d : ℕ) (Γ : UnitLattice d) (cΓ : ℝ)
     (hd : 2 ≤ d) (hcΓ : 0 < cΓ)
     (hfloor : ∀ n : Fin d → ℤ, n ≠ 0 → cΓ ≤ ∏ j : Fin d, |(Γ.dual.point n) j|) :
@@ -3129,7 +3131,7 @@ private lemma t05_part3 (d : ℕ) (Γ : UnitLattice d) (cΓ : ℝ)
       nlinarith [pow_nonneg (by linarith : 0 ≤ Real.log (2 * T)) d]
   exact abs_le.mpr ⟨hlower, hupper⟩
 
-/-- Target 05 (Lemmas 5.1 and 5.2, eqs. (5.2)--(5.10), 100% unconditional):
+/-- The facts on evenly distributed lattices that are used for the random sets:
 (1) For every `d ≥ 2` and `m₀ ≥ 2`, the monic integer polynomial
     `P_{m₀}(X) = ∏_{j=1}^d (X - 2 m₀ j) - 2` is irreducible over `ℚ` (Eisenstein at `p = 2`)
     and has `d` distinct real roots;

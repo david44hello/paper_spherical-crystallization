@@ -1,7 +1,7 @@
 # Copyright (C) Dave Goel 2026--now. Licensed under the Apache License 2.0; see LICENSE.
 name = "spherical_crystallization"
 version = "0.1.0"
-defaultTargets = ["SphericalCrystallization"]
+defaultTargets = ["SphericalCrystallization", "RegistrySolution"]
 
 [leanOptions]
 pp.unicode.fun = true
@@ -19,11 +19,7 @@ globs = ["SphericalCrystallization", "SphericalCrystallization.+"]
 leanOptions = { autoImplicit = false, relaxedAutoImplicit = false }
 
 [[lean_lib]]
-name = "Challenge"
-srcDir = "comparator"
-leanOptions = { autoImplicit = false, relaxedAutoImplicit = false }
+name = "RegistryChallenge"
 
 [[lean_lib]]
-name = "Solution"
-srcDir = "comparator"
-leanOptions = { autoImplicit = false, relaxedAutoImplicit = false }
+name = "RegistrySolution"

@@ -3,6 +3,8 @@ module
 
 public import SphericalCrystallization.Theorems.T02_LatticePoisson
 
+/-! # Energies and zeta functions as integrals of theta series (Lemma B.1) -/
+
 @[expose] public section
 
 namespace SphericalCrystallization
@@ -10,7 +12,7 @@ namespace SphericalCrystallization
 open scoped BigOperators Topology ENNReal Matrix Classical
 open MeasureTheory Filter
 
-/-! ### Part 1: Measure, Scaling, and Change-of-Variables Helpers -/
+/-! ### Measure, Scaling, and Change-of-Variables Helpers -/
 
 /-- Total measure of `Set.univ` under `M.volMeasure` equals `ENNReal.ofReal M.vol`. -/
 lemma volMeasure_univ_eq {d m : ℕ} (M : HomogeneousManifold d m) :
@@ -269,9 +271,9 @@ lemma sub_gaussH {m N : ℕ} (A : ℝ) (d : ℕ) (x : Fin N → Euc m) (t : ℝ)
     nsmul_eq_mul, mul_one]
   field_simp [hN']
 
-/-! ### Part 2: Exact Manifold Mellin Identities (All 5 Regimes) -/
+/-! ### The energies of points on `M` as integrals of Gaussian sums -/
 
-/-- `rieszEnergy s X.1` positive Mellin identity for ALL `s > 0` (`q = s / 2 > 0`). -/
+/-- `rieszEnergy s X.1` positive Mellin identity for all `s > 0` (`q = s / 2 > 0`). -/
 lemma rieszEnergy_mellin_pos {d m N : ℕ} (M : HomogeneousManifold d m) (X : Config M.carrier N)
     (hN : 2 ≤ N) {s : ℝ} (hs : 0 < s) :
     IntegrableOn (fun t : ℝ => t ^ (s / 2 - 1) * (gaussH M.vol d X.1 t - 1)) (Set.Ioi 0) volume ∧
@@ -1651,7 +1653,7 @@ lemma rieszEnergy_mellin_crit {d m : ℕ} (M : HomogeneousManifold d m) (hd : 2 
     rw [hrem_def, hlog_R2]
     ring
 
-/-! ### Part 3: Lattice Theta Decay & Exact Epstein Zeta Identities -/
+/-! ### Lattice Theta Decay & Exact Epstein Zeta Identities -/
 
 /-- Positive-definite lower bound for `‖Λ.point n‖^2` on any `UnitLattice d`. -/
 lemma unitLattice_norm_sq_ge {d : ℕ} (Λ : UnitLattice d) :
@@ -2583,177 +2585,7 @@ lemma hasDerivAt_pi_neg_rpow_mul_Gamma_add_one :
       hIBP_01, hIBP_1i]
   rwa [hval_eq] at hderiv_h
 
-/-- Exact derivative `Z'_Λ(0) = Λ.epsteinZetaDerivZero` for every `UnitLattice d` (`d ≥ 2`). -/
-lemma epsteinZeta_hasDerivAt_zero {d : ℕ} (Λ : UnitLattice d) (hd : 2 ≤ d) :
-    HasDerivAt Λ.epsteinZeta Λ.epsteinZetaDerivZero 0 := by
-  let p : ℝ := (d : ℝ) / 2
-  have hp_pos : 0 < p := by
-    dsimp only [p]
-    have hd2 : (2 : ℝ) ≤ (d : ℝ) := by exact_mod_cast hd
-    linarith
-  let F : ℝ → ℝ := fun q =>
-    ∫ t in Set.Ioi (1 : ℝ),
-      ((Λ.thetaSeries t - 1) * t ^ (q - 1) + (Λ.dual.thetaSeries t - 1) * t ^ (p - q - 1))
-  let h : ℝ → ℝ := fun q => Real.pi ^ (-q) * Real.Gamma (q + 1)
-  let g : ℝ → ℝ := fun q => (h q)⁻¹
-  -- Continuity of F at 0 via dominated convergence
-  have hF_cont : ContinuousAt F 0 := by
-    let bound : ℝ → ℝ := fun t =>
-      (Λ.thetaSeries t - 1) * t ^ (-1 / 2 : ℝ) + (Λ.dual.thetaSeries t - 1) * t ^ (p - 1 / 2)
-    have hbound_int : IntegrableOn bound (Set.Ioi 1) volume :=
-      (unitLattice_theta_rpow_integrableOn Λ (-1 / 2 : ℝ)).add
-        (unitLattice_theta_rpow_integrableOn Λ.dual (p - 1 / 2))
-    refine continuousAt_of_dominated (bound := bound) ?_ ?_ hbound_int ?_
-    · exact Eventually.of_forall fun q =>
-        ((unitLattice_theta_rpow_integrableOn Λ (q - 1)).add
-          (unitLattice_theta_rpow_integrableOn Λ.dual (p - q - 1))).aestronglyMeasurable
-    · filter_upwards [Metric.ball_mem_nhds (0 : ℝ) (by norm_num : (0 : ℝ) < 1 / 2)] with q hq
-      have hq_abs : |q| < 1 / 2 := by simpa [Real.dist_eq] using hq
-      have hq_lo : -1 / 2 < q := by linarith [(abs_lt.mp hq_abs).1]
-      have hq_hi : q < 1 / 2 := (abs_lt.mp hq_abs).2
-      filter_upwards [ae_restrict_mem measurableSet_Ioi] with t ht
-      have ht0 : 0 < t := lt_trans zero_lt_one ht
-      have ht1 : (1 : ℝ) ≤ t := le_of_lt ht
-      have hnn : 0 ≤ (Λ.thetaSeries t - 1) * t ^ (q - 1) +
-          (Λ.dual.thetaSeries t - 1) * t ^ (p - q - 1) :=
-        add_nonneg
-          (mul_nonneg (unitLattice_theta_sub_one_nonneg Λ ht0) (Real.rpow_nonneg ht0.le _))
-          (mul_nonneg (unitLattice_theta_sub_one_nonneg Λ.dual ht0) (Real.rpow_nonneg ht0.le _))
-      rw [Real.norm_eq_abs, abs_of_nonneg hnn]
-      dsimp only [bound]
-      refine add_le_add ?_ ?_
-      · exact mul_le_mul_of_nonneg_left
-          (Real.rpow_le_rpow_of_exponent_le ht1 (by linarith))
-          (unitLattice_theta_sub_one_nonneg Λ ht0)
-      · exact mul_le_mul_of_nonneg_left
-          (Real.rpow_le_rpow_of_exponent_le ht1 (by linarith))
-          (unitLattice_theta_sub_one_nonneg Λ.dual ht0)
-    · filter_upwards [ae_restrict_mem measurableSet_Ioi] with t ht
-      have ht0 : 0 < t := lt_trans zero_lt_one ht
-      refine ContinuousAt.add ?_ ?_
-      · exact continuousAt_const.mul
-          (ContinuousAt.rpow continuousAt_const (continuousAt_id.sub continuousAt_const) (Or.inl ht0.ne'))
-      · exact continuousAt_const.mul
-          (ContinuousAt.rpow continuousAt_const
-            ((continuousAt_const.sub continuousAt_id).sub continuousAt_const) (Or.inl ht0.ne'))
-  -- Differentiability of g at 0
-  have hh := hasDerivAt_pi_neg_rpow_mul_Gamma_add_one
-  have hh0 : h 0 = 1 := by dsimp only [h]; simp
-  have hg_deriv : HasDerivAt g (-((∫ t in Set.Ioc (0 : ℝ) 1, (Real.exp (-Real.pi * t) - 1) / t) +
-      (∫ t in Set.Ioi (1 : ℝ), Real.exp (-Real.pi * t) / t))) 0 := by
-    have hinv := hh.2.2.inv (by simp : Real.pi ^ (-(0 : ℝ)) * Real.Gamma ((0 : ℝ) + 1) ≠ 0)
-    convert hinv using 1
-    simp
-  have hg0 : g 0 = 1 := by dsimp only [g]; rw [hh0, inv_one]
-  -- Differentiability of q ↦ q * F q at 0 (only requires ContinuousAt F 0!)
-  have hqF_deriv : HasDerivAt (fun q : ℝ => q * F q) (F 0) 0 := by
-    rw [hasDerivAt_iff_tendsto_slope_zero]
-    have hlim : Tendsto (fun t : ℝ => F t) (𝓝[≠] 0) (nhds (F 0)) :=
-      hF_cont.tendsto.mono_left nhdsWithin_le_nhds
-    refine hlim.congr' ?_
-    filter_upwards [self_mem_nhdsWithin] with t ht
-    rw [Set.mem_compl_iff, Set.mem_singleton_iff] at ht
-    simp [smul_eq_mul, ht]
-  -- Differentiability of q ↦ -1 + q / (q - p) + q * F q at 0
-  have hrat_deriv : HasDerivAt (fun q : ℝ => q / (q - p)) (-1 / p) 0 := by
-    have h1 := (hasDerivAt_id (0 : ℝ)).div ((hasDerivAt_id (0 : ℝ)).sub_const p) (by simp; linarith)
-    exact h1.congr_deriv (by simp only [id_eq]; field_simp [hp_pos.ne']; ring)
-  have hbrack_deriv : HasDerivAt (fun q : ℝ => -1 + q / (q - p) + q * F q) (-1 / p + F 0) 0 := by
-    have h1 := ((hasDerivAt_const (0 : ℝ) (-1 : ℝ)).add hrat_deriv).add hqF_deriv
-    exact h1.congr_deriv (by ring)
-  -- Product rule for G q = g q * (-1 + q / (q - p) + q * F q) at 0
-  have hG_deriv : HasDerivAt (fun q : ℝ => g q * (-1 + q / (q - p) + q * F q))
-      (((∫ t in Set.Ioc (0 : ℝ) 1, (Real.exp (-Real.pi * t) - 1) / t) +
-        (∫ t in Set.Ioi (1 : ℝ), Real.exp (-Real.pi * t) / t)) + (-1 / p + F 0)) 0 := by
-    have hprod := hg_deriv.mul hbrack_deriv
-    exact hprod.congr_deriv (by rw [hg0]; ring)
-  -- Chain rule for s ↦ G (s / 2) at s = 0
-  have hcomp_deriv : HasDerivAt (fun s : ℝ => g (s / 2) * (-1 + (s / 2) / (s / 2 - p) + (s / 2) * F (s / 2)))
-      ((1 / 2 : ℝ) * (((∫ t in Set.Ioc (0 : ℝ) 1, (Real.exp (-Real.pi * t) - 1) / t) +
-        (∫ t in Set.Ioi (1 : ℝ), Real.exp (-Real.pi * t) / t)) + (-1 / p + F 0))) 0 := by
-    have hhalf : HasDerivAt (fun s : ℝ => s / 2) (1 / 2 : ℝ) 0 := (hasDerivAt_id (0 : ℝ)).div_const 2
-    have hG0 : HasDerivAt (fun q : ℝ => g q * (-1 + q / (q - p) + q * F q))
-        (((∫ t in Set.Ioc (0 : ℝ) 1, (Real.exp (-Real.pi * t) - 1) / t) +
-          (∫ t in Set.Ioi (1 : ℝ), Real.exp (-Real.pi * t) / t)) + (-1 / p + F 0)) ((0 : ℝ) / 2) := by
-      simpa only [zero_div] using hG_deriv
-    have hc := HasDerivAt.comp (0 : ℝ) hG0 hhalf
-    exact hc.congr_deriv (by ring)
-  -- Show Λ.epsteinZeta s = G (s / 2) for all s near 0
-  have heq_ev : Λ.epsteinZeta =ᶠ[𝓝 0]
-      (fun s : ℝ => g (s / 2) * (-1 + (s / 2) / (s / 2 - p) + (s / 2) * F (s / 2))) := by
-    filter_upwards [Ioo_mem_nhds (by norm_num : (-2 : ℝ) < 0) (by linarith : (0 : ℝ) < 2 * p)] with s hs
-    unfold UnitLattice.epsteinZeta
-    by_cases hs0 : s = 0
-    · subst hs0; simp [hg0]
-    · simp only [hs0, ↓reduceIte]
-      dsimp only [g, h, mellinK, F, p]
-      have hq_ne : s / 2 ≠ 0 := by intro h0; apply hs0; linarith
-      have hG : Real.Gamma (s / 2 + 1) = (s / 2) * Real.Gamma (s / 2) := Real.Gamma_add_one hq_ne
-      have hG1_pos : 0 < Real.Gamma (s / 2 + 1) := Real.Gamma_pos_of_pos (by linarith [hs.1])
-      have hG_ne : Real.Gamma (s / 2) ≠ 0 := by
-        intro h0; rw [h0, mul_zero] at hG; linarith
-      have hpi_inv : (Real.pi ^ (-(s / 2)))⁻¹ = Real.pi ^ (s / 2) := by
-        rw [Real.rpow_neg Real.pi_pos.le, inv_inv]
-      rw [mul_inv, hpi_inv, hG, mul_inv]
-      field_simp [hq_ne, hG_ne]
-  -- Re-check: let's match the derivative value to Λ.epsteinZetaDerivZero!
-  have hval_eq :
-      (1 / 2 : ℝ) * (((∫ t in Set.Ioc (0 : ℝ) 1, (Real.exp (-Real.pi * t) - 1) / t) +
-        (∫ t in Set.Ioi (1 : ℝ), Real.exp (-Real.pi * t) / t)) + (-1 / p + F 0)) =
-        Λ.epsteinZetaDerivZero := by
-    unfold UnitLattice.epsteinZetaDerivZero
-    congr 1
-    have hinv := unitLattice_theta_inv_integral Λ 0
-    have h1i_th := unitLattice_theta_rpow_integrableOn Λ (-1 : ℝ)
-    have h1i_p := integral_Ioi_one_rpow (by linarith : -p - 1 < -1)
-    have h01_rew : ∀ t ∈ Set.Ioc (0 : ℝ) 1,
-        (Λ.thetaSeries t - 1 - t ^ (-(d : ℝ) / 2) + Real.exp (-Real.pi * t)) / t =
-          t ^ ((0 : ℝ) - 1) * (t ^ (-(d : ℝ) / 2) * (Λ.dual.thetaSeries t⁻¹ - 1)) +
-          (Real.exp (-Real.pi * t) - 1) / t := by
-      intro t ht
-      rw [unitLattice_theta_poisson Λ ht.1, zero_sub, Real.rpow_neg_one]
-      field_simp [ht.1.ne']; ring
-    have h1i_rew : ∀ t ∈ Set.Ioi (1 : ℝ),
-        (Λ.thetaSeries t - 1 - t ^ (-(d : ℝ) / 2) + Real.exp (-Real.pi * t)) / t =
-          (Λ.thetaSeries t - 1) * t ^ (-1 : ℝ) - t ^ (-p - 1) + Real.exp (-Real.pi * t) / t := by
-      intro t ht
-      have ht0 : 0 < t := lt_trans zero_lt_one ht
-      rw [Real.rpow_neg_one]
-      have hpow : t ^ (-(d : ℝ) / 2) / t = t ^ (-p - 1) := by
-        rw [div_eq_mul_inv, ← Real.rpow_neg_one, ← Real.rpow_add ht0]; congr 1; dsimp only [p]; ring
-      rw [show (Λ.thetaSeries t - 1 - t ^ (-(d : ℝ) / 2) + Real.exp (-Real.pi * t)) / t =
-          (Λ.thetaSeries t - 1) * t⁻¹ - t ^ (-(d : ℝ) / 2) / t + Real.exp (-Real.pi * t) / t by
-        field_simp [ht0.ne'], hpow]
-    have h01_int : IntegrableOn
-        (fun t : ℝ => (Λ.thetaSeries t - 1 - t ^ (-(d : ℝ) / 2) + Real.exp (-Real.pi * t)) / t)
-        (Set.Ioc 0 1) volume :=
-      (hinv.1.add hh.1).congr_fun (fun t ht => (h01_rew t ht).symm) measurableSet_Ioc
-    have h1i_int : IntegrableOn
-        (fun t : ℝ => (Λ.thetaSeries t - 1 - t ^ (-(d : ℝ) / 2) + Real.exp (-Real.pi * t)) / t)
-        (Set.Ioi 1) volume :=
-      ((h1i_th.sub h1i_p.1).add hh.2.1).congr_fun (fun t ht => (h1i_rew t ht).symm) measurableSet_Ioi
-    have hsub1i : IntegrableOn (fun t : ℝ => (Λ.thetaSeries t - 1) * t ^ (-1 : ℝ) - t ^ (-p - 1))
-        (Set.Ioi 1) volume := h1i_th.sub h1i_p.1
-    rw [← Set.Ioc_union_Ioi_eq_Ioi (zero_le_one : (0 : ℝ) ≤ 1),
-      setIntegral_union Set.Ioc_disjoint_Ioi_same measurableSet_Ioi h01_int h1i_int,
-      setIntegral_congr_fun measurableSet_Ioc h01_rew,
-      setIntegral_congr_fun measurableSet_Ioi h1i_rew,
-      integral_add hinv.1 hh.1, integral_add hsub1i hh.2.1,
-      integral_sub h1i_th h1i_p.1, hinv.2, h1i_p.2]
-    have hF0_eq : F 0 =
-        (∫ t in Set.Ioi (1 : ℝ), (Λ.thetaSeries t - 1) * t ^ (-1 : ℝ)) +
-        (∫ u in Set.Ioi (1 : ℝ), (Λ.dual.thetaSeries u - 1) * u ^ ((d : ℝ) / 2 - 0 - 1)) := by
-      dsimp only [F, p]
-      rw [integral_add (unitLattice_theta_rpow_integrableOn Λ (0 - 1))
-        (unitLattice_theta_rpow_integrableOn Λ.dual ((d : ℝ) / 2 - 0 - 1))]
-      simp only [zero_sub]
-    rw [hF0_eq, show -p - 1 + 1 = -p by ring]
-    field_simp [hp_pos.ne']
-    ring
-  rw [← hval_eq]
-  exact hcomp_deriv.congr_of_eventuallyEq heq_ev
-
-/-! ### Part 4: Analytic-Continuation Pole Cancellation (`s → d⁻`) & Target 02 -/
+/-! ### The poles at `s = d` cancel -/
 
 /-- Equivalent representation of `Λ.epsteinRegularPart` via Poisson summation:
 `Λ.epsteinRegularPart = -(1 / p) + ∫_{1}^∞ ((Θ_Λ(t) - 1) t^(p-1) + (Θ_{Λ^*}(t) - 1) t^(-1)) dt`. -/
@@ -3051,7 +2883,7 @@ lemma pole_cancellation_tendsto {d m : ℕ} (M : HomogeneousManifold d m) (Λ : 
     rw [hpp, Real.rpow_neg_one]
     field_simp [hne, hne']
     ring
-  -- 7. Combine all 3 terms!
+  -- 7. Combine all 3 terms.
   have hpowA_lim : Tendsto (fun q : ℝ => M.vol ^ (-q / p)) (𝓝[<] p) (nhds M.vol⁻¹) := by
     have hca : ContinuousAt (fun q : ℝ => M.vol ^ (-q / p)) p :=
       ContinuousAt.rpow continuousAt_const (continuousAt_id.neg.div_const p) (Or.inl M.vol_pos.ne')
@@ -3079,87 +2911,5 @@ lemma pole_cancellation_tendsto {d m : ℕ} (M : HomogeneousManifold d m) (Λ : 
   filter_upwards [nhdsWithin_le_nhds (Ioi_mem_nhds (Nat.cast_pos.mpr (by omega : 0 < d))),
     self_mem_nhdsWithin] with s hs0 hsd
   exact (hdecomp s ⟨hs0, hsd⟩).symm
-
-/-- Target 02 (Lemma 3.2, eqs. (3.12)--(3.19) and eq. (1.11)):
-(1) All five exact Mellin identities for `E_s(X_N)` (`s > d`, `0 < s < d`, `-2 < s < 0`,
-    critical `s = d`) and `E_log(X_N)` on any `HomogeneousManifold d m` (`d ≥ 2`);
-(2) Gaussian Poisson summation `Θ_Λ(t) = t^(-d/2) Θ_{Λ^*}(t⁻¹)` and exact Epstein zeta
-    identities (`s > d`, `0 < s < d`, `-2 < s < 0`, and derivative `Z'_Λ(0)`) for every
-    `UnitLattice d` (`d ≥ 2`);
-(3) Exact analytic-continuation pole-cancellation limit
-    `lim_{s → d⁻} [I_s(M) + A^(-s/d) Z_Λ(s)] = C_{d,d}(M) = (K(p)/A)(c_M + j_Λ - log A / p)`. -/
-theorem t02_exact_mellin_identities_and_pole_cancellation :
-    (∀ (d m N : ℕ) (M : HomogeneousManifold d m) (X : Config M.carrier N),
-      2 ≤ d → 2 ≤ N →
-      (∀ s : ℝ, (d : ℝ) < s →
-        rieszEnergy s X.1 =
-          M.vol ^ (-s / (d : ℝ)) * (N : ℝ) ^ (1 + s / (d : ℝ)) * mellinK (s / 2) *
-            ∫ t in Set.Ioi (0 : ℝ), t ^ (s / 2 - 1) * (gaussH M.vol d X.1 t - 1)) ∧
-      (∀ s : ℝ, 0 < s → s < (d : ℝ) →
-        rieszEnergy s X.1 - contRieszEnergy M.probMeasure s * (N : ℝ) ^ 2 =
-          M.vol ^ (-s / (d : ℝ)) * (N : ℝ) ^ (1 + s / (d : ℝ)) * mellinK (s / 2) *
-            ∫ t in Set.Ioi (0 : ℝ),
-              t ^ (s / 2 - 1) * (gaussD M.volMeasure M.basePoint M.vol d X.1 t - 1)) ∧
-      (∀ s : ℝ, -2 < s → s < 0 →
-        rieszEnergy s X.1 - contRieszEnergy M.probMeasure s * (N : ℝ) ^ 2 =
-          M.vol ^ (-s / (d : ℝ)) * (N : ℝ) ^ (1 + s / (d : ℝ)) * mellinK (s / 2) *
-            ∫ t in Set.Ioi (0 : ℝ),
-              t ^ (s / 2 - 1) * gaussD M.volMeasure M.basePoint M.vol d X.1 t) ∧
-      (logEnergy X.1 - contLogEnergy M.probMeasure * (N : ℝ) ^ 2 +
-          (1 / (d : ℝ)) * (N : ℝ) * Real.log (N : ℝ) -
-          (Real.log M.vol / (d : ℝ)) * (N : ℝ) =
-        ((N : ℝ) / 2) * ∫ t in Set.Ioi (0 : ℝ),
-          (gaussD M.volMeasure M.basePoint M.vol d X.1 t - 1 + Real.exp (-Real.pi * t)) / t)) ∧
-    (∀ (d m : ℕ) (M : HomogeneousManifold d m), 2 ≤ d →
-      ∃ rem : ℕ → ℝ, Tendsto rem atTop (nhds 0) ∧
-        ∀ (N : ℕ) (X : Config M.carrier N), 2 ≤ N →
-          rieszEnergy (d : ℝ) X.1 =
-            (unitBallVol d / M.vol) * (N : ℝ) ^ 2 * Real.log (N : ℝ) +
-            (mellinK ((d : ℝ) / 2) / M.vol) * (N : ℝ) ^ 2 *
-              (manifoldCritConst M.volMeasure M.basePoint d -
-                Real.log M.vol / ((d : ℝ) / 2) + rem N +
-                (∫ t in Set.Ioc (0 : ℝ) 1,
-                  t ^ ((d : ℝ) / 2 - 1) *
-                    (gaussD M.volMeasure M.basePoint M.vol d X.1 t - 1)) +
-                (∫ t in Set.Ioi (1 : ℝ),
-                  t ^ ((d : ℝ) / 2 - 1) * (gaussH M.vol d X.1 t - 1)))) ∧
-    (∀ (d : ℕ) (Λ : UnitLattice d), 2 ≤ d →
-      (∀ t : ℝ, 0 < t → Λ.thetaSeries t = t ^ (-(d : ℝ) / 2) * Λ.dual.thetaSeries t⁻¹) ∧
-      (∀ s : ℝ, (d : ℝ) < s → Λ.epsteinZeta s = Λ.epsteinZetaDirect s) ∧
-      (∀ s : ℝ, 0 < s → s < (d : ℝ) →
-        Λ.epsteinZeta s = mellinK (s / 2) *
-          ∫ t in Set.Ioi (0 : ℝ),
-            t ^ (s / 2 - 1) * (Λ.thetaSeries t - 1 - t ^ (-(d : ℝ) / 2))) ∧
-      (∀ s : ℝ, -2 < s → s < 0 →
-        Λ.epsteinZeta s = mellinK (s / 2) *
-          ∫ t in Set.Ioi (0 : ℝ),
-            t ^ (s / 2 - 1) * (Λ.thetaSeries t - t ^ (-(d : ℝ) / 2))) ∧
-      HasDerivAt Λ.epsteinZeta Λ.epsteinZetaDerivZero 0) ∧
-    (∀ (d m : ℕ) (M : HomogeneousManifold d m) (Λ : UnitLattice d), 2 ≤ d →
-      Tendsto
-        (fun s : ℝ => contRieszEnergy M.probMeasure s + M.vol ^ (-s / (d : ℝ)) * Λ.epsteinZeta s)
-        (𝓝[<] (d : ℝ))
-        (nhds (criticalEnergyConst M.volMeasure M.basePoint M.vol Λ))) := by
-  refine ⟨?_, ?_, ?_, ?_⟩
-  · intro d m N M X hd hN
-    refine ⟨?_, ?_, ?_, ?_⟩
-    · intro s hs
-      exact (rieszEnergy_mellin_pos M X hN (lt_trans (Nat.cast_pos.mpr (by omega)) hs)).2
-    · intro s hs0 hsd
-      exact rieszEnergy_mellin_subcrit M X hd hN hs0 hsd
-    · intro s hs0 hs1
-      exact rieszEnergy_mellin_neg M X hN hs0 hs1
-    · exact logEnergy_mellin M X hd hN
-  · intro d m M hd
-    exact rieszEnergy_mellin_crit M hd
-  · intro d Λ hd
-    refine ⟨?_, ?_, ?_, ?_, ?_⟩
-    · intro t ht; exact unitLattice_theta_poisson Λ ht
-    · intro s hs; exact epsteinZeta_eq_direct Λ hd hs
-    · intro s hs0 hsd; exact epsteinZeta_eq_subcrit Λ hs0 hsd
-    · intro s hs0 hs1; exact epsteinZeta_eq_neg Λ hs0 hs1
-    · exact epsteinZeta_hasDerivAt_zero Λ hd
-  · intro d m M Λ hd
-    exact pole_cancellation_tendsto M Λ hd
 
 end SphericalCrystallization

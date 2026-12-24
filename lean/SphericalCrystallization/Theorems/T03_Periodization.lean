@@ -3,6 +3,8 @@ module
 
 public import SphericalCrystallization.Theorems.T02_MellinEpstein
 
+/-! # The Gaussian lower bound (Proposition 3.1) -/
+
 @[expose] public section
 
 namespace SphericalCrystallization
@@ -10,7 +12,7 @@ namespace SphericalCrystallization
 open scoped BigOperators Topology ENNReal Matrix Classical
 open MeasureTheory Filter
 
-/-! ### Part 1: Basic Helpers & Proposition 3.1 (Universal Gaussian Periodization Lower Bound) -/
+/-! ### The Gaussian lower bound -/
 
 /-- Any magic lattice has dimension `d ∈ {2, 8, 24}`, hence `2 ≤ d`. -/
 lemma two_le_of_isMagicLattice {d : ℕ} {Λ : UnitLattice d} (hmag : IsMagicLattice d Λ) :
@@ -217,7 +219,7 @@ lemma tsum_int_gaussian_tail_le {d : ℕ} {a : ℝ} (ha : 1 ≤ a) :
 def gridCube {d : ℕ} (s : ℝ) (z : Fin d → ℤ) : Set (Euc d) :=
   { w : Euc d | ∀ r : Fin d, (z r : ℝ) * s ≤ w r ∧ w r < ((z r : ℝ) + 1) * s }
 
-/-- Volume bounds (eq. 3.4) for the retained grid cubes covering a `BiLipschitzAtlas`. -/
+/-- Volume bounds for the retained grid cubes covering a `BiLipschitzAtlas`. -/
 lemma retained_cubes_volume_bounds {d m N : ℕ} (M : HomogeneousManifold d m)
     (hd : 0 < d) (hN : 0 < N) {ε : ℝ} (hε0 : 0 < ε)
     (atl : BiLipschitzAtlas d m M.carrier M.volMeasure ε)
@@ -772,7 +774,7 @@ lemma padded_box_pair_le {d Mc : ℕ} (hd : 0 < d) (hMc : 0 < Mc)
       le_trans (le_trans (le_trans hle_comp hinj_le) htail_q_le) (by rw [ha_neg])
     linarith
 
-/-- Fixed-`N` padded-box periodization inequality (eqs. 3.6–3.10):
+/-- Fixed-`N` padded-box periodization inequality:
 given `cQ` covering `M` and `GaussianUniversalOptimality Λ`,
 `Λ.thetaSeries (t * (1 + ε)^2 * η^(-2/d)) ≤ gaussH + N * ((1 + 4 exp(-4 π t (1+ε)^2 g^2))^d - 1)`. -/
 lemma padded_box_periodic_bound {d m N : ℕ} (Λ : UnitLattice d) (M : HomogeneousManifold d m)
@@ -1030,7 +1032,7 @@ lemma padded_box_periodic_bound {d m N : ℕ} (Λ : UnitLattice d) (M : Homogene
     exact hmul
   exact le_trans huo_ineq hper_le
 
-/-- Proposition 3.1 (Universal Gaussian periodization lower bound):
+/-- Proposition 3.1, the Gaussian lower bound:
 for any magic lattice `Λ` obeying `GaussianUniversalOptimality Λ`, any sequence `(X_N)` on `M`,
 and any `t > 0`, `liminf_{N → ∞} H_N(t) ≥ Θ_Λ(t)`. -/
 lemma gaussH_universal_liminf_ge {d m : ℕ} (Λ : UnitLattice d) (M : HomogeneousManifold d m)

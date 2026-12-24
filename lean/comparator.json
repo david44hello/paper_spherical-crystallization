@@ -1,22 +1,24 @@
 {
-  "challenge_module": "Challenge",
-  "solution_module": "Solution",
-  "theorem_names": [
-    "SphericalCrystallization.t01_charts_row_integral_and_bochner",
-    "SphericalCrystallization.t02_exact_mellin_identities_and_pole_cancellation",
-    "SphericalCrystallization.t03_universal_gaussian_lower_bound_and_shell_saturation",
-    "SphericalCrystallization.t04_critical_and_hypersingular_asymptotics",
-    "SphericalCrystallization.t05_dual_lattice_floor_and_box_discrepancy",
-    "SphericalCrystallization.t06_double_box_ibp_and_subcritical_log_asymptotics",
-    "SphericalCrystallization.t07_macroscopic_equidistribution_and_even_lattice_rigidity",
-    "SphericalCrystallization.t08_universal_local_lattice_crystallization",
-    "SphericalCrystallization.t09_gruber_hexagonal_conjecture_and_stolarsky_discrepancy",
-    "SphericalCrystallization.t10_disk_counterexamples_gruber_refutation"
-  ],
+  "challenge_module": "RegistryChallenge",
+  "solution_module": "RegistrySolution",
   "definition_names": [],
+  "theorem_names": [
+    "SphericalCrystallization.epstein_zeta_continuation",
+    "SphericalCrystallization.leech_lattice_exists",
+    "SphericalCrystallization.theorem_1_1_uniform_distribution",
+    "SphericalCrystallization.theorem_1_1_local_crystallization",
+    "SphericalCrystallization.theorem_1_1_hexagonal",
+    "SphericalCrystallization.corollary_1_2_gruber_sphere",
+    "SphericalCrystallization.theorem_1_4_critical_energy",
+    "SphericalCrystallization.equation_1_12",
+    "SphericalCrystallization.theorem_1_4_critical_energy_sphere",
+    "SphericalCrystallization.theorem_1_4_hypersingular_energy",
+    "SphericalCrystallization.proposition_1_5_disk"
+  ],
   "permitted_axioms": [
     "propext",
     "Classical.choice",
     "Quot.sound"
-  ]
+  ],
+  "enable_nanoda": true
 }

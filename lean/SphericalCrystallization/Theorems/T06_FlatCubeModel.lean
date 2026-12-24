@@ -4,6 +4,8 @@ module
 public import SphericalCrystallization.Core.Basic
 public import SphericalCrystallization.Theorems.T05_DualFloorBoxDisc
 
+/-! # Integration by parts over boxes -/
+
 @[expose] public section
 
 namespace SphericalCrystallization
@@ -11,7 +13,7 @@ namespace SphericalCrystallization
 open scoped BigOperators Topology ENNReal Matrix Classical
 open MeasureTheory Filter
 
-/-! ### Part 1: Coordinate-factorized `d`-dimensional box IBP and double Gaussian box IBP (eqs. 5.19--5.20) -/
+/-! ### Coordinate-factorized `d`-dimensional box IBP and double Gaussian box IBP -/
 
 /-- Set-integral of a product function over an axis-aligned box in `Fin d → ℝ`. -/
 lemma setIntegral_univ_pi_prod {d : ℕ} (S : Fin d → Set ℝ) (f : Fin d → ℝ → ℝ)
@@ -118,7 +120,7 @@ lemma isCompact_boxI {d : ℕ} (a b : Fin d → ℝ) (I : Finset (Fin d)) :
     IsCompact (boxI a b I) :=
   isCompact_univ_pi fun r => by split_ifs <;> exact isCompact_Icc
 
-/-- Exact `d`-dimensional box integration by parts (eq. 5.19) for any coordinate-factorized
+/-- Exact `d`-dimensional box integration by parts for any coordinate-factorized
 function `x ↦ ∏ r, φ r (x r)` against atomic minus Lebesgue signed measure on `axisBox a b`. -/
 theorem boxSignedInt_prod {d : ℕ} (a b : Fin d → ℝ) (P : Finset (Fin d → ℝ))
     (φ φ' : Fin d → ℝ → ℝ)
@@ -311,7 +313,7 @@ theorem boxSignedInt_prod {d : ℕ} (a b : Fin d → ℝ) (P : Finset (Fin d →
   rw [Finset.card_filter, Nat.cast_sum]
   refine Finset.sum_congr rfl fun p _ => by by_cases h : ∀ r ∈ I, p r ≤ u r <;> simp [h]
 
-/-! ### 1D Gaussian kernel and its derivatives, and double box IBP (eq. 5.20) -/
+/-! ### 1D Gaussian kernel and its derivatives, and double box IBP -/
 
 /-- 1D Gaussian kernel `g_t(u, v) = exp(-π t (u - v)^2)`. -/
 noncomputable def gauss1D (t u v : ℝ) : ℝ :=
@@ -379,7 +381,7 @@ lemma hasDerivAt_gauss1D_dxdy (t u v : ℝ) :
   convert hlin.mul hexp using 1
   unfold gauss1D_dx; ring
 
-/-- Coordinate kernel factor for double box IBP (eq. 5.20). -/
+/-- Coordinate kernel factor for double box IBP. -/
 noncomputable def gaussKern1D {d : ℕ} (t : ℝ) (b b' : Fin d → ℝ)
     (I J : Finset (Fin d)) (r : Fin d) (u v : ℝ) : ℝ :=
   if r ∈ I then
@@ -394,7 +396,7 @@ noncomputable def boxGaussEnergy {d : ℕ} (a b a' b' : Fin d → ℝ)
     ∫ x in axisBox a b, ((∑ q ∈ P', gaussProd t x q) - ∫ y in axisBox a' b', gaussProd t x y)
 
 set_option maxHeartbeats 600000 in
-/-- Exact `2d`-variable double box integration by parts for the Gaussian kernel (eq. 5.20). -/
+/-- Exact `2d`-variable double box integration by parts for the Gaussian kernel. -/
 theorem double_box_ibp_gaussian {d : ℕ} (a b a' b' : Fin d → ℝ)
     (P P' : Finset (Fin d → ℝ)) (t : ℝ)
     (hab : ∀ r, a r ≤ b r) (hab' : ∀ r, a' r ≤ b' r)
@@ -626,7 +628,7 @@ theorem double_box_ibp_gaussian {d : ℕ} (a b a' b' : Fin d → ℝ)
   rw [Finset.sum_congr rfl fun J _ => houter J]
   exact Finset.sum_comm
 
-/-! ### Deterministic double-box IBP bounds (Lemma 5.4 analytic engine) -/
+/-! ### Deterministic double-box IBP bounds -/
 
 /-- Very-low-frequency deterministic bound (`0 < t ≤ L^{-2}`):
 if `P ⊆ [0, L]^d` has exact cardinality `L^d` (so `boxDisc` vanishes for `I = ∅`) and

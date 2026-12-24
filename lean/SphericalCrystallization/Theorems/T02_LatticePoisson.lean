@@ -3,6 +3,8 @@ module
 
 public import SphericalCrystallization.Theorems.T02_ScalarMellin
 
+/-! # Poisson summation for the theta series of a lattice, (1.4) -/
+
 @[expose] public section
 
 namespace SphericalCrystallization
@@ -224,7 +226,7 @@ lemma poisson_1d_gaussian {a : ℝ} (ha : 0 < a) (s w : ℝ) :
 set_option maxHeartbeats 400000 in
 /-- Exact Gaussian multivariate Poisson summation with Schur-complement induction:
 for any `n`-dimensional symmetric positive-definite matrix `A` (`x ⬝ᵥ A *ᵥ x ≥ c ∑ x_i^2`)
-and any shift `w : Fin n → ℝ`, `0 < A.det` AND
+and any shift `w : Fin n → ℝ`, `0 < A.det` and
 `∑_{k : Fin n → ℤ} exp(-π ⟨k, A k⟩ + 2πi ⟨w, k⟩) = (det A)^(-1/2) ∑_{m : Fin n → ℤ} exp(-π ⟨m - w, A⁻¹ (m - w)⟩)`. -/
 lemma multivariate_gaussian_poisson :
     ∀ (n : ℕ) (A : Matrix (Fin n) (Fin n) ℝ) (w : Fin n → ℝ) (c : ℝ),
@@ -360,7 +362,7 @@ lemma multivariate_gaussian_poisson :
           rw [hrest, add_zero, hAU'_row0_0]
           simp only [Fin.val_zero, pow_zero, one_mul, Fin.succAbove_zero, hAU'_sub]
         rw [← mul_one A.det, ← hU'_det, ← Matrix.det_mul, hdet_AU]
-      -- Get 0 < S.det directly from IH on n!
+      -- `0 < S.det` is the induction hypothesis.
       have hS_det_pos : 0 < S.det := (multivariate_gaussian_poisson n S 0 c hS_symm hc hS_pd).1
       have hS_det_ne : S.det ≠ 0 := hS_det_pos.ne'
       have hA_det_pos : 0 < A.det := by rw [hdet_schur]; exact mul_pos ha hS_det_pos
@@ -604,7 +606,7 @@ lemma multivariate_gaussian_poisson :
         rw [← Complex.ofReal_mul, hdet_schur, Real.mul_rpow ha.le hS_det_pos.le]
       rw [hpref]
       congr 1
-      -- Positive definiteness of A⁻¹ directly from A!
+      -- `A⁻¹` is positive definite because `A` is.
       have hAinv_pd : ∃ c' : ℝ, 0 < c' ∧ ∀ x : Fin (n + 1) → ℝ,
           c' * ∑ i, (x i) ^ 2 ≤ dotProduct x (A⁻¹.mulVec x) := by
         let sph : Set (Euc (n + 1)) := Metric.sphere 0 1

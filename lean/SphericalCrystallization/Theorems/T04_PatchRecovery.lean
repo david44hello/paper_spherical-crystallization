@@ -7,6 +7,8 @@ public import SphericalCrystallization.Theorems.T02_MellinEpstein
 public import SphericalCrystallization.Theorems.T03_Periodization
 import Mathlib.Analysis.InnerProductSpace.Calculus
 
+/-! # Lattice cells, separated sets of points, and the error at large scales (Lemmas 4.1 and C.1) -/
+
 @[expose] public section
 
 namespace SphericalCrystallization
@@ -14,10 +16,9 @@ namespace SphericalCrystallization
 open scoped BigOperators Topology ENNReal Matrix Classical
 open MeasureTheory Filter
 
-/-! ### Section 1: Exact mixed-Hessian double-difference integral formula (eqs. 4.11–4.12) -/
+/-! ### Exact mixed-Hessian double-difference integral formula -/
 
-/-- Exact mixed-Hessian double-difference integral formula for `G_t(x, y) = exp(-π t ‖x - y‖^2)`
-(eqs. 4.11--4.12 of the paper, Conjunct 1 of Target 04). -/
+/-- Exact mixed-Hessian double-difference integral formula for `G_t(x, y) = exp(-π t ‖x - y‖^2)`. -/
 lemma mixed_hessian_double_diff {m : ℕ} {t : ℝ} (y₁ y₂ w z : Euc m) :
     Real.exp (-Real.pi * t * ‖y₁ - y₂‖ ^ 2) - Real.exp (-Real.pi * t * ‖y₁ - z‖ ^ 2) -
       Real.exp (-Real.pi * t * ‖w - y₂‖ ^ 2) + Real.exp (-Real.pi * t * ‖w - z‖ ^ 2) =
@@ -117,7 +118,7 @@ lemma mixed_hessian_double_diff {m : ℕ} {t : ℝ} (y₁ y₂ w z : Euc m) :
   ring
 
 /-- Pointwise bound on the mixed-Hessian double difference when `‖w - y₁‖ ≤ D`, `‖z - y₂‖ ≤ D`,
-and `t ∈ (0, 1]` (eq. 4.13). -/
+and `t ∈ (0, 1]`. -/
 lemma mixed_hessian_double_diff_bound {m : ℕ} {t D : ℝ} (ht0 : 0 < t) (ht1 : t ≤ 1)
     (hD : 0 ≤ D) {y₁ y₂ w z : Euc m} (hw : ‖w - y₁‖ ≤ D) (hz : ‖z - y₂‖ ≤ D) :
     |Real.exp (-Real.pi * t * ‖y₁ - y₂‖ ^ 2) - Real.exp (-Real.pi * t * ‖y₁ - z‖ ^ 2) -
@@ -263,7 +264,7 @@ lemma mixed_hessian_double_diff_bound {m : ℕ} {t D : ℝ} (ht0 : 0 < t) (ht1 :
         norm_setIntegral_le_of_norm_le_const (by simp) (fun u hu => hinner_le u hu)
     _ = C := by simp [Real.volume_real_Icc]
 
-/-! ### Section 2: Fundamental parallelotope of a `UnitLattice d` -/
+/-! ### Fundamental parallelotope of a `UnitLattice d` -/
 
 /-- The linear map `x ↦ Λ.basis.mulVec x` on `Euc d`. -/
 noncomputable def unitLatticeLinMap {d : ℕ} (Λ : UnitLattice d) : Euc d →ₗ[ℝ] Euc d :=
@@ -452,7 +453,7 @@ lemma unitLattice_min_dist_pos {d : ℕ} (Λ : UnitLattice d) :
       _ ≤ ‖Λ.point (v - v')‖ ^ 2 := hlb (v - v')
   exact Real.sqrt_le_iff.mpr ⟨norm_nonneg _, hsq⟩
 
-/-! ### Section 3: Chart image measurability & separated-configuration row bounds -/
+/-! ### Chart image measurability & separated-configuration row bounds -/
 
 /-- Image of a Borel measurable subset of a compact set under a continuous injective map
 between Euclidean spaces is Borel measurable. -/
@@ -487,8 +488,7 @@ lemma continuousOn_injOn_image_measurableSet {d m : ℕ} {K E : Set (Euc d)} {f 
   rw [heq]
   exact (MeasurableEmbedding.subtype_coe hfK_closed.measurableSet).measurableSet_image.mpr h_img_sub
 
-/-- Uniform annulus point-count bound for a `c₀`-separated configuration on `M`
-(proof of eqs. 4.3 and 4.6). -/
+/-- Uniform annulus point-count bound for a `c₀`-separated configuration on `M`. -/
 lemma separated_annulus_count {d m N : ℕ} (M : HomogeneousManifold d m) (_hd : 1 ≤ d)
     (hN : 1 ≤ N) {c₀ : ℝ} (hc₀ : 0 < c₀)
     {x : Fin N → Euc m} (hx_mem : ∀ i, x i ∈ M.carrier)
@@ -738,7 +738,7 @@ lemma separated_tail_row_bound {d m N : ℕ} (M : HomogeneousManifold d m) (hd :
             (hsum_able.sum_le_tsum (Finset.Ico K₀ Kmax) fun _ _ => by positivity) hc_nn
 
 /-- Large-`t` exponential bound `H_N(t) - 1 ≤ C_tail * exp(-π c₀^2 t / 2)` for `t ≥ 1`
-on any `c₀`-separated configuration (Lemma 4.2(2), eq. 4.5). -/
+on any `c₀`-separated configuration. -/
 lemma separated_large_t_bound {d m N : ℕ} (M : HomogeneousManifold d m) (hd : 1 ≤ d)
     (hN : 1 ≤ N) {c₀ : ℝ} (hc₀ : 0 < c₀)
     {x : Fin N → Euc m} (hx_mem : ∀ i, x i ∈ M.carrier)
@@ -814,7 +814,7 @@ lemma separated_large_t_bound {d m N : ℕ} (M : HomogeneousManifold d m) (hd : 
         field_simp [hN_posR.ne']
 
 /-- Small-`t` row sum bound `∑_j exp(-π t (R ‖x_i - x_j‖)^2) ≤ C' * min(N, t^(-d/2))` for
-`t ∈ (0, 1]` on any `c₀`-separated configuration (eq. 4.9). -/
+`t ∈ (0, 1]` on any `c₀`-separated configuration. -/
 lemma separated_small_t_row_bound {d m : ℕ} (M : HomogeneousManifold d m) (hd : 2 ≤ d)
     {c₀ : ℝ} (hc₀ : 0 < c₀) :
     ∃ C' : ℝ, 0 < C' ∧
@@ -981,7 +981,7 @@ lemma separated_small_t_row_bound {d m : ℕ} (M : HomogeneousManifold d m) (hd 
       _ = (K_ball * C₀ * (2 : ℝ) ^ ((d : ℝ) / 2)) * t ^ (-(d : ℝ) / 2) := by ring
       _ ≤ C' * t ^ (-(d : ℝ) / 2) := by gcongr; exact le_max_right _ _
 
-/-! ### Section 4 & 5: Separated patch-lattice recovery & Mixed-Hessian small-`t` bound (Lemmas 4.1–4.2) -/
+/-! ### Separated patch-lattice recovery & Mixed-Hessian small-`t` bound -/
 
 /-- Greedy placement of `k` additional points in `M.carrier` maintaining uniform rescaled
 separation `c₀` from all existing points, provided `M.ahlforsUpperConst * c₀^d < 1/2`. -/
@@ -1144,7 +1144,7 @@ private lemma cell_double_diff_integral_eq {m : ℕ} (μ : Measure (Euc m)) [IsF
 
 /-- Bochner quadratic decomposition for `gaussD` with respect to a pairwise-disjoint finite
 family of measurable cells `E_α ⊆ M.carrier` of equal volume `M.vol / N` and centers `x_α`
-(Lemma 4.2(1) Fourier splitting, eqs. 4.7--4.14). -/
+(Fourier splitting). -/
 lemma gaussD_bochner_cell_decomp {d m N n₀ : ℕ} (M : HomogeneousManifold d m)
     (hN : 1 ≤ N) (hn₀ : n₀ ≤ N) {t : ℝ} (ht : 0 < t)
     (x : Fin N → Euc m) (hx_mem : ∀ i, x i ∈ M.carrier)
@@ -1572,7 +1572,7 @@ lemma gaussD_bochner_cell_decomp {d m N n₀ : ℕ} (M : HomogeneousManifold d m
       (mul_le_mul (hnorm_int_le S₁ ξ) (hnorm_int_le S₂ ξ) (norm_nonneg _) M.vol_pos.le)
       (hwgt_pos ξ).le
   have hconj_c : starRingEnd ℂ cNC = cNC := Complex.conj_ofReal cN
-  -- Evaluate the 4 integrals in terms of `G`!
+  -- Evaluate the 4 integrals in terms of `G`.
   -- (1) `F_all` -> `N * gaussD`
   have hEval_all : (∫ ξ : Euc m, wgt ξ * ‖F_all ξ‖ ^ 2 ∂volume) =
       (N : ℝ) * gaussD M.volMeasure M.basePoint M.vol d x t := by
@@ -1804,7 +1804,7 @@ lemma gaussD_bochner_cell_decomp {d m N n₀ : ℕ} (M : HomogeneousManifold d m
     simp_rw [hexpand]
     rw [integral_const_mul, hfub_set_set M_omit M_omit]
     dsimp only [cNC]; push_cast; ring
-  -- Combine `hquad_int` with the 4 evaluations and divide by `N`!
+  -- Combine `hquad_int` with the 4 evaluations and divide by `N`.
   rw [hEval_all, hEval_ret, hEval_add, hEval_omit] at hquad_int
   have hdiv : gaussD M.volMeasure M.basePoint M.vol d x t ≤
       (2 * (∑ α : Fin n₀, ∑ β : Fin n₀,

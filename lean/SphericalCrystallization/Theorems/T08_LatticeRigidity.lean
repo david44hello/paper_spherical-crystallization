@@ -4,6 +4,8 @@ module
 public import SphericalCrystallization.Theorems.T07_EquidistRigidity
 public import SphericalCrystallization.Theorems.T08_WeakLimitProps
 
+/-! # The limits lie in lattices of covolume one (Lemma 5.4) -/
+
 @[expose] public section
 
 namespace SphericalCrystallization
@@ -11,7 +13,7 @@ namespace SphericalCrystallization
 open scoped BigOperators Topology ENNReal Matrix Classical
 open MeasureTheory Filter
 
-/-! ### Part 1: Reverse Fatou — `P`-a.s. full-rank even-integral unimodular lattice -/
+/-! ### Reverse Fatou — `P`-a.s. full-rank even-integral unimodular lattice -/
 
 /-- Good base event `IsShellCloud Λ ω`: norm-ordered, locally finite, and all distinct finite
 pairwise distances lie in `Λ.shellRadii`. -/
@@ -81,7 +83,7 @@ lemma isShellCloud_props {d : ℕ} {Λ : UnitLattice d} {ω : Cfg d} (hω : IsSh
   nlinarith
 
 /-- For any `ω` with `IsShellCloud Λ ω` and any `R > 0`, the continuous radial bump sum `∑' k, extCont (radialBump R (R + 1)) (ω k)`
-sandwiches `(cloudSupp ω ∩ Metric.closedBall 0 R).ncard`! -/
+sandwiches `(cloudSupp ω ∩ Metric.closedBall 0 R).ncard`. -/
 lemma isShellCloud_radialBump_sandwich {d : ℕ} {Λ : UnitLattice d} {ω : Cfg d} (hω : IsShellCloud Λ ω)
     {r_min : ℝ} (hr_pos : 0 < r_min) (hr_min : ∀ n : Fin d → ℤ, n ≠ 0 → r_min ≤ ‖Λ.point n‖)
     {R : ℝ} (hR : 1 < R) :
@@ -178,7 +180,7 @@ def HasUnimodularHull {d : ℕ} (Λ : UnitLattice d) (ω : Cfg d) : Prop :=
     (∀ n : Fin d → ℤ, L.point n ∈ AddSubgroup.closure { v : Euc d | ∃ u ∈ cloudSupp ω, v = u - u₀ }) ∧
     (∀ n : Fin d → ℤ, ∃ k : ℤ, ‖evenScale d • L.point n‖ ^ 2 = 2 * (k : ℝ))
 
-/-- Reverse Fatou (Lemma 6.3(2)): `P`-a.s. `ω` generates a full-rank even-integral unit-covolume lattice. -/
+/-- Reverse Fatou: `P`-a.s. `ω` generates a full-rank even-integral unit-covolume lattice. -/
 lemma weak_limit_hasUnimodularHull {d m : ℕ} (Λ : UnitLattice d) (M : HomogeneousManifold d m)
     (hmag : IsMagicLattice d Λ) (X : ∀ N : ℕ, Config M.carrier N)
     (hsat : ∀ t : ℝ, 0 < t → Tendsto (fun N : ℕ => gaussH M.vol d (X N).1 t) atTop (nhds (Λ.thetaSeries t)))
@@ -198,14 +200,14 @@ lemma weak_limit_hasUnimodularHull {d m : ℕ} (Λ : UnitLattice d) (M : Homogen
   -- Deterministic upper bound `C_pack` for `R ≥ 2`:
   let C_pack : ℝ := ((1 + r_min / 2) / (r_min / 2)) ^ d / (volume (Metric.ball (0 : Euc d) 1)).toReal + 1
   have hC_pos : 0 < C_pack := by dsimp [C_pack]; positivity
-  -- Use continuous radial bump density `g_n(ω) := (∑' k, extCont (radialBump (n+2) (n+3)) (ω k)) / vol(B(0, n+2))`!
-  -- Wait: for `n : ℕ`, let `R_n := (n : ℝ) + 2`!
-  -- Notice `g_n(ω) ≥ N_{R_n}(ω) / vol(B(0, R_n))` AND `g_n(ω) ≤ N_{R_n + 1}(ω) / vol(B(0, R_n))`!
+  -- Use continuous radial bump density `g_n(ω) := (∑' k, extCont (radialBump (n+2) (n+3)) (ω k)) / vol(B(0, n+2))`.
+  -- For `n : ℕ`, let `R_n := (n : ℝ) + 2`.
+  -- Here `g_n(ω) ≥ N_{R_n}(ω) / vol(B(0, R_n))` and `g_n(ω) ≤ N_{R_n + 1}(ω) / vol(B(0, R_n))`.
   let R : ℕ → ℝ := fun n => (n : ℝ) + 2
   have hR_gt1 : ∀ n, 1 < R n := fun n => by dsimp [R]; linarith [Nat.cast_nonneg (α := ℝ) n]
   let g : ℕ → Cfg d → ℝ := fun n ω =>
     (∑' k : ℕ, extCont (radialBump (R n) (R n + 1)) (ω k)) / (volume (Metric.ball (0 : Euc d) (R n))).toReal
-  -- Step 1: `∫ ω, g n ω ∂P → 1` as `n → ∞` (from `weak_limit_radial_intensity`!)
+  -- Step 1: `∫ ω, g n ω ∂P → 1` as `n → ∞` (from `weak_limit_radial_intensity`)
   have hg_int_eq : ∀ n : ℕ, Integrable (g n) (P : Measure (Cfg d)) ∧
       (∫ ω, g n ω ∂(P : Measure (Cfg d))) =
         (∫ u : Euc d, radialBump (R n) (R n + 1) u ∂volume) / (volume (Metric.ball (0 : Euc d) (R n))).toReal := fun n => by
@@ -269,8 +271,8 @@ lemma weak_limit_hasUnimodularHull {d m : ℕ} (Λ : UnitLattice d) (M : Homogen
         congr 1; field_simp [hRp.ne']
     exact tendsto_of_tendsto_of_tendsto_of_le_of_le tendsto_const_nhds hhi_lim hlow hhi
   -- Step 2: For every `ω` with `IsShellCloud Λ ω`:
-  -- (a) `g n ω ≤ 2^d * C_pack` for all `n : ℕ` (uniform deterministic bound!).
-  -- (b) `∃ ρ ≤ 1, Tendsto (fun n => g n ω) atTop (nhds ρ)` AND `ρ = 1 → HasUnimodularHull Λ ω`!
+  -- (a) `g n ω ≤ 2^d * C_pack` for all `n : ℕ` (a uniform bound).
+  -- (b) `∃ ρ ≤ 1, Tendsto (fun n => g n ω) atTop (nhds ρ)` and `ρ = 1 → HasUnimodularHull Λ ω`.
   let M_bd : ℝ := (2 : ℝ) ^ d * C_pack
   have hM_pos : 0 < M_bd := by dsimp [M_bd]; positivity
   have hg_le_M : ∀ ω : Cfg d, IsShellCloud Λ ω → ∀ n : ℕ, g n ω ≤ M_bd := fun ω hω n => by
@@ -310,7 +312,7 @@ lemma weak_limit_hasUnimodularHull {d m : ℕ} (Λ : UnitLattice d) (M : Homogen
       _ ≤ C_pack * (2 : ℝ) ^ d := mul_le_mul (hpack.trans hpack_le) hvol_ratio (by positivity) hC_pos.le
       _ = (2 : ℝ) ^ d * C_pack := mul_comm _ _
   -- Step 3: For every `ω` with `IsShellCloud Λ ω`, define `ρ(ω) ≤ 1` such that `g n ω ≤ ρ(ω) + o(1)`
-  -- and `ρ(ω) = 1 → HasUnimodularHull Λ ω`!
+  -- and `ρ(ω) = 1 → HasUnimodularHull Λ ω`.
   have hlimsup_bd : ∀ ω : Cfg d, IsShellCloud Λ ω →
       ∃ ρ : ℝ, 0 ≤ ρ ∧ ρ ≤ 1 ∧
         (∀ ε : ℝ, 0 < ε → ∀ᶠ n : ℕ in atTop, g n ω ≤ ρ + ε) ∧
@@ -366,9 +368,9 @@ lemma weak_limit_hasUnimodularHull {d m : ℕ} (Λ : UnitLattice d) (M : Homogen
           rw [volume_ball_euc (0 : Euc d) (by linarith)]; positivity
         have hsand := (isShellCloud_radialBump_sandwich hω hr_pos hr_min (by dsimp [R]; linarith [Nat.cast_nonneg (α := ℝ) n] : 1 < R n + 1)).1
         rw [show R n + 1 - 1 = R n by ring] at hsand
-        -- `cloudSupp ω ∩ closedBall ⊆ Lat ∩ closedBall`, and `Lat ∩ closedBall` is finite (since `|B.det| > 0`)!
+        -- `cloudSupp ω ∩ closedBall ⊆ Lat ∩ closedBall`, and `Lat ∩ closedBall` is finite (since `|B.det| > 0`).
         have hlat_fin : (Lat ∩ Metric.closedBall (0 : Euc d) (R n + 1)).Finite := by
-          -- Reuse `Binv` box bound!
+          -- Reuse `Binv` box bound.
           let Binv := B⁻¹
           let CB : ℝ := (∑ i : Fin d, ∑ j : Fin d, |Binv i j|) + 1
           let M_b : ℤ := Nat.ceil (CB * (R n + 1 + ‖u₀‖)) + 1
@@ -427,7 +429,7 @@ lemma weak_limit_hasUnimodularHull {d m : ℕ} (Λ : UnitLattice d) (M : Homogen
           have := inv_eq_one.mp hdet1; exact this
         let L : UnitLattice d := ⟨B, hdet_eq1⟩
         exact ⟨hω, u₀, L, hu₀, hsub_Lat, hLat_sub, hLat_even⟩
-    · -- Degenerate span: `ρ = 0`!
+    · -- Degenerate span: `ρ = 0`.
       have hdeg : cloudSupp ω = ∅ ∨ ∃ u₀ ∈ cloudSupp ω, Submodule.span ℝ { v : Euc d | ∃ u ∈ cloudSupp ω, v = u - u₀ } ≠ ⊤ := by
         by_cases hemp : cloudSupp ω = ∅
         · exact Or.inl hemp
@@ -460,7 +462,7 @@ lemma weak_limit_hasUnimodularHull {d m : ℕ} (Λ : UnitLattice d) (M : Homogen
             ((volume (Metric.ball (0 : Euc d) (R n + 1))).toReal /
               (volume (Metric.ball (0 : Euc d) (R n))).toReal) := by field_simp [hvol_pos1.ne', hvol_pos2.ne']
         _ ≤ 0 + ε := by linarith
-  -- Step 4: Reverse Fatou on `F n ω := ENNReal.ofReal (M_bd - g n ω)`!
+  -- Step 4: Reverse Fatou on `F n ω := ENNReal.ofReal (M_bd - g n ω)`.
   let F : ℕ → Cfg d → ℝ≥0∞ := fun n ω => ENNReal.ofReal (M_bd - g n ω)
   have hF_meas : ∀ n : ℕ, AEMeasurable (F n) (P : Measure (Cfg d)) := fun n =>
     ((integrable_const M_bd).sub (hg_int_eq n).1).aestronglyMeasurable.aemeasurable.ennreal_ofReal
@@ -478,7 +480,7 @@ lemma weak_limit_hasUnimodularHull {d m : ℕ} (Λ : UnitLattice d) (M : Homogen
       atTop (nhds (ENNReal.ofReal (M_bd - 1))) :=
     ENNReal.continuous_ofReal.continuousAt.tendsto.comp (tendsto_const_nhds.sub hg_int_tend)
   rw [hlim_rhs.liminf_eq] at hfatou
-  -- Lower bound `liminf_n F n ω ≥ ENNReal.ofReal (M_bd - 1)` a.e., with STRICT inequality whenever `¬HasUnimodularHull Λ ω`!
+  -- Lower bound `liminf_n F n ω ≥ ENNReal.ofReal (M_bd - 1)` a.e., with strict inequality whenever `¬HasUnimodularHull Λ ω`.
   have hpt_ge : ∀ᵐ ω ∂(P : Measure (Cfg d)), ENNReal.ofReal (M_bd - 1) ≤ liminf (fun n => F n ω) atTop := by
     filter_upwards [hshell] with ω hω
     rcases hlimsup_bd ω hω with ⟨ρ, _, hρ_le1, hρ_ev, _⟩
@@ -492,7 +494,7 @@ lemma weak_limit_hasUnimodularHull {d m : ℕ} (Λ : UnitLattice d) (M : Homogen
         ≤ ENNReal.ofReal ((M_bd - (ρ + (ε : ℝ))) + (ε : ℝ)) := ENNReal.ofReal_le_ofReal (by linarith)
       _ ≤ ENNReal.ofReal (M_bd - (ρ + (ε : ℝ))) + ENNReal.ofReal (ε : ℝ) := ENNReal.ofReal_add_le
       _ ≤ liminf (fun n => F n ω) atTop + (ε : ℝ≥0∞) := by rw [ENNReal.ofReal_coe_nnreal]; exact add_le_add hle le_rfl
-  -- Hence `liminf_n F n ω = ENNReal.ofReal (M_bd - 1)` `P`-a.e.!
+  -- Hence `liminf_n F n ω = ENNReal.ofReal (M_bd - 1)` `P`-a.e.
   have hliminf_eq : ∀ᵐ ω ∂(P : Measure (Cfg d)), liminf (fun n => F n ω) atTop = ENNReal.ofReal (M_bd - 1) := by
     have hint_eq : (∫⁻ ω, liminf (fun n => F n ω) atTop ∂(P : Measure (Cfg d))) =
         ∫⁻ _ω, ENNReal.ofReal (M_bd - 1) ∂(P : Measure (Cfg d)) := by
@@ -530,7 +532,7 @@ lemma weak_limit_hasUnimodularHull {d m : ℕ} (Λ : UnitLattice d) (M : Homogen
   rw [ENNReal.toReal_ofReal (by linarith), ENNReal.toReal_ofReal (by linarith)] at hto
   linarith
 
-/-! ### Part 2: Zero missing holes via `M.normal_coord_shift_invariance` (Lemma 6.3(3)) -/
+/-! ### Zero missing holes via `M.normal_coord_shift_invariance` -/
 
 /-- Shifted radial bump `u ↦ radialBump r₁ r₂ (u - v)`. -/
 noncomputable def shiftedBump {d : ℕ} (r₁ r₂ : ℝ) (v u : Euc d) : ℝ :=
@@ -577,21 +579,4 @@ lemma radialBump_lip {d : ℕ} {r₁ r₂ : ℝ} (hr : r₁ < r₂) (u u' : Euc 
 
 /-- Smooth 1D cutoff `max 0 (min 1 (b - x))`, equal to `1` for `x ≤ b - 1` and `0` for `x ≥ b`. -/
 def cut1D (b x : ℝ) : ℝ := max 0 (min 1 (b - x))
-
-lemma cut1D_lip (b x y : ℝ) : |cut1D b x - cut1D b y| ≤ |x - y| := by
-  unfold cut1D
-  have h1 : |min (1 : ℝ) (b - x) - min 1 (b - y)| ≤ |(b - x) - (b - y)| := by
-    rcases le_total 1 (b - x) with hx | hx <;> rcases le_total 1 (b - y) with hy | hy
-    · rw [min_eq_left hx, min_eq_left hy, sub_self, abs_zero]; exact abs_nonneg _
-    · rw [min_eq_left hx, min_eq_right hy, abs_of_nonneg (by linarith), abs_of_nonneg (by linarith)]; linarith
-    · rw [min_eq_right hx, min_eq_left hy, abs_of_nonpos (by linarith), abs_of_nonpos (by linarith)]; linarith
-    · rw [min_eq_right hx, min_eq_right hy]
-  have h2 : |max (0 : ℝ) (min 1 (b - x)) - max 0 (min 1 (b - y))| ≤ |min (1 : ℝ) (b - x) - min 1 (b - y)| := by
-    rcases le_total 0 (min (1 : ℝ) (b - x)) with hx | hx <;> rcases le_total 0 (min (1 : ℝ) (b - y)) with hy | hy
-    · rw [max_eq_right hx, max_eq_right hy]
-    · rw [max_eq_right hx, max_eq_left hy, sub_zero, abs_of_nonneg hx, abs_of_nonneg (by linarith)]; linarith
-    · rw [max_eq_left hx, max_eq_right hy, zero_sub, abs_neg, abs_of_nonneg hy, abs_of_nonpos (by linarith)]; linarith
-    · rw [max_eq_left hx, max_eq_left hy, sub_self, abs_zero]; exact abs_nonneg _
-  refine h2.trans (h1.trans ?_)
-  rw [show (b - x) - (b - y) = -(x - y) by ring, abs_neg]
 

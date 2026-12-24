@@ -6,6 +6,8 @@ public import SphericalCrystallization.Theorems.T05_DualFloorBoxDisc
 public import SphericalCrystallization.Theorems.T06_FlatCubeModel
 public import SphericalCrystallization.Theorems.T06_RandomCube
 
+/-! # Gaussian sums over the random set in a cube -/
+
 @[expose] public section
 
 namespace SphericalCrystallization
@@ -17,7 +19,7 @@ namespace FlatCubeParams
 
 variable {d : ℕ} (P : FlatCubeParams d)
 
-/-! ### Part 1: Shared measurability & integrability helpers for `flatPts` sums -/
+/-! ### Shared measurability & integrability helpers for `flatPts` sums -/
 
 lemma measurable_rCount : Measurable (fun u : Fin d → ℝ => P.rCount u) := by
   let boxL : Set (Fin d → ℝ) := axisBox (fun _ => (0 : ℝ)) (fun _ => (P.L : ℝ))
@@ -220,7 +222,7 @@ lemma flatPts_pair_sum_integrable (K : (Fin d → ℝ) → (Fin d → ℝ) → �
     _ = ((P.L : ℝ) ^ d) ^ 2 * max C 0 := by
         simp [Finset.sum_const, hcard, sq]; ring
 
-/-! ### Part 2: Flat-cube observables, Bochner positivity, curved-to-flat bounds (Lemma 5.5(1)) -/
+/-! ### Flat-cube observables, Bochner positivity, curved-to-flat bounds -/
 
 /-- Flat-cube background Gaussian integral `I_L(u) = L^{-d} ∬_{[0,L]^d × [0,L]^d} exp(-π u ‖x - y‖^2) dx dy`. -/
 noncomputable def I_flat (u : ℝ) : ℝ :=
@@ -228,13 +230,13 @@ noncomputable def I_flat (u : ℝ) : ℝ :=
     ∫ x : Fin d → ℝ in axisBox (fun _ => (0 : ℝ)) (fun _ => (P.L : ℝ)),
       ∫ y : Fin d → ℝ in axisBox (fun _ => (0 : ℝ)) (fun _ => (P.L : ℝ)), gaussProd u x y
 
-/-- Flat-cube expected off-diagonal Gaussian pair sum `S_{L,Γ}(u)` (eq. 5.23). -/
+/-- Flat-cube expected off-diagonal Gaussian pair sum `S_{L,Γ}(u)`. -/
 noncomputable def S_flat (u : ℝ) : ℝ :=
   (1 / (P.L : ℝ) ^ d) *
     ∫ ω, (∑ x ∈ P.flatPts ω, ∑ y ∈ P.flatPts ω,
       if x = y then (0 : ℝ) else gaussProd u x y) ∂P.muFlat
 
-/-- Flat-cube expected Gaussian discrepancy `D_{L,Γ}^{flat}(t)` (eq. 5.16). -/
+/-- Flat-cube expected Gaussian discrepancy `D_{L,Γ}^{flat}(t)`. -/
 noncomputable def D_flat (t : ℝ) : ℝ :=
   (1 / (P.L : ℝ) ^ d) *
     ∫ ω, boxGaussEnergy (fun _ => (0 : ℝ)) (fun _ => (P.L : ℝ))
@@ -518,7 +520,7 @@ lemma curvedCubeEnergy_nonneg {m : ℕ} (ψ : (Fin d → ℝ) → Euc m)
   have htp : 0 < t ^ ((m : ℝ) / 2) := Real.rpow_pos_of_pos ht _
   nlinarith
 
-/-- Curved-to-flat comparison and exact unbiased identity (Lemma 5.5(1), eqs. 5.24, 5.27). -/
+/-- Curved-to-flat comparison and exact unbiased identity. -/
 theorem curvedCubeEnergy_unbiased_bounds {m : ℕ} (ψ : (Fin d → ℝ) → Euc m)
     (hψ_meas : Measurable ψ) (ε : ℝ) (hε0 : 0 < ε) (hε1 : ε < 1 / 2)
     (hbiLip : ∀ x ∈ axisBox (fun _ => (0 : ℝ)) (fun _ => (P.L : ℝ)),
@@ -834,7 +836,7 @@ lemma D_flat_nonneg (t : ℝ) (ht : 0 < t) : 0 ≤ P.D_flat t := by
   rw [heq]
   exact P.curvedCubeEnergy_nonneg _ (EuclideanSpace.equiv (Fin d) ℝ).symm.continuous.measurable _ t ht
 
-/-- Exact flat-cube unbiased identity `D_flat t = 1 + S_flat t - I_flat t` (eq. 5.27). -/
+/-- Exact flat-cube unbiased identity `D_flat t = 1 + S_flat t - I_flat t`. -/
 lemma D_flat_eq (t : ℝ) (ht : 0 < t) : P.D_flat t = 1 + P.S_flat t - P.I_flat t := by
   let boxL : Set (Fin d → ℝ) := axisBox (fun _ => (0 : ℝ)) (fun _ => (P.L : ℝ))
   have hboxL_meas : MeasurableSet boxL := measurableSet_axisBox _ _
@@ -973,9 +975,9 @@ lemma boxGaussEnergy_flatPts_integrable (t : ℝ) (ht : 0 < t) :
   rw [Finset.sum_sub_distrib, integral_sub (integrable_finsetSum _ hint_q) hφ_int,
     hdiag, hsym_int]; ring
 
-/-! ### Part 3: Lemma 5.4(1) — Very-low-frequency bound (`0 < t ≤ L^{-2}`, eq. 5.17) -/
+/-! ### The bound for `0 < t ≤ L^{-2}` -/
 
-/-- Lemma 5.4(1) (eq. 5.17): for `0 < t ≤ L^{-2}`,
+/-- For `0 < t ≤ L^{-2}`,
 `D_{L,Γ}^{flat}(t) ≤ C_2(d, C_1) * t * L^(2 - d) * log^(2d)(2L)`. -/
 theorem D_flat_very_low_freq (t : ℝ) (ht : 0 < t) (htL : t * (P.L : ℝ) ^ 2 ≤ 1) :
     P.D_flat t ≤

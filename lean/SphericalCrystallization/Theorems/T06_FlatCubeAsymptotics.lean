@@ -7,6 +7,8 @@ public import SphericalCrystallization.Theorems.T06_FlatCubeModel
 public import SphericalCrystallization.Theorems.T06_RandomCube
 public import SphericalCrystallization.Theorems.T06_FlatCubeBounds
 
+/-! # Gaussian sums over the random set in a cube, for small `t` -/
+
 @[expose] public section
 
 namespace SphericalCrystallization
@@ -14,7 +16,7 @@ namespace SphericalCrystallization
 open scoped BigOperators Topology ENNReal Matrix Classical
 open MeasureTheory Filter
 
-/-! ### Part 1: Elementary calculus and Gaussian tail helpers -/
+/-! ### Elementary calculus and Gaussian tail helpers -/
 
 /-- `log(2L) / L ≤ 2 * log(2U) / U` for all `1 ≤ U ≤ L` with `2 ≤ L`. -/
 lemma log_two_mul_div_le {U L : ℝ} (hU1 : 1 ≤ U) (hUL : U ≤ L) (hL2 : 2 ≤ L) :
@@ -245,7 +247,7 @@ lemma fin_sum_exp_sep_le (M : ℕ) (i : Fin M) :
     _ ≤ 3 + (4 + 4) := by linarith
     _ = 11 := by norm_num
 
-/-! ### Part 2: Lemma 5.4(2) — Intermediate low-frequency bound (`L^{-2} ≤ t ≤ 1`, eq. 5.18) -/
+/-! ### The bound for `L^{-2} ≤ t ≤ 1` -/
 
 namespace FlatCubeParams
 
@@ -398,7 +400,7 @@ lemma addCount_sq_integral (a b : Fin d → ℝ)
         ring
 
 set_option maxHeartbeats 600000 in
-/-- Lemma 5.4(2) (eq. 5.18): for `L^{-2} ≤ t ≤ 1`,
+/-- For `L^{-2} ≤ t ≤ 1`,
 `D_{L,Γ}^{flat}(t) ≤ C_3(d, C_1) * t^(d/2) * (log(2 * t^(-1/2)))^(2d)`. -/
 theorem D_flat_intermediate_freq (t : ℝ) (ht0 : 0 < t)
     (htL : 1 ≤ t * (P.L : ℝ) ^ 2) (ht1 : t ≤ 1) :

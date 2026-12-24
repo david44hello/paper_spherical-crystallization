@@ -5,6 +5,8 @@ public import SphericalCrystallization.Core.Basic
 public import SphericalCrystallization.Theorems.T02_MellinEpstein
 public import SphericalCrystallization.Theorems.T06_RandomCube
 
+/-! # Cutting `M` into images of cubes and into small cells -/
+
 @[expose] public section
 
 namespace SphericalCrystallization
@@ -12,7 +14,7 @@ namespace SphericalCrystallization
 open scoped BigOperators Topology ENNReal Matrix Classical
 open MeasureTheory Filter
 
-/-! ### Part 1: Exact-mass slicing of measurable subsets of `M.carrier` -/
+/-! ### Exact-mass slicing of measurable subsets of `M.carrier` -/
 
 /-- A function that is `ContinuousOn` a closed set `s` has measurable `s.indicator f`. -/
 lemma measurable_indicator_of_continuousOn_isClosed {α β : Type*}
@@ -414,7 +416,7 @@ lemma exists_peel_unit_cells {d m : ℕ} (M : HomogeneousManifold d m) (hd : 2 �
               · exact Or.inr hxR
         · intro i; exact Fin.cases hS₀_vol hS_vol i
 
-/-! ### Part 2: Bottom-up dyadic residual partition (eq. 5.13) -/
+/-! ### Bottom-up dyadic residual partition -/
 
 /-- Level-`j` dyadic half-open cube in `Euc m` with origin `x₀` and base side `D₀`. -/
 def dyadCube {m : ℕ} (x₀ : Euc m) (D₀ : ℝ) (j : ℕ) (g : Fin m → Fin (2 ^ j)) : Set (Euc m) :=
@@ -812,7 +814,7 @@ theorem exists_dyadic_residual_partition {d m : ℕ} (M : HomogeneousManifold d 
         rw [← hchild_cover j g] at hxg
         rcases Set.mem_iUnion.mp hxg with ⟨c, hxc⟩
         refine ⟨c, ?_, ⟨x, hxM, hxh⟩⟩
-        -- Since `j + 1 ≤ ℓ`, any level-`ℓ` dyadic cube intersecting a level-`(j+1)` cube is contained in it!
+        -- Since `j + 1 ≤ ℓ`, any level-`ℓ` dyadic cube intersecting a level-`(j+1)` cube is contained in it.
         intro y hy i
         have hstep_ratio : (2 : ℝ) ^ ℓ = (2 : ℝ) ^ (j + 1) * (2 : ℝ) ^ (ℓ - (j + 1)) := by
           rw [← pow_add, Nat.add_sub_of_le (by omega)]
@@ -841,7 +843,7 @@ theorem exists_dyadic_residual_partition {d m : ℕ} (M : HomogeneousManifold d 
         have hx2 := (Finset.mem_filter.mp hh2).2.1 hxh
         exact Set.disjoint_left.mp (dyadCube_disjoint x₀ hD₀_pos (j + 1) (fun e => hne (hchild_inj j g e))) hx1 hx2
   -- Inductive claim on `k` with `k + j = J`: for every `g : Fin m → Fin (2 ^ j)`,
-  -- we get `(cells : List (Set (Euc m) × ℕ))` and `Rem : Set (Euc m)`!
+  -- we get `(cells : List (Set (Euc m) × ℕ))` and `Rem : Set (Euc m)`.
   have htree : ∀ (k j : ℕ), k + j = J → ∀ g : Fin m → Fin (2 ^ j),
       ∃ (cells : List (Set (Euc m) × ℕ)) (Rem : Set (Euc m)),
         (∀ p ∈ cells, MeasurableSet p.1) ∧
@@ -919,7 +921,7 @@ theorem exists_dyadic_residual_partition {d m : ℕ} (M : HomogeneousManifold d 
         -- Peel unit cells from `Urem` at level `j`
         rcases exists_peel_unit_cells M hd hUrem_meas ((hUrem_sub_g.trans Set.inter_subset_left).trans hE_sub) hu_pos with
           ⟨nNew, Snew, Rem, hSnew_meas, hRem_meas, hSnew_disj, hSnew_R, hUrem_cov, hSnew_vol, hRem_lt⟩
-        -- How many cells were peeled at level `j`? At most `2^m * actCount j j g`!
+        -- How many cells were peeled at level `j`? At most `2^m * actCount j j g`.
         have hnNew_le : nNew ≤ 2 ^ m * actCount j j g := by
           by_cases hact : (M.carrier ∩ dyadCube x₀ D₀ j g).Nonempty
           · have hact_ge1 : 1 ≤ actCount j j g := by
@@ -953,7 +955,7 @@ theorem exists_dyadic_residual_partition {d m : ℕ} (M : HomogeneousManifold d 
             calc nNew ≤ 2 ^ m := hn_le
               _ = 2 ^ m * 1 := (mul_one _).symm
               _ ≤ 2 ^ m * actCount j j g := Nat.mul_le_mul_left _ hact_ge1
-          · -- `M.carrier ∩ dyadCube = ∅`, so `Urem = ∅`, so `nNew = 0`!
+          · -- `M.carrier ∩ dyadCube = ∅`, so `Urem = ∅`, so `nNew = 0`.
             have hUrem_empty : Urem = ∅ := by
               ext x; simp only [Set.mem_empty_iff_false, iff_false]
               intro hx; exact hact ⟨x, hE_sub (hUrem_sub_g hx).1, (hUrem_sub_g hx).2⟩
@@ -1100,7 +1102,7 @@ theorem exists_dyadic_residual_partition {d m : ℕ} (M : HomogeneousManifold d 
     refine Set.inter_eq_left.mpr (hE_sub.trans hcover)
   rw [hroot_eq] at hC_cov
   -- Total mass of `E` is `m_res * u` and each cell has mass `u`, while `Rem` has mass `< u`,
-  -- so `cells.length = m_res`!
+  -- so `cells.length = m_res`.
   have hlen_eq : cells.length = m_res := by
     have hdisj_fin : Pairwise (fun i j : Fin cells.length => Disjoint (cells[i.1]).1 (cells[j.1]).1) := by
       intro i j hij
@@ -1232,7 +1234,7 @@ theorem exists_dyadic_residual_partition {d m : ℕ} (M : HomogeneousManifold d 
     let k₀ : ℕ := Nat.ceil ((J : ℝ) / (d : ℝ))
     have hk₀_ge : (J : ℝ) / (d : ℝ) ≤ (k₀ : ℝ) := Nat.le_ceil _
     have hk₀_le : (k₀ : ℝ) ≤ (J : ℝ) / (d : ℝ) + 1 := (Nat.ceil_lt_add_one (by positivity)).le
-    -- Part A: large cubes `J - ℓ > k₀` (so `ℓ < J`, Ahlfors bound applies!)
+    -- Large cubes `J - ℓ > k₀` (so `ℓ < J`, and the Ahlfors bound applies)
     let Sbig := (Finset.range (J + 1)).filter fun ℓ => k₀ < J - ℓ
     let Ssmall := (Finset.range (J + 1)).filter fun ℓ => ¬(k₀ < J - ℓ)
     have hsplit_sum : ∑ ℓ ∈ Finset.range (J + 1), (cCnt ℓ : ℝ) * ((2 : ℝ) ^ (J - ℓ)) ^ a =
@@ -1243,7 +1245,7 @@ theorem exists_dyadic_residual_partition {d m : ℕ} (M : HomogeneousManifold d 
       have h1 := microScale_rpow_d M.vol_pos hd_pos (by omega : 0 < N)
       rw [Real.rpow_natCast] at h1
       dsimp [R]; rw [h1]; field_simp [M.vol_pos.ne']
-    -- Bound Part A (`Sbig`): geometric series with ratio `2^(-(d - a)) < 1`
+    -- Bound for `Sbig`: geometric series with ratio `2^(-(d - a)) < 1`
     have hbig_le : (1 / (N : ℝ)) * ∑ ℓ ∈ Sbig, (cCnt ℓ : ℝ) * ((2 : ℝ) ^ (J - ℓ)) ^ a ≤
         ((2 : ℝ) ^ m * C_cov / M.vol) * (4 : ℝ) ^ d * (1 / (1 - (2 : ℝ) ^ (-((d : ℝ) - a)))) *
           R ^ (a / (d : ℝ) - 1) := by
@@ -1336,7 +1338,7 @@ theorem exists_dyadic_residual_partition {d m : ℕ} (M : HomogeneousManifold d 
         _ = ((2 : ℝ) ^ m * C_cov / M.vol) * (4 : ℝ) ^ d * (1 / (1 - q)) * R ^ (a / (d : ℝ) - 1) := by
             have hRd_ne : R ^ d ≠ 0 := pow_ne_zero d hR_pos.ne'
             field_simp [M.vol_pos.ne', hRd_ne]
-    -- Bound Part B (`Ssmall`): `J - ℓ ≤ k₀ ≤ J/d + 1`, so `(2^(J-ℓ))^a ≤ 2^a * (4R)^(a/d) ≤ 16 * R^(a/d)`
+    -- Bound for `Ssmall`: `J - ℓ ≤ k₀ ≤ J/d + 1`, so `(2^(J-ℓ))^a ≤ 2^a * (4R)^(a/d) ≤ 16 * R^(a/d)`
     have hsmall_le : (1 / (N : ℝ)) * ∑ ℓ ∈ Ssmall, (cCnt ℓ : ℝ) * ((2 : ℝ) ^ (J - ℓ)) ^ a ≤
         (16 / M.vol) * ((m_res : ℝ) / R ^ (d - 1)) * R ^ (a / (d : ℝ) - 1) := by
       have hterm_b : ∀ ℓ ∈ Ssmall, ((2 : ℝ) ^ (J - ℓ)) ^ a ≤ 16 * R ^ (a / (d : ℝ)) := by
@@ -1399,7 +1401,7 @@ theorem exists_dyadic_residual_partition {d m : ℕ} (M : HomogeneousManifold d 
             rw [hRd, hRsub]
             have hRd1_ne : R ^ (d - 1) ≠ 0 := pow_ne_zero _ hR_pos.ne'
             field_simp [M.vol_pos.ne', hR_pos.ne', hRd1_ne]
-    -- Combine Parts A and B!
+    -- Combine Parts A and B.
     have hq_lt1 : (2 : ℝ) ^ (-((d : ℝ) - a)) < 1 := Real.rpow_lt_one_of_one_lt_of_neg (by norm_num) (by linarith)
     have h1q_pos : 0 < 1 - (2 : ℝ) ^ (-((d : ℝ) - a)) := by linarith
     have hA_nn : 0 ≤ ((2 : ℝ) ^ m * C_cov / M.vol) * (4 : ℝ) ^ d * (1 / (1 - (2 : ℝ) ^ (-((d : ℝ) - a)))) := by
@@ -1439,7 +1441,7 @@ theorem exists_dyadic_residual_partition {d m : ℕ} (M : HomogeneousManifold d 
             _ ≤ _ := mul_le_mul_of_nonneg_left hsum_AB (by positivity)
       _ = C_fn a * (1 + (m_res : ℝ) / R ^ (d - 1)) * R ^ (a / (d : ℝ) - 1) := by dsimp [C_fn]; ring
 
-/-! ### Part 3: Chart-cube tiling `𝒬` with linear seam residual bound (`m_res = O_{M,ε,L}(R^{d-1})`) -/
+/-! ### Chart-cube tiling `𝒬` with linear seam residual bound (`m_res = O_{M,ε,L}(R^{d-1})`) -/
 
 /-- Rescaled closed grid box `R⁻¹ (L z + [0, L]^d)` in `Euc d`. -/
 def chartGridClosedBox {d : ℕ} (L : ℕ) (R : ℝ) (z : Fin d → ℤ) : Set (Euc d) :=
@@ -1631,7 +1633,7 @@ theorem exists_chart_cube_tiling {d m : ℕ} (M : HomogeneousManifold d m) (hd :
       have hw_eq : w₂ = w₁ := A.chart_injOn (chartIdx q₁) hw₂_2 hw₁_2 hxeq
       subst hw_eq
       -- Since `w₂ ∈ chartGridHalfOpenBox L R (gridOff q₁) ∩ chartGridHalfOpenBox L R (gridOff q₂)`,
-      -- `gridOff q₁ = gridOff q₂`, contradicting `q₁ ≠ q₂`!
+      -- `gridOff q₁ = gridOff q₂`, contradicting `q₁ ≠ q₂`.
       have hz_eq : gridOff q₁ = gridOff q₂ := by
         ext r
         have hstep : 0 < (L : ℝ) / R := div_pos hL_pos hR_pos
@@ -1765,7 +1767,7 @@ theorem exists_chart_cube_tiling {d m : ℕ} (M : HomogeneousManifold d m) (hd :
       have h2 : -(zBound k : ℝ) ≤ (z r : ℝ) := by
         dsimp [zBound]; push_cast; linarith [(abs_le.mp hquot).1]
       exact ⟨by exact_mod_cast h2, by exact_mod_cast h1⟩
-    -- Since `A.chart k w ∈ M_res`, `(k, z) ∉ tileSet`!
+    -- Since `A.chart k w ∈ M_res`, `(k, z) ∉ tileSet`.
     have hkz_not : (k, z) ∉ tileSet := by
       intro hmem
       let q : Fin K := eTile.symm ⟨(k, z), hmem⟩
@@ -1832,7 +1834,7 @@ theorem exists_chart_cube_tiling {d m : ℕ} (M : HomogeneousManifold d m) (hd :
       rw [Set.not_subset] at hsubH
       rcases hsubH with ⟨u, hu_box, hu_out⟩
       -- Project `u` onto the boundary of `boxH` along the segment `[w, u]`:
-      -- Let `S = { t ∈ [0, 1] | ∀ r, |((1 - t) • w + t • u) r| ≤ A.halfSide k }`, take `t* = sSup S`!
+      -- Let `S = { t ∈ [0, 1] | ∀ r, |((1 - t) • w + t • u) r| ≤ A.halfSide k }`, take `t* = sSup S`.
       let seg : ℝ → Euc d := fun t => (1 - t) • w + t • u
       let boxH : Set (Euc d) := { v : Euc d | ∀ r : Fin d, |v r| ≤ A.halfSide k }
       let St : Set ℝ := { t ∈ Set.Icc (0 : ℝ) 1 | seg t ∈ boxH }
@@ -1857,13 +1859,13 @@ theorem exists_chart_cube_tiling {d m : ℕ} (M : HomogeneousManifold d m) (hd :
         · exfalso; apply hu_out
           have h1 : seg 1 ∈ boxH := by rw [← heq]; exact htStar_mem.2
           simpa [seg, boxH] using h1
-      -- `seg tStar ∈ frontier boxH`!
+      -- `seg tStar ∈ frontier boxH`.
       have hfront : seg tStar ∈ frontier boxH := by
         rw [frontier, Set.mem_sdiff]
         refine ⟨subset_closure htStar_mem.2, ?_⟩
         intro hint
         rcases Metric.isOpen_iff.mp isOpen_interior _ hint with ⟨ρ, hρ, hball⟩
-        -- Step slightly past `tStar` along `seg` into `boxH`, contradicting `tStar = sSup St`!
+        -- Step slightly past `tStar` along `seg` into `boxH`, contradicting `tStar = sSup St`.
         let δ : ℝ := min ((1 - tStar) / 2) (ρ / (2 * (‖u - w‖ + 1)))
         have hδ_pos : 0 < δ := lt_min (by linarith) (div_pos hρ (by positivity))
         have ht1_le : tStar + δ ≤ 1 := by
@@ -1908,7 +1910,7 @@ theorem exists_chart_cube_tiling {d m : ℕ} (M : HomogeneousManifold d m) (hd :
           ≤ dist (A.chart k w) (A.chart k (seg tStar)) := Metric.infDist_le_dist_of_mem hseam_mem
         _ = ‖A.chart k w - A.chart k (seg tStar)‖ := dist_eq_norm _ _
         _ ≤ 4 * Real.sqrt (d : ℝ) * (L : ℝ) / R := hdist_seam
-  -- Convert `seam_tubular_bound` to `m_res ≤ C_res * R^(d - 1)`!
+  -- Convert `seam_tubular_bound` to `m_res ≤ C_res * R^(d - 1)`.
   have hm_res_bound : (m_res : ℝ) ≤ C_res * R ^ (d - 1) := by
     have hδ_pos : 0 < 4 * Real.sqrt (d : ℝ) * (L : ℝ) / R := by positivity
     have htub := A.seam_tubular_bound (4 * Real.sqrt (d : ℝ) * (L : ℝ) / R) hδ_pos

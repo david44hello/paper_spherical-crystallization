@@ -9,6 +9,8 @@ public import SphericalCrystallization.Theorems.T06_FlatCubeBounds
 public import SphericalCrystallization.Theorems.T06_FlatCubeAsymptotics
 public import SphericalCrystallization.Theorems.T06_LargeTLimit
 
+/-! # Theta series and zeta functions depend continuously on the lattice -/
+
 @[expose] public section
 
 namespace SphericalCrystallization
@@ -16,7 +18,7 @@ namespace SphericalCrystallization
 open scoped BigOperators Topology ENNReal Matrix Classical
 open MeasureTheory Filter
 
-/-! ### Part 1: Continuity of `Θ_Γ(t)`, `Z_Γ(s)`, and `Z'_Γ(0)` in the lattice basis -/
+/-! ### Continuity of `Θ_Γ(t)`, `Z_Γ(s)`, and `Z'_Γ(0)` in the lattice basis -/
 
 /-- The standard cubic unit lattice `ℤ^d`. -/
 noncomputable def stdUnitLattice (d : ℕ) : UnitLattice d where
@@ -171,7 +173,7 @@ lemma tendsto_thetaSeries_of_basis_tendsto {d : ℕ} (hd : 2 ≤ d)
       have hpit : 0 ≤ Real.pi * t := by positivity
       nlinarith
 
-/-- Convergence of `∫ t in Ioi 1, ((Γ k).thetaSeries t - 1) * t ^ β` for ANY `β : ℝ`. -/
+/-- Convergence of `∫ t in Ioi 1, ((Γ k).thetaSeries t - 1) * t ^ β` for every `β : ℝ`. -/
 lemma tendsto_theta_rpow_integral_of_basis_tendsto {d : ℕ} (hd : 2 ≤ d)
     (Γ : ℕ → UnitLattice d) (Λ : UnitLattice d)
     (hlim : ∀ i j : Fin d, Tendsto (fun k => (Γ k).basis i j) atTop (nhds (Λ.basis i j))) (β : ℝ) :
@@ -192,7 +194,7 @@ lemma tendsto_theta_rpow_integral_of_basis_tendsto {d : ℕ} (hd : 2 ≤ d)
           (continuousOn_const.mul continuousOn_id) fun t ht => mul_pos hc₁ (lt_of_lt_of_le zero_lt_one ht.1)
       exact hcont.integrableOn_Icc.mono_set Set.Ioc_subset_Icc_self
     have h2 : IntegrableOn bound (Set.Ioi cut) volume := by
-      -- On `Ioi cut`, `c₁ * t ≥ 1`, so `bound t ≤ A₀ * exp(-(γ * c₁) * t) * t^β ≤ C * t^(-2)`!
+      -- On `Ioi cut`, `c₁ * t ≥ 1`, so `bound t ≤ A₀ * exp(-(γ * c₁) * t) * t^β ≤ C * t^(-2)`.
       let m : ℕ := Nat.ceil (max β 0) + 2
       have hm_gt : β + 1 < (m : ℝ) := by
         have h1' : max β 0 ≤ (Nat.ceil (max β 0) : ℝ) := Nat.le_ceil _
@@ -333,8 +335,8 @@ lemma epsteinZetaDerivZero_eq_Ioi_one {d : ℕ} (Λ : UnitLattice d) (hd : 2 ≤
   rw [show -p - 1 + 1 = -p by ring]
   dsimp only [p]; field_simp [hp_pos.ne']; ring
 
-/-- Density of `T05` dual-floor / polylog-discrepancy lattices approximating `Λ.epsteinZeta s` and
-`Λ.epsteinZetaDerivZero` arbitrarily closely (Step 4 of Theorem 5.6). -/
+/-- Lattices that are evenly distributed in boxes approximate `Λ.epsteinZeta s` and
+`Λ.epsteinZetaDerivZero` as closely as we like. -/
 theorem exists_t05_lattice_epstein_close {d : ℕ} (hd : 2 ≤ d) (Λ : UnitLattice d)
     (s : ℝ) (hs0 : s ≠ 0) (_hsd : s ≠ (d : ℝ)) (η : ℝ) (hη : 0 < η) :
     ∃ (Γ : UnitLattice d) (cΓ C₁ : ℝ),
@@ -349,7 +351,7 @@ theorem exists_t05_lattice_epstein_close {d : ℕ} (hd : 2 ≤ d) (Λ : UnitLatt
           C₁ * (Real.log (2 * T)) ^ d) ∧
       |Γ.epsteinZeta s - Λ.epsteinZeta s| < η ∧
       |Γ.epsteinZetaDerivZero - Λ.epsteinZetaDerivZero| < η := by
-  -- Pick sequence `Γ_k` from `T05` Part 2 with `|(Γ_k).basis i j - Λ.basis i j| < 1 / (k + 1)`
+  -- Pick sequence `Γ_k` with `|(Γ_k).basis i j - Λ.basis i j| < 1 / (k + 1)`
   have hseq : ∀ k : ℕ, ∃ (Γ : UnitLattice d) (cΓ : ℝ), 0 < cΓ ∧
       (∀ i j : Fin d, |Γ.basis i j - Λ.basis i j| < 1 / ((k : ℝ) + 1)) ∧
       (∀ n : Fin d → ℤ, n ≠ 0 → cΓ ≤ ∏ j : Fin d, |(Γ.dual.point n) j|) := fun k =>
@@ -405,7 +407,7 @@ theorem exists_t05_lattice_epstein_close {d : ℕ} (hd : 2 ≤ d) (Λ : UnitLatt
   · simpa [Real.dist_eq] using hK₁ k (le_max_left _ _)
   · simpa [Real.dist_eq] using hK₂ k (le_max_right _ _)
 
-/-! ### Part 2: `L → ∞` and `ε ↓ 0` limits of flat-cube and curved-cube Mellin functionals -/
+/-! ### `L → ∞` and `ε ↓ 0` limits of flat-cube and curved-cube Mellin functionals -/
 
 /-- Integrability of `t ↦ t^α * (Real.log (2 * t^(-1/2)))^(2*d)` on `Ioc 0 1` for every `α > -1`. -/
 lemma integrableOn_Ioc_rpow_mul_log_pow {α : ℝ} (hα : -1 < α) (k : ℕ) :
@@ -435,7 +437,7 @@ lemma integrableOn_Ioc_rpow_mul_log_pow {α : ℝ} (hα : -1 < α) (k : ℕ) :
         linarith
       have hlog_nn : 0 ≤ Real.log (2 * t ^ (-(1 : ℝ) / 2)) := Real.log_nonneg hU_ge1
       rw [Real.norm_of_nonneg (mul_nonneg (Real.rpow_nonneg ht.1.le α) (pow_nonneg hlog_nn k))]
-      -- `γ * log U = log (U^γ) ≤ U^γ`, so `log U ≤ U^γ / γ`!
+      -- `γ * log U = log (U^γ) ≤ U^γ`, so `log U ≤ U^γ / γ`.
       have hlog_le : Real.log (2 * t ^ (-(1 : ℝ) / 2)) ≤ (2 * t ^ (-(1 : ℝ) / 2)) ^ γ / γ := by
         have hU_pos : 0 < 2 * t ^ (-(1 : ℝ) / 2) := by linarith
         have h1 : Real.log ((2 * t ^ (-(1 : ℝ) / 2)) ^ γ) ≤ (2 * t ^ (-(1 : ℝ) / 2)) ^ γ :=
@@ -498,7 +500,7 @@ lemma FlatCubeParams.continuousOn_D_flat {d : ℕ} (P : FlatCubeParams d) :
     (continuousOn_const.add P.continuousOn_S_flat).sub P.continuousOn_I_flat
   exact h1.congr fun t ht => P.D_flat_eq t ht
 
-/-- Step 3 of Theorem 5.6 (all three regimes): as `L → ∞` for a fixed `T05` lattice `Γ`,
+/-- In all three cases: as `L → ∞` for a fixed lattice `Γ`,
 the three Mellin integrals of `D_{L,Γ}^{flat}` converge to `Γ.epsteinZeta s` and `Γ.epsteinZetaDerivZero`. -/
 theorem mellin_D_flat_tendsto {d : ℕ} (hd : 2 ≤ d) (Γ : UnitLattice d) (C₁ : ℝ) (hC₁ : 0 < C₁)
     (L₀ : ℕ) (P : ∀ L : ℕ, L₀ ≤ L → FlatCubeParams d)
@@ -531,14 +533,14 @@ theorem mellin_D_flat_tendsto {d : ℕ} (hd : 2 ≤ d) (Γ : UnitLattice d) (C�
     2 * (3 * (4 : ℝ) ^ d * C₁ + (3 * (2 : ℝ) ^ d * C₁) ^ 2))
   have hC₂_nn : 0 ≤ C₂ := by positivity
   have hC₃_nn : 0 ≤ C₃ := by positivity
-  -- Core convergence on `Ioc 0 1` for ANY `α > -2` (covers `s/2 - 1` for `s > -2` AND `-1` for `log`!):
-  -- `∫_{0}^{1} t^α * Dfn L t → ∫_{0}^{1} t^α * (Γ.thetaSeries t - t^(-d/2))`!
+  -- Convergence on `Ioc 0 1` for every `α > -2` (`s/2 - 1` for `s > -2`, and `-1` for `log`):
+  -- `∫_{0}^{1} t^α * Dfn L t → ∫_{0}^{1} t^α * (Γ.thetaSeries t - t^(-d/2))`.
   have hcore_01 : ∀ α : ℝ, -2 < α →
       (∀ L : ℕ, IntegrableOn (fun t : ℝ => t ^ α * Dfn L t) (Set.Ioc 0 1) volume) ∧
       Tendsto (fun L : ℕ => ∫ t in Set.Ioc (0 : ℝ) 1, t ^ α * Dfn L t)
         atTop (nhds (∫ t in Set.Ioc (0 : ℝ) 1, t ^ α * (Γ.thetaSeries t - t ^ (-(d : ℝ) / 2)))) := by
     intro α hα
-    -- Split `Ioc 0 1 = Ioc 0 (L⁻²) ∪ Ioc (L⁻²) 1` (for `L ≥ max L₀ 1`)!
+    -- Split `Ioc 0 1 = Ioc 0 (L⁻²) ∪ Ioc (L⁻²) 1` (for `L ≥ max L₀ 1`).
     have hint_all : ∀ L : ℕ, IntegrableOn (fun t : ℝ => t ^ α * Dfn L t) (Set.Ioc 0 1) volume := fun L => by
       by_cases hL : L₀ ≤ L
       · have hL_pos : (0 : ℝ) < (L : ℝ) := by rw [← hPL L hL]; exact (P L hL).L_pos
@@ -663,7 +665,7 @@ theorem mellin_D_flat_tendsto {d : ℕ} (hd : 2 ≤ d) (Γ : UnitLattice d) (C�
               mul_le_mul_of_nonneg_left hle_K (Real.rpow_nonneg ht.1.le α)
           _ = K_L * (t ^ α * t ^ (1 : ℝ)) := by rw [Real.rpow_one]; ring
           _ = K_L * t ^ (α + 1) := by rw [← Real.rpow_add ht.1]
-    -- `∫_{0}^{1} fMid L → ∫_{0}^{1} t^α * (Γ.thetaSeries t - t^(-d/2))` by Dominated Convergence!
+    -- `∫_{0}^{1} fMid L → ∫_{0}^{1} t^α * (Γ.thetaSeries t - t^(-d/2))` by Dominated Convergence.
     have hMid_lim : Tendsto (fun L : ℕ => ∫ t in Set.Ioc (0 : ℝ) 1, fMid L t)
         atTop (nhds (∫ t in Set.Ioc (0 : ℝ) 1, t ^ α * (Γ.thetaSeries t - t ^ (-(d : ℝ) / 2)))) := by
       let bound : ℝ → ℝ := fun t => C₃ * (t ^ (α + (d : ℝ) / 2) * (Real.log (2 * t ^ (-(1 : ℝ) / 2))) ^ (2 * d))
@@ -737,8 +739,8 @@ theorem mellin_D_flat_tendsto {d : ℕ} (hd : 2 ≤ d) (Γ : UnitLattice d) (C�
     by_cases h : t ≤ ((L : ℝ) ^ 2)⁻¹
     · simp [hL, h, not_lt.mpr h]
     · simp [hL, h, lt_of_not_ge h]
-  -- Core convergence on `Ioi 1` for ANY `α < d / 2 - 1` (covers `s/2 - 1` for `s < d` AND `-1` for `log`!):
-  -- `∫_{1}^∞ t^α * (Dfn L t - 1) → ∫_{1}^∞ t^α * (Γ.thetaSeries t - 1 - t^(-d/2))`!
+  -- Convergence on `Ioi 1` for every `α < d / 2 - 1` (`s/2 - 1` for `s < d`, and `-1` for `log`):
+  -- `∫_{1}^∞ t^α * (Dfn L t - 1) → ∫_{1}^∞ t^α * (Γ.thetaSeries t - 1 - t^(-d/2))`.
   have hcore_1i : ∀ α : ℝ, α < (d : ℝ) / 2 - 1 →
       (∀ L : ℕ, L₀ ≤ L → IntegrableOn (fun t : ℝ => t ^ α * (Dfn L t - 1)) (Set.Ioi 1) volume) ∧
       Tendsto (fun L : ℕ => ∫ t in Set.Ioi (1 : ℝ), t ^ α * (Dfn L t - 1))
@@ -781,7 +783,7 @@ theorem mellin_D_flat_tendsto {d : ℕ} (hd : 2 ≤ d) (Γ : UnitLattice d) (C�
       have ht0 : 0 < t := lt_trans zero_lt_one ht
       have h1 := ((hD_lim t ht0).sub (tendsto_const_nhds (x := (1 : ℝ)))).const_mul (t ^ α)
       simpa [sub_sub, add_comm] using h1
-  -- Assemble the 3 regimes!
+  -- Assemble the 3 regimes.
   refine ⟨?_, ?_, ?_⟩
   · -- Regime 1: `0 < s < d`
     intro s hs0 hsd
@@ -960,7 +962,7 @@ theorem mellin_D_flat_tendsto {d : ℕ} (hd : 2 ≤ d) (Γ : UnitLattice d) (C�
       exact setIntegral_congr_fun measurableSet_Ioi fun t ht => by
         rw [Real.rpow_neg_one]; field_simp [(lt_trans zero_lt_one ht).ne']
 
-/-- Step 2 of Theorem 5.6 (`ε ↓ 0` at fixed `P : FlatCubeParams d`):
+/-- The limit `ε ↓ 0` at fixed `P : FlatCubeParams d`:
 for `U_flat P ε t = if t ≤ 1 then min (16 π d L^(d+2) t) (1 + S(t(1+ε)⁻²) - I(t(1+ε)²)) else 1 + S(t(1+ε)⁻²) - I(t(1+ε)²)`,
 its `Ioc 0 1` and `Ioi 1` weighted integrals converge as `ε → 0⁺` to values `≤` the corresponding
 `P.D_flat` integrals. -/
@@ -1085,7 +1087,7 @@ theorem mellin_curved_bound_le_D_flat_of_eps_small {d : ℕ} (P : FlatCubeParams
   refine ⟨hint_all, ?_, ?_⟩
   · intro α hα
     refine ⟨∫ t in Set.Ioc (0 : ℝ) 1, t ^ α * min (A_L * t) (P.D_flat t), ?_, ?_⟩
-    · -- `min (A_L * t) (P.D_flat t) ≤ P.D_flat t`!
+    · -- `min (A_L * t) (P.D_flat t) ≤ P.D_flat t`.
       have hdom : IntegrableOn (fun t : ℝ => A_L * t ^ (α + 1)) (Set.Ioc 0 1) volume :=
         (integral_Ioc_zero_one_rpow (by linarith : -1 < α + 1)).1.const_mul A_L
       have hmin_int : IntegrableOn (fun t : ℝ => t ^ α * min (A_L * t) (P.D_flat t)) (Set.Ioc 0 1) volume := by
@@ -1100,7 +1102,7 @@ theorem mellin_curved_bound_le_D_flat_of_eps_small {d : ℕ} (P : FlatCubeParams
               ≤ t ^ α * (A_L * t) := mul_le_mul_of_nonneg_left (min_le_left _ _) (Real.rpow_nonneg ht.1.le α)
             _ = A_L * (t ^ α * t ^ (1 : ℝ)) := by rw [Real.rpow_one]; ring
             _ = A_L * t ^ (α + 1) := by rw [← Real.rpow_add ht.1]
-      -- `t ^ α * P.D_flat t` is integrable on `Ioc 0 1` by `D_flat_very_low_freq` + continuity!
+      -- `t ^ α * P.D_flat t` is integrable on `Ioc 0 1` by `D_flat_very_low_freq` + continuity.
       have hD_int : IntegrableOn (fun t : ℝ => t ^ α * P.D_flat t) (Set.Ioc 0 1) volume := by
         have hL_pos := P.L_pos
         have hL1 : (1 : ℝ) ≤ (P.L : ℝ) := by exact_mod_cast (by have := P.hL2; omega : 1 ≤ P.L)
