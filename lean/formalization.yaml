@@ -1,0 +1,276 @@
+version: v0.4
+project:
+  name: >-
+    Gruber's hexagonal conjecture on spheres, local crystallization in dimensions 2, 8, 24, and the disk
+  description: >-
+    Eleven compared theorems on N points that minimize a repulsion energy, for large N. Let d be 2, 8 or 24, and let M
+    be a nonempty compact smooth d-dimensional submanifold of a Euclidean space R^m on which the isometries of R^m
+    that preserve M act transitively, for example the unit sphere S^d. The energies are the sums of |x_i - x_j|^(-s)
+    over ordered pairs of different points, s > -2 and s not 0 (maximized for s < 0), and the logarithmic energy.
+    (Theorem 1.1) For every sequence of nearly optimal point sets on M, with a difference to the optimal energy of
+    o(N^(1+s/d)), or o(N^2) for s = d, or o(N) for the logarithm: the points are uniformly distributed; after
+    rescaling by R = (N/A)^(1/d), where A is the d-dimensional area of M, the set is, around all but o(N) of the
+    points, close to a rotated or reflected copy of the lattice of covolume 1 in dimension d, which is the triangular
+    lattice, E_8 or the Leech lattice; and for d = 2 it is asymptotically regular hexagonal, for the geodesic and for
+    the chordal distance. (Corollary 1.2) So optimal sets on S^2 are asymptotically regular hexagonal, for all these
+    energies and for the L^2 spherical cap discrepancy. For the Coulomb energy Gruber conjectured this in 2000.
+    Optimal sets exist for every N >= 2. (Theorem 1.4) The expansion of the minimal energy on M up to o(N^2) for s =
+    d, and its leading term for s > d. The constant for S^2 and s = 2, equation (1.12), is expressed by Euler's
+    constant and the generalized Stieltjes constants at 1/3 and 2/3, and its value is given to ten decimals.
+    (Proposition 1.5) On the closed unit disk no sequence of minimizers of the logarithmic energy or of the Coulomb
+    energy is asymptotically regular hexagonal of the edge length sqrt(2 pi/(sqrt(3) N)) that belongs to the area of
+    the disk, and minimizers exist. Also compared are two facts on the setting: the Epstein zeta function of a lattice
+    of covolume 1 in dimension d >= 2 has an analytic continuation, which is given by a convergent integral of theta
+    series for all real s other than 0 and d, and there is a lattice in dimension 24 with the properties of the Leech
+    lattice. For d = 2 nothing is assumed: the library contains the public Lean proof of the universal optimality of
+    the triangular lattice from https://github.com/openai/math, so Gruber's conjecture on S^2 is proved from Lean's
+    three standard axioms. For d = 8 and 24 four theorems, Theorem 1.1 (1) and (2) and Theorem 1.4 (1) and (2), take a
+    published result as a hypothesis: E_8 and the Leech lattice minimize every Gaussian energy among the periodic sets
+    of density 1 (Cohn, Kumar, Miller, Radchenko and Viazovska). Theorem 1.1 (2) has a second published hypothesis for
+    d = 8 and 24: the minimizing lattice is unique up to an isometry. No step of the paper is assumed.
+  authors: [Dave Goel]
+  license: Apache-2.0
+  responsible_maintainers: [Dave Goel]
+classification:
+  arxiv: [math.MG, math-ph, math.CA]
+  msc2020: [52C17, 31B15, 78A30, 11H06, 60G55]
+sources:
+- title: "Gruber's Hexagonal Conjecture Holds on Spheres and Fails on Disks"
+  authors: [Dave Goel]
+  id: "10.5281/zenodo.25290764"
+  type: paper
+  location: https://doi.org/10.5281/zenodo.25290764
+  relationship: formalizes
+  note: >-
+    Preprint; this DOI stands for all versions. Section, theorem and equation numbers are those of
+    version 2 (doi:10.5281/zenodo.25542443). The formalization covers Theorem 1.1, Corollary 1.2,
+    Theorem 1.4 and Proposition 1.5; status.scope names what is left out.
+- title: "Universal optimality of the E_8 and Leech lattices and interpolation formulas"
+  authors: [Henry Cohn, Abhinav Kumar, Stephen D. Miller, Danylo Radchenko, Maryna Viazovska]
+  id: "10.4007/annals.2022.196.3.3"
+  type: paper
+  location: https://doi.org/10.4007/annals.2022.196.3.3
+  relationship: other
+  note: >-
+    Theorem 1.4, for Gaussians and periodic sets, is the hypothesis GaussianUniversalOptimality for d =
+    8 and d = 24. Corollary 1.5, for lattices, is the hypothesis GaussianPeriodicUniqueness, which,
+    among the compared theorems, only theorem_1_1_local_crystallization uses.
+- title: "An atomic certificate for triangular-lattice universal optimality"
+  authors: [OpenAI]
+  id: "https://github.com/openai/math"
+  type: other
+  location: https://github.com/openai/math
+  relationship: other
+  note: >-
+    Preprint, September 26, 2026. Its Theorem 1.1 is the universal optimality of the triangular lattice.
+    The public Lean proof of this theorem is a part of the library, see related_formalizations. For
+    periodic sets it is the theorem gaussianUniversalOptimality_triangularLattice.
+- title: "In many cases optimal configurations are almost regular hexagonal"
+  authors: [Peter M. Gruber]
+  id: "Rend. Circ. Mat. Palermo (2) Suppl. 65 (2000), 121-145"
+  type: paper
+  relationship: background
+  note: >-
+    The conjecture (Section 7.1 for the sphere, Section 7.2 for domains) and the definition of an
+    asymptotically regular hexagonal sequence (Section 4.3).
+related_formalizations:
+- id: https://github.com/david44hello/paper_spherical-crystallization/tree/31456ae19aaa085caba3ca7f4dd731057f42cd5d/lean
+  relationship: builds-on
+  note: >-
+    The Lean files published with version 1 of the same paper. They prove the theorems for a structure
+    that contains the geometric estimates for the manifold as fields. The present library constructs
+    this structure for every manifold of the paper, and adds the statements as they are printed, the
+    value (1.12), the analytic continuation of the zeta function and the Leech lattice.
+- id: https://github.com/openai/math/tree/25d68c071b4859f800ddbe07a3d51f37830104d2
+  relationship: builds-on
+  note: >-
+    The Lean proof of the universal optimality of the triangular lattice, Apache License 2.0. The 225
+    files behind the theorem gaussian_energy_bound are in SphericalCrystallization/External/Triangular.
+    The import lines were changed, and one proof was adapted to Lean's module system. The base operations
+    on intervals have a faster form, with a proof that they give the same values, and the tables have
+    another notation, with the same entries.
+- id: https://github.com/TauCetiProject/TauCeti/tree/040e460d13a512f97280ca701265d75f71114490
+  relationship: builds-on
+  note: >-
+    Tau Ceti, tag v4.35.0+patch1, Apache License 2.0. Three files on the area formula are in
+    SphericalCrystallization/External, with changed import lines.
+- id: https://github.com/google-deepmind/formal-papers/tree/bad099820035dac0f20e8ee86ef297a3174c1c3e
+  relationship: builds-on
+  note: >-
+    The library PaperLib of Google DeepMind's Formal Papers, Apache License 2.0. The files on the
+    Eisenstein integers and on the numbers of representations by a^2 + ab + b^2 were adapted for
+    SphericalCrystallization/External.
+- id: https://github.com/google-deepmind/formal-papers-2025/tree/fde6d4f5b0e0d4fd44b90146a5cc341c0dfcb504/arxiv/2510.24271
+  relationship: builds-on
+  note: >-
+    Google DeepMind's formalization of arXiv:2510.24271 (P. L. Krapivsky and J. M. Luck), Apache License
+    2.0. The factorization of the zeta function of the Eisenstein integers was adapted for
+    SphericalCrystallization/External/EisensteinZeta.lean.
+prover:
+  name: Lean
+  version: v4.35.0
+dependencies:
+- name: mathlib
+  version: v4.35.0
+artifacts:
+  lean_root: .
+  lean_toolchain: lean-toolchain
+  lakefile: lakefile.toml
+  lake_manifest: lake-manifest.json
+  challenge_module: RegistryChallenge
+  solution_module: RegistrySolution
+  comparator_config: comparator.json
+  verification_script: scripts/check.sh
+  readme: README.md
+  reading_guide: WHAT_TO_READ.md
+  claim_map: CLAIM_MAP.tsv
+  axiom_probe: PrintAxioms.lean
+  frozen_manifest: FROZEN_STATEMENTS_SHA256SUMS
+summary:
+  title: >-
+    Gruber's hexagonal conjecture on spheres, local crystallization in dimensions 2, 8, 24, and the disk
+  abstract: >-
+    Machine-checked proofs about sets of N points with nearly optimal Riesz energy (s > -2, s not 0) or logarithmic
+    energy on compact smooth submanifolds of R^m with transitive Euclidean symmetries, of dimension 2, 8 or 24: they
+    are uniformly distributed and, after rescaling to density 1 and around all but o(N) of the points, close to a copy
+    of the triangular, the E_8 or the Leech lattice. In dimension 2 nothing is assumed. In dimensions 8 and 24 the
+    published universal optimality of the two lattices is a hypothesis and, for the local structure, their uniqueness
+    up to an isometry. In particular a proof without hypotheses of Gruber's conjecture of 2000 for the Coulomb energy
+    on the sphere. The N^2 term of the minimal energy at the critical exponent, with the value of its constant for the
+    two-dimensional sphere. A proof without hypotheses that the analogous conjecture, with the edge length that
+    belongs to the area, fails on the disk.
+status:
+  scope: >-
+    The eleven compared theorems state Theorem 1.1, Corollary 1.2, Theorem 1.4 with the constant
+    (1.12), Proposition 1.5, and two facts on the lattices of Section 1.1. No step of the paper is a
+    hypothesis. The two published hypotheses, for d = 8 and 24 only, are GaussianUniversalOptimality and, in
+    Theorem 1.1 (2), GaussianPeriodicUniqueness. RegistryChallenge.lean has eleven open proofs,
+    one for each compared theorem. No other file has open proofs. Not formalized: that a shortest path
+    is unique below the injectivity radius (so the inverse exponential map is any choice of initial
+    velocities of shortest paths with constant speed), the residue of the zeta function at s = d,
+    Theorem 5.1 as a theorem of its own, the last remark of Theorem 5.7 (the quotient of the cap
+    discrepancies tends to 1), the numerical point sets (Figure 1 of version 2, Figure 3 of version
+    3), the bound 77.6% in Figure 1 of version 3, and the remarks and questions of Section 7.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: [propext, Classical.choice, Quot.sound]
+automation:
+  methods:
+  - method: agent
+    models: [Claude, Gemini, ChatGPT]
+    tool_setup: "Written with the help of AI: Claude, Gemini and ChatGPT wrote the Lean files."
+fidelity:
+  divergences: >-
+    Theorem 1.1 is proved for every exponent s > -2, s not 0, and for the logarithmic energy on every M; the paper
+    states it for s >= d or M = S^d and refers to its companion for the rest. The manifold is assumed nonempty. The
+    inverse exponential map is given by the initial velocities of shortest paths with constant speed, and the rescaled
+    windows lie in the tangent space in R^m. The rotations of the lattice are linear isometries of R^d onto this
+    tangent space. The radii are positive and T_N/R lies below the given radius for every N >= 2, where R =
+    (N/A)^(1/d) and A is the d-dimensional area of M. The hexagonal order for the two distances uses the same six
+    neighbors. In the L^2 spherical cap discrepancy the centers have the normalized area measure and the heights have
+    Lebesgue measure. The Leech lattice enters through its defining properties, and a lattice with these properties is
+    constructed. Corollary 1.2 and Proposition 1.5 come with the existence of optimal sets. WHAT_TO_READ.md lists all
+    places where a statement or a proof differs from the paper.
+alignment:
+  statements:
+  - source: "Section 1.1 (the continuation of Z_Lambda)"
+    lean: SphericalCrystallization.epstein_zeta_continuation
+    module: RegistryChallenge
+    status: proved
+    note: >-
+      The real function epsteinZeta of the definitions, an integral of theta series, is the analytic
+      continuation of the convergent sum of the powers |v|^(-s): one analytic function on the
+      complex plane without the point d agrees with the sum for real s > d and with epsteinZeta for
+      all real s other than d. The theorem also says that the theta series for t > 0, the sum for
+      s > d and the integral converge. For every lattice of covolume 1 in dimension d >= 2.
+  - source: "Section 1.1 (the Leech lattice)"
+    lean: SphericalCrystallization.leech_lattice_exists
+    module: RegistryChallenge
+    status: proved
+    note: >-
+      There is a lattice of covolume 1 in dimension 24 that is equal to its dual, with even squared
+      lengths and shortest length 2. The theorems for d = 24 hold for every such lattice.
+  - source: "Theorem 1.1 (1)"
+    lean: SphericalCrystallization.theorem_1_1_uniform_distribution
+    module: RegistryChallenge
+    status: proved
+    note: >-
+      Given the published universal optimality of the lattice for d = 8 and d = 24 (huo). For
+      near-optimal sets of points, (1.7), the averages of every continuous function over the points
+      tend to its integral over the normalized surface measure. For every exponent s > -2, s not 0,
+      and for the logarithmic energy, on every M of the paper, which is more than Theorem 1.1
+      prints.
+  - source: "Theorem 1.1 (2)"
+    lean: SphericalCrystallization.theorem_1_1_local_crystallization
+    module: RegistryChallenge
+    status: proved
+    note: >-
+      Given, for d = 8 and d = 24, the published universal optimality of the lattice (huo) and its published
+      uniqueness among lattices (huniq). The inverse exponential map is given by initial velocities of shortest paths
+      with constant speed; the first part says that it exists. The radii are positive and T_N/R lies below the given
+      radius for every N >= 2, where R = (N/A)^(1/d) and A is the d-dimensional area of M. For all exponents and M as
+      in part (1).
+  - source: "Theorem 1.1 (3)"
+    lean: SphericalCrystallization.theorem_1_1_hexagonal
+    module: RegistryChallenge
+    status: proved
+    note: >-
+      No published result is assumed. One tolerance for all points, and the same six neighbors for
+      the geodesic and for the chordal distance. For all exponents and surfaces M as in part (1).
+  - source: "Corollary 1.2"
+    lean: SphericalCrystallization.corollary_1_2_gruber_sphere
+    module: RegistryChallenge
+    status: proved
+    note: >-
+      No published result is assumed. Riesz energies with s > 0, logarithmic energy, sums of powers
+      of distances with -2 < s < 0, and L^2 spherical cap discrepancy with normalized area
+      measure for the centers and Lebesgue measure for the heights. The second part says that optimal
+      sets exist for every N >= 2.
+  - source: "Theorem 1.4 (1)"
+    lean: SphericalCrystallization.theorem_1_4_critical_energy
+    module: RegistryChallenge
+    status: proved
+    note: >-
+      Given the published universal optimality of the lattice for d = 8 and d = 24 (huo). The limit
+      that defines the constant C_{d,d}(M) exists, and the optimal energy at s = d has the expansion
+      (1.11) with this constant. The first part says that the double integral I_s(M) converges for 0
+      < s < d.
+  - source: "Theorem 1.4 (1), the value (1.12)"
+    lean: SphericalCrystallization.equation_1_12
+    module: RegistryChallenge
+    status: proved
+    note: >-
+      The constant for the unit sphere of three-dimensional space, as the same limit as in Theorem
+      1.4 (1), in terms of Euler's constant and the first generalized Stieltjes constants at 1/3 and
+      2/3. The limits that define these constants exist, and the double integral I_s(S^2) converges
+      for 0 < s < 2. No published result is assumed. The value differs from -0.0857684103 by less
+      than 1/(2*10^10).
+  - source: "Theorem 1.4 (1) for the unit sphere S^2"
+    lean: SphericalCrystallization.theorem_1_4_critical_energy_sphere
+    module: RegistryChallenge
+    status: proved
+    note: >-
+      No published result is assumed. The expansion (1.11) for the unit sphere, with the constant
+      (1.12).
+  - source: "Theorem 1.4 (2)"
+    lean: SphericalCrystallization.theorem_1_4_hypersingular_energy
+    module: RegistryChallenge
+    status: proved
+    note: >-
+      Given the published universal optimality of the lattice for d = 8 and d = 24 (huo). For every
+      s > d, with the convergent sum of the powers |v|^(-s).
+  - source: "Proposition 1.5"
+    lean: SphericalCrystallization.proposition_1_5_disk
+    module: RegistryChallenge
+    status: proved
+    note: >-
+      No published result is assumed. For the logarithmic and for the Coulomb energy no sequence of
+      minimizers on the closed unit disk is asymptotically regular hexagonal of edge length sqrt(2
+      pi/(sqrt(3) N)). The second part says that minimizers exist for every N.
+review:
+  status: agent-reviewed
+  reviewers: [Claude]
+  notes: "Claude compared each Lean statement in this entry with the paper. Lean's kernel and lake comparator checked the proofs."
+acknowledgements: >-
+  Uses Mathlib v4.35.0, in particular Hausdorff measure, Poisson summation, the Hurwitz zeta function, weak convergence
+  of measures and Prokhorov's theorem.
