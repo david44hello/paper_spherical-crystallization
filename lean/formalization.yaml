@@ -3,33 +3,31 @@ project:
   name: >-
     Gruber's hexagonal conjecture on spheres, local crystallization in dimensions 2, 8, 24, and the disk
   description: >-
-    Eleven compared theorems on N points that minimize a repulsion energy, for large N. Let d be 2, 8
-    or 24, and let M be a nonempty compact smooth d-dimensional submanifold of a Euclidean space R^m
-    on which the isometries of R^m that preserve M act transitively, for example the unit sphere S^d.
-    The energies are the sums of |x_i - x_j|^(-s) over ordered pairs of different points, s > -2 and s not 0 (maximized
-    for s < 0), and the logarithmic energy. (Theorem 1.1) For every sequence of nearly optimal point
-    sets on M, with a difference to the optimal energy of o(N^(1+s/d)), or o(N^2) for s = d, or o(N) for the logarithm: the points are uniformly distributed; around all but o(N) of them the set is close to a
-    rotated or reflected copy of the lattice of dimension d, which is the triangular lattice, E_8 or the Leech
-    lattice; and for d = 2 it is asymptotically regular hexagonal, for the geodesic and for the
-    chordal distance. (Corollary 1.2) So optimal sets on S^2 are asymptotically regular hexagonal, for
-    all these energies and for the L^2 spherical cap discrepancy. For the Coulomb energy Gruber
-    conjectured this in 2000. Optimal sets exist for every N >= 2. (Theorem 1.4) The expansion of the
-    minimal energy on M up to o(N^2) for s = d, and its leading term for s > d. The constant for S^2
-    and s = 2, equation (1.12), is expressed by Euler's constant and the generalized Stieltjes
-    constants at 1/3 and 2/3, and its value is given to ten decimals. (Proposition 1.5) On the closed unit disk no sequence of
-    minimizers of the logarithmic energy or of the Coulomb energy is asymptotically regular hexagonal
-    of the edge length sqrt(2 pi/(sqrt(3) N)) that belongs to the area of the disk,
-    and minimizers exist. Also compared are two facts on the setting: the Epstein zeta function of a
-    lattice of covolume 1 in dimension d >= 2 has an analytic continuation, which is given by a
-    convergent integral of theta series for all real s other than 0 and d, and there is a lattice in
-    dimension 24 with the properties of the Leech lattice.
-    For d = 2 nothing is assumed: the library contains the public Lean proof of the universal
-    optimality of the triangular lattice from https://github.com/openai/math, so Gruber's conjecture on
-    S^2 is proved from Lean's three standard axioms. For d = 8 and 24 four theorems, Theorem 1.1 (1) and (2) and Theorem 1.4 (1) and (2), take a
-    published result as a hypothesis: E_8 and the Leech lattice minimize every Gaussian energy among
-    the periodic sets of density 1 (Cohn, Kumar, Miller, Radchenko and Viazovska). Theorem 1.1 (2) has a
-    second published hypothesis for d = 8 and 24: the minimizing lattice is unique up to an isometry.
-    No step of the paper is assumed.
+    Eleven compared theorems on N points that minimize a repulsion energy, for large N. Let d be 2, 8 or 24, and let M
+    be a nonempty compact smooth d-dimensional submanifold of a Euclidean space R^m on which the isometries of R^m
+    that preserve M act transitively, for example the unit sphere S^d. The energies are the sums of |x_i - x_j|^(-s)
+    over ordered pairs of different points, s > -2 and s not 0 (maximized for s < 0), and the logarithmic energy.
+    (Theorem 1.1) For every sequence of nearly optimal point sets on M, with a difference to the optimal energy of
+    o(N^(1+s/d)), or o(N^2) for s = d, or o(N) for the logarithm: the points are uniformly distributed; after
+    rescaling by R = (N/A)^(1/d), where A is the d-dimensional area of M, the set is, around all but o(N) of the
+    points, close to a rotated or reflected copy of the lattice of covolume 1 in dimension d, which is the triangular
+    lattice, E_8 or the Leech lattice; and for d = 2 it is asymptotically regular hexagonal, for the geodesic and for
+    the chordal distance. (Corollary 1.2) So optimal sets on S^2 are asymptotically regular hexagonal, for all these
+    energies and for the L^2 spherical cap discrepancy. For the Coulomb energy Gruber conjectured this in 2000.
+    Optimal sets exist for every N >= 2. (Theorem 1.4) The expansion of the minimal energy on M up to o(N^2) for s =
+    d, and its leading term for s > d. The constant for S^2 and s = 2, equation (1.12), is expressed by Euler's
+    constant and the generalized Stieltjes constants at 1/3 and 2/3, and its value is given to ten decimals.
+    (Proposition 1.5) On the closed unit disk no sequence of minimizers of the logarithmic energy or of the Coulomb
+    energy is asymptotically regular hexagonal of the edge length sqrt(2 pi/(sqrt(3) N)) that belongs to the area of
+    the disk, and minimizers exist. Also compared are two facts on the setting: the Epstein zeta function of a lattice
+    of covolume 1 in dimension d >= 2 has an analytic continuation, which is given by a convergent integral of theta
+    series for all real s other than 0 and d, and there is a lattice in dimension 24 with the properties of the Leech
+    lattice. For d = 2 nothing is assumed: the library contains the public Lean proof of the universal optimality of
+    the triangular lattice from https://github.com/openai/math, so Gruber's conjecture on S^2 is proved from Lean's
+    three standard axioms. For d = 8 and 24 four theorems, Theorem 1.1 (1) and (2) and Theorem 1.4 (1) and (2), take a
+    published result as a hypothesis: E_8 and the Leech lattice minimize every Gaussian energy among the periodic sets
+    of density 1 (Cohn, Kumar, Miller, Radchenko and Viazovska). Theorem 1.1 (2) has a second published hypothesis for
+    d = 8 and 24: the minimizing lattice is unique up to an isometry. No step of the paper is assumed.
   authors: [Dave Goel]
   license: Apache-2.0
   responsible_maintainers: [Dave Goel]
@@ -132,15 +130,15 @@ summary:
   title: >-
     Gruber's hexagonal conjecture on spheres, local crystallization in dimensions 2, 8, 24, and the disk
   abstract: >-
-    Machine-checked proofs about sets of N points with nearly optimal Riesz energy (s > -2, s not 0) or
-    logarithmic energy on compact smooth submanifolds of R^m with transitive Euclidean symmetries, of
-    dimension 2, 8 or 24: they are uniformly distributed and, around all but o(N) of the points, close to
-    the triangular, the E_8 or the Leech lattice. In dimension 2 nothing is assumed. In dimensions 8 and 24 the published universal
-    optimality of the two lattices is a hypothesis and, for the local structure, their uniqueness up to an
-    isometry. In particular a proof without hypotheses of Gruber's
-    conjecture of 2000 for the Coulomb energy on the sphere. The N^2 term of the minimal energy at the
-    critical exponent, with the value of its constant for the two-dimensional sphere. A proof without
-    hypotheses that the analogous conjecture, with the edge length that belongs to the area, fails on the disk.
+    Machine-checked proofs about sets of N points with nearly optimal Riesz energy (s > -2, s not 0) or logarithmic
+    energy on compact smooth submanifolds of R^m with transitive Euclidean symmetries, of dimension 2, 8 or 24: they
+    are uniformly distributed and, after rescaling to density 1 and around all but o(N) of the points, close to a copy
+    of the triangular, the E_8 or the Leech lattice. In dimension 2 nothing is assumed. In dimensions 8 and 24 the
+    published universal optimality of the two lattices is a hypothesis and, for the local structure, their uniqueness
+    up to an isometry. In particular a proof without hypotheses of Gruber's conjecture of 2000 for the Coulomb energy
+    on the sphere. The N^2 term of the minimal energy at the critical exponent, with the value of its constant for the
+    two-dimensional sphere. A proof without hypotheses that the analogous conjecture, with the edge length that
+    belongs to the area, fails on the disk.
 status:
   scope: >-
     The eleven compared theorems state Theorem 1.1, Corollary 1.2, Theorem 1.4 with the constant
@@ -163,16 +161,16 @@ automation:
     tool_setup: "Written with the help of AI: Claude, Gemini and ChatGPT wrote the Lean files."
 fidelity:
   divergences: >-
-    Theorem 1.1 is proved for every exponent s > -2, s not 0, and for the logarithmic energy on every M;
-    the paper states it for s >= d or M = S^d and refers to its companion for the rest. The manifold is
-    assumed nonempty. The inverse exponential map is given by the initial velocities of shortest paths with constant speed,
-    and the rescaled windows lie in the tangent space in R^m. The rotations of the lattice are linear
-    isometries of R^d onto this tangent space. The radii are positive and T_N/R lies below the given
-    radius for every N >= 2. The hexagonal order for the two distances uses the same six neighbors. In
-    the L^2 spherical cap discrepancy the centers have the normalized area measure and the heights have
-    Lebesgue measure. The Leech lattice enters through its defining properties, and a lattice with these
-    properties is constructed. Corollary 1.2 and Proposition 1.5 come with the existence of optimal sets.
-    WHAT_TO_READ.md lists all places where a statement or a proof differs from the paper.
+    Theorem 1.1 is proved for every exponent s > -2, s not 0, and for the logarithmic energy on every M; the paper
+    states it for s >= d or M = S^d and refers to its companion for the rest. The manifold is assumed nonempty. The
+    inverse exponential map is given by the initial velocities of shortest paths with constant speed, and the rescaled
+    windows lie in the tangent space in R^m. The rotations of the lattice are linear isometries of R^d onto this
+    tangent space. The radii are positive and T_N/R lies below the given radius for every N >= 2, where R =
+    (N/A)^(1/d) and A is the d-dimensional area of M. The hexagonal order for the two distances uses the same six
+    neighbors. In the L^2 spherical cap discrepancy the centers have the normalized area measure and the heights have
+    Lebesgue measure. The Leech lattice enters through its defining properties, and a lattice with these properties is
+    constructed. Corollary 1.2 and Proposition 1.5 come with the existence of optimal sets. WHAT_TO_READ.md lists all
+    places where a statement or a proof differs from the paper.
 alignment:
   statements:
   - source: "Section 1.1 (the continuation of Z_Lambda)"
@@ -207,11 +205,11 @@ alignment:
     module: RegistryChallenge
     status: proved
     note: >-
-      Given, for d = 8 and d = 24, the published universal optimality of the lattice (huo) and its
-      published uniqueness among lattices (huniq). The inverse exponential map is given by initial
-      velocities of shortest paths with constant speed; the first part says that it exists. The
-      radii are positive and T_N/R lies below the given radius for every N >= 2. For all exponents
-      and M as in part (1).
+      Given, for d = 8 and d = 24, the published universal optimality of the lattice (huo) and its published
+      uniqueness among lattices (huniq). The inverse exponential map is given by initial velocities of shortest paths
+      with constant speed; the first part says that it exists. The radii are positive and T_N/R lies below the given
+      radius for every N >= 2, where R = (N/A)^(1/d) and A is the d-dimensional area of M. For all exponents and M as
+      in part (1).
   - source: "Theorem 1.1 (3)"
     lean: SphericalCrystallization.theorem_1_1_hexagonal
     module: RegistryChallenge
