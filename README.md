@@ -1,9 +1,9 @@
 # Gruber's Hexagonal Conjecture Holds on Spheres and Fails on Disks
 
 **Author:** Dave Goel ([ORCID 0009-0008-7568-1943](https://orcid.org/0009-0008-7568-1943))  
-**Version:** `v3` (2026-12-24)  
+**Version:** `v4` (2026-12-28)  
 **Permanent record:** https://mathpreprints.org/DWBPH.KPUGR  
-**Preprint (Zenodo, v3):** https://doi.org/10.5281/zenodo.25586793  
+**Preprint (Zenodo, v4):** https://doi.org/10.5281/zenodo.25709239  
 **All versions (Zenodo):** https://doi.org/10.5281/zenodo.25290764  
 **Hexagon Math:** https://hexagonmath.org/2612.02883
 
@@ -23,8 +23,8 @@ Blog and proof news: https://mathpreprints.org/u/davegoel/lean/repo/paper_spheri
 
 ## Contents
 
-- `paper/spherical_crystallization_v3.pdf`: the paper (v3, 29 pages).
-- `paper/spherical_crystallization_v3.tex`: its LaTeX source.
+- `paper/spherical_crystallization_v4.pdf`: the paper (v4, 30 pages).
+- `paper/spherical_crystallization_v4.tex`: its LaTeX source.
 - `paper/fig1_before_after_A.pdf, paper/fig2_mechanism_A.pdf, paper/fig3_point_sets_A.pdf`: the figures.
 - `lean/`: the Lean 4 formalization.
 - `SHA256SUMS`: checksums of the files.

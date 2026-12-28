@@ -112,6 +112,7 @@ Thomson's problem asks how $N$ repelling charges arrange themselves on the spher
 \item \textbf{2026-12-16, 12:36 UTC} --- v1: \href{https://doi.org/10.5281/zenodo.25290765}{doi:10.5281/zenodo.25290765} (latest \href{https://doi.org/10.5281/zenodo.25290764}{25290764}) $\cdot$ \href{https://github.com/david44hello/paper_spherical-crystallization/tree/v1.17}{GitHub v1} $\cdot$ \href{https://hexagonmath.org/2612.02883}{Hexagon 2612.02883}
 \item \textbf{2026-12-22, 20:48 UTC} --- v2: \href{https://doi.org/10.5281/zenodo.25542443}{doi:10.5281/zenodo.25542443} $\cdot$ \href{https://github.com/david44hello/paper_spherical-crystallization/tree/v2}{GitHub v2}
 \item \textbf{2026-12-24, 04:42 UTC} --- v3: \href{https://doi.org/10.5281/zenodo.25586793}{doi:10.5281/zenodo.25586793} $\cdot$ \href{https://github.com/david44hello/paper_spherical-crystallization/tree/v3}{GitHub v3}
+\item \textbf{2026-12-28, 08:10 UTC} --- v4: \href{https://doi.org/10.5281/zenodo.25709239}{doi:10.5281/zenodo.25709239} $\cdot$ \href{https://github.com/david44hello/paper_spherical-crystallization/tree/v4}{GitHub v4}
 \end{itemize}}
 \footnotetext[2]{\raggedright \mathchardef\UrlBigBreakPenalty=10000 Lean~4 source: \url{https://github.com/david44hello/paper_spherical-crystallization/tree/main/lean}}
 \setcounter{footnote}{2}
@@ -303,6 +304,8 @@ From~\eqref{eq:sat-intro}, we see that the scaled pair distances tend to the she
 In Section~\ref{sec:disk}, we show that Gruber's conjecture fails on the closed unit disk. Logarithmic minimizers sit on the boundary circle, and Coulomb minimizers follow M.~Riesz's equilibrium law~\cite{Rie38} $(2\pi\sqrt{1 - |y|^2})^{-1}$, which puts half of the charges into an outer annulus of area $\pi/4$.
 
 We record three geometric facts about $M$ in Section~\ref{sec:setting}, prove (i)--(iii) in Section~\ref{sec:gaussian}, establish the upper bound for $s \ge d$ in Section~\ref{sec:crit-upper}, prove (iv) in Section~\ref{sec:cryst}, and treat the disk in Section~\ref{sec:disk}. We place the routine proofs in Appendices~\ref{app:charts}--\ref{app:particles}.
+
+After the posting of the initial version, we learned that Alec Kriebel~\cite{Kri26} also proved the leading constant of the hypersingular Riesz energy on two-dimensional surfaces. Our proof was found independently. We prove local hexagonal crystallization of optimal point sets on spheres, settle the critical energy constant, extend to dimensions eight and twenty-four, and refute Gruber's conjecture on the disk. Kriebel proves the leading constant of the hypersingular Riesz energy on smooth compact two-dimensional surfaces.
 
 \section{Geometric preliminaries}\label{sec:setting}\label{sec:geom}
 
@@ -718,6 +721,8 @@ Theorem~\ref{thm:cryst} and Proposition~\ref{prop:disk} contrast two geometric r
 \begin{openquestion}[Defects on $S^2$]\label{oq:defects}
 Theorem~\ref{thm:cryst} allows $o(N)$ exceptional points. For Coulomb or logarithmic minimizers on $S^2$, is the number of points without a regular hexagonal neighborhood of order $N^{1/2}$?
 \end{openquestion}
+
+In a subsequent preprint~\cite{Oxf26}, Nicholas Oxford settles the Coulomb ($s = 1$) half of Open Question~\ref{oq:defects} for global minimizers on $S^2$ and shows that the defect count depends sharply on how the hexagonal tolerance is specified: for every sufficiently small fixed relative tolerance $\eta > 0$, the number of failed sites has order $N^{1/2}$ (with constants and starting threshold depending on $\eta$), whereas under the uniformly vanishing relative error in~\eqref{eq:gruber-def}, no $O(N^{1/2})$ exceptional set exists---an eventual exceptional-set bound $b_N$ is achievable if and only if $b_N / N^{1/2} \to \infty$. The same preprint establishes two-sided linear bounds $cN \le E_1(S^2; N) - N^2 + C_\triangle N^{3/2} \le CN$ (where $C_\triangle = -Z_{\Lambda_2}(1)/(2\sqrt{\pi})$) for the ordered Coulomb energy remainder, without determining whether the normalized remainder converges. The logarithmic half of Open Question~\ref{oq:defects}---as well as combinatorial degree-$\neq 6$ counts in arbitrary convex-hull triangulations, other Riesz exponents, and near-minimizers---remains open.
 
 \begin{openquestion}[The error term at $s = d$]\label{oq:bhs-rem}
 From Theorem~\ref{thm:crit} we have $E_d(M; N) = \frac{\omega_d}{A} N^2 \log N + C_{d,d}(M) N^2 + o(N^2)$. On $S^2$, $S^8$ and $S^{24}$, can we improve the error $o(N^2)$ to $O(N \log N)$, or to the error conjectured in~\cite[Conjecture~5]{BHS12}?
@@ -1202,7 +1207,7 @@ For spherical cap discrepancy, we use~\eqref{eq:6.20} to turn~\eqref{eq:6.22} in
 \end{proof}
 
 \section*{Acknowledgments}
-This work was done overwhelmingly by AI models, under author's supervision and steer, variously using Anthropic's Claude, OpenAI's ChatGPT and Google's Gemini. The author assumes full responsibility for the correctness of this manuscript.
+This work was done overwhelmingly by AI models, under author's supervision and steer, variously using Anthropic's Claude, OpenAI's ChatGPT and Google's Gemini. The author assumes full responsibility for the correctness of this manuscript. We thank Nicholas Oxford for sharing his subsequent preprint~\cite{Oxf26} addressing the Coulomb case of Open Question~\ref{oq:defects}.
 
 {\footnotesize\raggedright
 \begin{thebibliography}{CKMRV22}
@@ -1253,11 +1258,17 @@ K.~Kitamura, \emph{Next-order Riesz and logarithmic energy on spheres of dimensi
 \bibitem[Kit26b]{Kit26b}
 K.~Kitamura, \emph{Quantitative stationary crystallization for the $E_8$ and Leech lattices}, preprint, 2026, \url{https://github.com/KitaKen1/e8-leech-stationary-crystallization}
 
+\bibitem[Kri26]{Kri26}
+A.~Kriebel, \emph{Hypersingular Riesz-energy constants on surfaces from triangular-lattice universal optimality}, preprint, Zenodo, October~2026, \doi{10.5281/zenodo.23202994}
+
 \bibitem[Ope26a]{Ope26a}
 OpenAI, \emph{An atomic certificate for triangular-lattice universal optimality}, preprint, September~26, 2026, \url{https://github.com/openai/math}
 
 \bibitem[Ope26b]{Ope26b}
 OpenAI, \emph{Universal optimality of the triangular lattice}, preprint, September~23, 2026, \url{https://github.com/openai/math}
+
+\bibitem[Oxf26]{Oxf26}
+N.~Oxford, \emph{Defect rates and the Coulomb energy remainder on the sphere}, preprint, Zenodo, version~1.0.0, December~2026, \doi{10.5281/zenodo.25703556} (all versions \doi{10.5281/zenodo.25703555})
 
 \bibitem[PS20]{PS20}
 M.~Petrache and S.~Serfaty, \emph{Crystallization for Coulomb and Riesz interactions as a consequence of the Cohn--Kumar conjecture}, Proc.\ Amer.\ Math.\ Soc.\ \textbf{148} (2020), no.~7, 3047--3057, \doi{10.1090/proc/15003}, \arxiv{1908.09714v3}.
